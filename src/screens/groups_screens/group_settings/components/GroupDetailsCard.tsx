@@ -187,11 +187,7 @@ const GroupDetailsCard: React.FC<GroupDetailsCardProps> = ({
             </AppText>
           </View>
 
-          <AppIcon
-            name="ChevronRight"
-            size={18}
-            color={colors.textTertiary}
-          />
+          <AppIcon name="ChevronRight" size={18} color={colors.textTertiary} />
         </Pressable>
       </View>
     </>

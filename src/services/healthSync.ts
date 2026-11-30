@@ -960,8 +960,11 @@ export function syncRecentHealthData(
         lastSync ? Math.ceil((Date.now() - lastSync) / DAY_MS) + 1 : 30,
       ),
     );
-    const { records: rawRecords, failedMetrics, saveVersions } =
-      await collectDailySnapshots(deviceId, days, userId);
+    const {
+      records: rawRecords,
+      failedMetrics,
+      saveVersions,
+    } = await collectDailySnapshots(deviceId, days, userId);
     const records = earliestDay
       ? filterRecordsFromDate(rawRecords, earliestDay)
       : rawRecords;

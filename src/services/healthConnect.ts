@@ -364,10 +364,7 @@ export const readTodayHealthData = async (
   const phoneStepOrigin = stepsResult?.dataOrigins?.find(origin =>
     origin.startsWith('com.android.healthconnect.phone.'),
   );
-  if (
-    phoneStepOrigin &&
-    (stepsResult?.dataOrigins?.length ?? 0) > 1
-  ) {
+  if (phoneStepOrigin && (stepsResult?.dataOrigins?.length ?? 0) > 1) {
     const phoneOnlySteps = await safeRead('Steps', () =>
       aggregateRecord({
         recordType: 'Steps',
