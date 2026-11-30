@@ -554,4 +554,68 @@ describe('fetchSyncedHealthRecords & fetchSyncedHealthRecordsPage', () => {
     expect(records).toHaveLength(1);
     expect(records[0].id).toBe('rec-1');
   });
+
+  test('clamps sync window to user registration day (IST) when createdAt is present', async () => {
+    require('../src/services/auth').readSession.mockResolvedValue({
+      user: {
+        id: 'user',
+        createdAt: new Date().toISOString(),
+      },
+    });
+    (getGrantedPermissions as jest.Mock).mockResolvedValue([
+      { accessType: 'read', recordType: 'Steps' },
+    ]);
+    (aggregateGroupByDuration as jest.Mock).mockImplementation(
+      async ({ timeRangeFilter }) => [
+        {
+          startTime: timeRangeFilter.startTime,
+          result: { COUNT_TOTAL: 500, dataOrigins: ['phone'] },
+        },
+      ],
+    );
+
+    const result = await syncRecentHealthData({ force: true });
+    expect(result.synced).toBe(1);
+    const payload = (authenticatedRequest as jest.Mock).mock.calls[0][2];
+    expect(payload.records).toHaveLength(1);
+  });
+
+  test('filters earlier records and retries once when server returns earliestActivityDate', async () => {
+    const todayIst = new Date(Date.now() + 330 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    (getGrantedPermissions as jest.Mock).mockResolvedValue([
+      { accessType: 'read', recordType: 'Steps' },
+    ]);
+    (aggregateGroupByDuration as jest.Mock).mockImplementation(
+      async ({ timeRangeFilter }) => [
+        {
+          startTime: timeRangeFilter.startTime,
+          result: { COUNT_TOTAL: 300, dataOrigins: ['phone'] },
+        },
+      ],
+    );
+    (authenticatedRequest as jest.Mock)
+      .mockRejectedValueOnce({
+        isAxiosError: true,
+        response: {
+          status: 400,
+          data: {
+            error: {
+              details: {
+                earliestActivityDate: todayIst,
+              },
+            },
+          },
+        },
+      })
+      .mockResolvedValueOnce({ created: 1, duplicates: 0 });
+
+    const result = await syncRecentHealthData({ force: true });
+    expect(authenticatedRequest).toHaveBeenCalledTimes(2);
+    expect(result.synced).toBe(1);
+    const retryPayload = (authenticatedRequest as jest.Mock).mock.calls[1][2];
+    expect(retryPayload.records).toHaveLength(1);
+    expect(retryPayload.records[0].sourceRecordId).toContain(todayIst);
+  });
 });

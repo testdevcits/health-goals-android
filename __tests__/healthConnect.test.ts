@@ -166,3 +166,36 @@ test('active minutes history aggregates exercise minutes correctly', async () =>
     unit: 'minutes',
   });
 });
+
+test('prefers com.android.healthconnect.phone origin when multiple step origins exist', async () => {
+  (aggregateRecord as jest.Mock).mockImplementation(
+    async ({ recordType, dataOriginFilter }) => {
+      if (recordType === 'Steps' && dataOriginFilter?.length) {
+        return {
+          COUNT_TOTAL: 280,
+          dataOrigins: dataOriginFilter,
+        };
+      }
+      return {
+        COUNT_TOTAL: 2005,
+        dataOrigins: [
+          'com.google.android.apps.fitness',
+          'com.fitbit.FitbitMobile',
+          'com.android.healthconnect.phone.abc123',
+        ],
+        DISTANCE: { inMeters: 1500 },
+        ENERGY_TOTAL: { inKilocalories: 400 },
+        EXERCISE_DURATION_TOTAL: { inSeconds: 600 },
+      };
+    },
+  );
+
+  const data = await readTodayHealthData();
+  expect(data.steps).toBe(280);
+  expect(aggregateRecord).toHaveBeenCalledWith(
+    expect.objectContaining({
+      recordType: 'Steps',
+      dataOriginFilter: ['com.android.healthconnect.phone.abc123'],
+    }),
+  );
+});

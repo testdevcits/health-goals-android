@@ -225,8 +225,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
           <AppText variant="subtitle2" bold color="textPrimary">
             {selectedPoint
               ? `${selectedPoint.dayLabel}: ${section.formatValue(
-                  selectedPoint.value,
-                )}`
+                selectedPoint.value,
+              )}`
               : section.formatValue(currentTotal)}
           </AppText>
         </View>
@@ -315,9 +315,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
                 )
               }
               accessibilityRole="button"
-              accessibilityLabel={`${section.title} ${
-                point.dayLabel
-              }: ${section.formatValue(point.value)}`}
+              accessibilityLabel={`${section.title} ${point.dayLabel
+                }: ${section.formatValue(point.value)}`}
             />
           ))}
         </View>
@@ -342,8 +341,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
                   color: isSelected
                     ? section.color
                     : isToday
-                    ? colors.textPrimary
-                    : colors.textSecondary,
+                      ? colors.textPrimary
+                      : colors.textSecondary,
                 }}
               >
                 {item.dayLabel}
@@ -489,3 +488,4 @@ const chartStyles = StyleSheet.create({
     paddingVertical: 2,
   },
 });
+

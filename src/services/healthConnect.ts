@@ -361,9 +361,33 @@ export const readTodayHealthData = async (
   };
 
   let finalSteps = stepsResult?.COUNT_TOTAL ?? null;
+  const phoneStepOrigin = stepsResult?.dataOrigins?.find(origin =>
+    origin.startsWith('com.android.healthconnect.phone.'),
+  );
+  if (
+    phoneStepOrigin &&
+    (stepsResult?.dataOrigins?.length ?? 0) > 1
+  ) {
+    const phoneOnlySteps = await safeRead('Steps', () =>
+      aggregateRecord({
+        recordType: 'Steps',
+        timeRangeFilter,
+        dataOriginFilter: [phoneStepOrigin],
+      }),
+    );
+    if (
+      phoneOnlySteps &&
+      typeof phoneOnlySteps.COUNT_TOTAL === 'number' &&
+      phoneOnlySteps.COUNT_TOTAL > 0
+    ) {
+      finalSteps = phoneOnlySteps.COUNT_TOTAL;
+    }
+  }
   if (__DEV__) {
     console.log('[HealthConnect] Today steps aggregate:', {
       count: finalSteps,
+      allOriginsCount: stepsResult?.COUNT_TOTAL ?? null,
+      selectedOrigin: phoneStepOrigin ?? 'all',
       dataOrigins: stepsResult?.dataOrigins ?? [],
       range: timeRangeFilter,
     });

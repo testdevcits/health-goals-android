@@ -843,20 +843,56 @@ async function saveSuccessfulSyncAt(userId: string) {
   });
 }
 
+function extractEarliestActivityDate(error: unknown): string | null {
+  if (!axios.isAxiosError(error)) return null;
+  const details = (error.response?.data as any)?.error?.details;
+  if (
+    details &&
+    typeof details.earliestActivityDate === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(details.earliestActivityDate)
+  ) {
+    return details.earliestActivityDate;
+  }
+  return null;
+}
+
+function filterRecordsFromDate(
+  records: SnapshotRecord[],
+  earliestDay: string,
+): SnapshotRecord[] {
+  return records.filter(record => {
+    const timestamp = record.startTime || record.recordedAt;
+    if (!timestamp) return true;
+    return istDay(timestamp) >= earliestDay;
+  });
+}
+
 async function uploadHealthBatch(batch: SnapshotRecord[], userId: string) {
+  let currentBatch = batch;
+  let retriedDateClamp = false;
   for (let attempt = 0; ; attempt += 1) {
     try {
-      return await authenticatedRequest<{
+      const response = await authenticatedRequest<{
         created?: number;
         duplicates?: number;
       }>(
         'POST',
         API_ENDPOINTS.HEALTH.SYNC,
-        { records: batch, includeRecords: false },
+        { records: currentBatch, includeRecords: false },
         60_000,
         userId,
       );
+      return { ...response, syncedCount: currentBatch.length };
     } catch (error) {
+      const earliestDate = extractEarliestActivityDate(error);
+      if (!retriedDateClamp && earliestDate) {
+        retriedDateClamp = true;
+        currentBatch = filterRecordsFromDate(currentBatch, earliestDate);
+        if (currentBatch.length === 0) {
+          return { created: 0, duplicates: 0, syncedCount: 0 };
+        }
+        continue;
+      }
       if (attempt > 0 || !isRetryableNetworkFailure(error)) throw error;
       await new Promise<void>(resolve => setTimeout(resolve, 1000));
     }
@@ -897,23 +933,45 @@ export function syncRecentHealthData(
     }
     const deviceId = await ensureHealthConnectDevice();
     const lastSync = await lastSuccessfulSyncAt(userId);
-    // Backfill up to 30 days on first sync or after a gap; reread seven days for corrections.
+    const createdAtRaw = (session?.user as { createdAt?: string } | undefined)
+      ?.createdAt;
+    const earliestDay =
+      createdAtRaw && !Number.isNaN(Date.parse(createdAtRaw))
+        ? istDay(createdAtRaw)
+        : null;
+    const todayIst = istDay(new Date());
+    const maxDaysFromRegistration = earliestDay
+      ? Math.max(
+          1,
+          Math.floor(
+            (Date.parse(`${todayIst}T00:00:00.000Z`) -
+              Date.parse(`${earliestDay}T00:00:00.000Z`)) /
+              DAY_MS,
+          ) + 1,
+        )
+      : 30;
+    // Backfill up to 30 days on first sync or after a gap; reread seven days for corrections,
+    // never earlier than the account's registration day (IST).
     const days = Math.min(
       30,
+      maxDaysFromRegistration,
       Math.max(
         SNAPSHOT_WINDOW_DAYS,
         lastSync ? Math.ceil((Date.now() - lastSync) / DAY_MS) + 1 : 30,
       ),
     );
-    const { records, failedMetrics, saveVersions } =
+    const { records: rawRecords, failedMetrics, saveVersions } =
       await collectDailySnapshots(deviceId, days, userId);
+    const records = earliestDay
+      ? filterRecordsFromDate(rawRecords, earliestDay)
+      : rawRecords;
     let synced = 0;
     let created = 0;
     let duplicates = 0;
     for (let offset = 0; offset < records.length; offset += MAX_BATCH_SIZE) {
       const batch = records.slice(offset, offset + MAX_BATCH_SIZE);
       const result = await uploadHealthBatch(batch, userId);
-      synced += batch.length;
+      synced += result.syncedCount;
       created += Number(result.created) || 0;
       duplicates += Number(result.duplicates) || 0;
     }
