@@ -36,8 +36,10 @@ export const ChallengeCategoryFilter: React.FC<ChallengeCategoryFilterProps> =
               <AppText
                 variant="label"
                 center
+                numberOfLines={1}
                 style={{
                   color: isSelected ? colors.textPrimary : colors.textSecondary,
+                  fontSize: 12,
                 }}
                 medium={isSelected}
               >

@@ -6,13 +6,20 @@ import { apiErrorMessage } from '../../../services/api';
 import { showAppToast } from '../../../utils/appToast';
 import { lightColors } from '../../../theme/colors';
 
-export type ChallengeCategory = 'All' | 'Steps' | 'Mind' | 'Strength' | 'Other';
+export type ChallengeCategory =
+  | 'All'
+  | 'Steps'
+  | 'Distance'
+  | 'Calories'
+  | 'Active Mins'
+  | 'Other';
 
 export interface Challenge {
   id: string;
   title: string;
   description: string;
   category: ChallengeCategory;
+  metricType: string;
   status: string;
   progress: number;
   progressLabel: string;
@@ -28,16 +35,41 @@ export interface Challenge {
 export const challengeCategories: ChallengeCategory[] = [
   'All',
   'Steps',
-  'Mind',
-  'Strength',
+  'Distance',
+  'Calories',
+  'Active Mins',
 ];
 
 export const challengeGroupCategories: Exclude<ChallengeCategory, 'All'>[] = [
   'Steps',
-  'Mind',
-  'Strength',
+  'Distance',
+  'Calories',
+  'Active Mins',
   'Other',
 ];
+
+const resolveCategoryFromMetricType = (metric: string): ChallengeCategory => {
+  const normalized = metric.trim().toLowerCase();
+  if (normalized === 'steps' || normalized.includes('step')) {
+    return 'Steps';
+  }
+  if (normalized === 'distance' || normalized.includes('distance')) {
+    return 'Distance';
+  }
+  if (normalized === 'calories' || normalized.includes('calor')) {
+    return 'Calories';
+  }
+  if (
+    normalized === 'active_minutes' ||
+    normalized === 'workout_minutes' ||
+    normalized.includes('active') ||
+    normalized.includes('minute') ||
+    normalized.includes('workout')
+  ) {
+    return 'Active Mins';
+  }
+  return 'Other';
+};
 
 export default function useAllChallenges() {
   const [selectedCategory, setSelectedCategory] =
@@ -107,21 +139,7 @@ export default function useAllChallenges() {
             item?.joinable ??
               (!joined && ['ACTIVE', 'LIVE', 'PUBLISHED'].includes(status)),
           );
-          const responseCategory = String(item?.category || '').toLowerCase();
-          const category: ChallengeCategory =
-            responseCategory === 'steps'
-              ? 'Steps'
-              : responseCategory === 'mind'
-              ? 'Mind'
-              : responseCategory === 'strength'
-              ? 'Strength'
-              : responseCategory === 'other'
-              ? 'Other'
-              : metric.includes('step')
-              ? 'Steps'
-              : metric.includes('workout')
-              ? 'Strength'
-              : 'Other';
+          const category = resolveCategoryFromMetricType(metric);
           const participants = Number(
             item?.participantCount ?? item?.participants ?? 0,
           );
@@ -131,6 +149,7 @@ export default function useAllChallenges() {
             title: item?.title,
             description: item?.description || `${targetValue} ${metric}`,
             category,
+            metricType: metric,
             status,
             progress: Math.min(100, Math.max(0, progress)),
             progressLabel: joined
@@ -140,10 +159,12 @@ export default function useAllChallenges() {
             emoji:
               category === 'Steps'
                 ? '👟'
-                : category === 'Strength'
-                ? '💪'
-                : category === 'Mind'
-                ? '🧘'
+                : category === 'Distance'
+                ? '📍'
+                : category === 'Calories'
+                ? '🔥'
+                : category === 'Active Mins'
+                ? '⚡'
                 : '🎯',
             joined,
             joinable,

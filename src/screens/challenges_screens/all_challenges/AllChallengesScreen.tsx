@@ -51,12 +51,16 @@ const AllChallengesScreen: React.FC<AllChallengesScreenProps> = ({
   const styles = createStyles(colors, spacing, radius);
   const challengeGroups =
     selectedCategory === 'All'
-      ? challengeGroupCategories.map(category => ({
-          category,
-          challenges: filteredChallenges.filter(
-            challenge => challenge?.category === category,
-          ),
-        }))
+      ? challengeGroupCategories
+          .map(category => ({
+            category,
+            challenges: filteredChallenges.filter(
+              challenge => challenge?.category === category,
+            ),
+          }))
+          .filter(
+            group => group.category !== 'Other' || group.challenges.length > 0,
+          )
       : [
           {
             category: selectedCategory,
