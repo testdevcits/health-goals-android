@@ -42,7 +42,11 @@ export default function useNotifications() {
   const {
     items: rawItems,
     unreadCount,
+    page,
+    limit,
+    hasMore,
     loading,
+    loadingMore,
     error: loadError,
   } = useAppSelector(state => state.notifications);
 
@@ -142,10 +146,19 @@ export default function useNotifications() {
     }
   }, [dispatch, rawItems]);
 
+  const loadMore = useCallback(() => {
+    if (!loading && !loadingMore && hasMore) {
+      dispatch(fetchNotifications({ force: true, page: page + 1, limit }));
+    }
+  }, [dispatch, hasMore, limit, loading, loadingMore, page]);
+
   return {
     notifications,
     unreadCount,
     loading,
+    loadingMore,
+    hasMore,
+    loadMore,
     loadError: loadError ?? '',
     refresh,
     markAsRead,

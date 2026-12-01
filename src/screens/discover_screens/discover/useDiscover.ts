@@ -128,6 +128,7 @@ export default function useDiscover() {
 
         if (
           payload.source === 'health_connect' &&
+          typeof payload.observedValue === 'number' &&
           payload.observedValue < day.targetValue
         ) {
           showAppToast(
@@ -143,11 +144,19 @@ export default function useDiscover() {
           day.dayNumber,
           payload,
         );
-        showAppToast(
-          'success',
-          `Day ${day.dayNumber} Completed!`,
-          `+${result.coinsCredited} Bonus Coins credited to your wallet.`,
-        );
+        if (result.duplicate || result.coinsCredited === 0) {
+          showAppToast(
+            'info',
+            `Day ${day.dayNumber} already completed`,
+            'Your progress for today is already recorded.',
+          );
+        } else {
+          showAppToast(
+            'success',
+            `Day ${day.dayNumber} Completed!`,
+            `+${result.coinsCredited} Bonus Coins credited to your wallet.`,
+          );
+        }
         dispatch(getWalletData({ force: true }));
         const [detail] = await Promise.all([
           fetchDiscoverProgramDetail(programId),
@@ -210,6 +219,7 @@ export default function useDiscover() {
 
         if (
           payload.source === 'health_connect' &&
+          typeof payload.observedValue === 'number' &&
           payload.observedValue < habit.targetValue
         ) {
           showAppToast(
@@ -229,11 +239,19 @@ export default function useDiscover() {
           ),
         );
         dispatch(getWalletData({ force: true }));
-        showAppToast(
-          'success',
-          `${habit.title} completed!`,
-          `+${res.coinsCredited} Bonus Coins credited to your wallet.`,
-        );
+        if (res.duplicate || res.coinsCredited === 0) {
+          showAppToast(
+            'info',
+            `${habit.title} already completed`,
+            'You already earned today’s reward for this habit.',
+          );
+        } else {
+          showAppToast(
+            'success',
+            `${habit.title} completed!`,
+            `+${res.coinsCredited} Bonus Coins credited to your wallet.`,
+          );
+        }
       } catch (err) {
         showAppToast(
           'error',

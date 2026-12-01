@@ -15,19 +15,19 @@ export interface DiscoverEnrollment {
 export interface DiscoverProgram {
   id: string;
   slug?: string;
-  emoji: string;
+  emoji?: string;
   title: string;
-  subtitle: string;
-  description: string;
+  subtitle?: string;
+  description?: string;
   buttonText?: string;
-  color: string;
+  color?: string;
   durationDays: number;
   dailyMinutes?: number;
-  dailyLabel: string;
+  dailyLabel?: string;
   level: string;
   goalTag?: string;
   rewardCoinsTotal?: number;
-  included: string[];
+  included?: string[];
   enrollment?: DiscoverEnrollment | null;
 }
 
@@ -44,6 +44,7 @@ export interface DiscoverProgramDay {
   rewardCoins: number;
   status: DiscoverDayStatus;
   completedAt?: string | null;
+  activityDate?: string | null;
 }
 
 export interface DiscoverProgramDetail extends DiscoverProgram {
@@ -66,10 +67,10 @@ export interface DiscoverClub {
 
 export interface DiscoverQuickHabit {
   id: string;
-  emoji: string;
+  emoji?: string;
   title: string;
-  subtitle: string;
-  tag: string;
+  subtitle?: string;
+  tag?: string;
   durationMinutes?: number;
   verificationType: 'health_connect' | 'health_connect_workout' | 'manual_check' | string;
   metricType: string;
@@ -88,8 +89,8 @@ export interface DiscoverHomeResponse {
 
 export interface CompleteTaskPayload {
   activityDate: string;
-  source: 'health_connect' | 'manual';
-  observedValue: number;
+  source: 'health_connect' | 'manual_check';
+  observedValue?: number;
   unit: string;
   healthRecordIds?: string[];
   idempotencyKey: string;
@@ -103,6 +104,7 @@ export interface CompleteProgramDayResponse {
   walletBalance?: number;
   nextDay?: number | null;
   programCompleted?: boolean;
+  duplicate?: boolean;
 }
 
 export interface CompleteHabitResponse {
@@ -111,6 +113,7 @@ export interface CompleteHabitResponse {
   completedToday: boolean;
   coinsCredited: number;
   walletBalance?: number;
+  duplicate?: boolean;
 }
 
 export async function fetchDiscoverHome(params?: {
@@ -247,34 +250,37 @@ export async function buildCompletionPayload(params: {
   if (params.verificationType === 'manual_check') {
     return {
       activityDate,
-      source: 'manual',
-      observedValue: params.targetValue,
+      source: 'manual_check',
       unit: params.unit,
       idempotencyKey,
     };
   }
 
-  await syncRecentHealthData().catch(() => null);
+  await syncRecentHealthData({ force: true });
   const todayData = await readTodayHealthData(false).catch(() => null);
   const metric = params.metricType.toLowerCase();
 
-  let observedValue = 0;
+  let observedValue: number | undefined;
   if (todayData?.status === 'ready') {
-    if (metric.includes('step')) {
-      observedValue = Math.round(todayData.steps ?? 0);
-    } else if (metric.includes('distance')) {
-      observedValue = Number(((todayData.distanceMeters ?? 0) / 1000).toFixed(2));
-    } else if (metric.includes('calor')) {
-      observedValue = Math.round(todayData.calories ?? 0);
-    } else if (metric.includes('minute') || metric.includes('workout')) {
-      observedValue = Math.round(todayData.exerciseMinutes ?? 0);
+    if (metric.includes('step') && typeof todayData.steps === 'number') {
+      observedValue = Math.round(todayData.steps);
+    } else if (
+      metric.includes('distance') &&
+      typeof todayData.distanceMeters === 'number'
+    ) {
+      observedValue = Number((todayData.distanceMeters / 1000).toFixed(2));
+    } else if (
+      (metric.includes('minute') || metric.includes('workout')) &&
+      typeof todayData.exerciseMinutes === 'number'
+    ) {
+      observedValue = Math.round(todayData.exerciseMinutes);
     }
   }
 
   return {
     activityDate,
     source: 'health_connect',
-    observedValue,
+    ...(observedValue !== undefined ? { observedValue } : {}),
     unit: params.unit,
     idempotencyKey,
   };

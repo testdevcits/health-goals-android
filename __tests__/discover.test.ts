@@ -108,7 +108,7 @@ test('completeDiscoverHabit and buildCompletionPayload resolve Health Connect & 
     targetValue: 15,
     unit: 'minutes',
   });
-  expect(syncRecentHealthData).toHaveBeenCalled();
+  expect(syncRecentHealthData).toHaveBeenCalledWith({ force: true });
   expect(hcPayload.source).toBe('health_connect');
   expect(hcPayload.observedValue).toBe(24);
 
@@ -119,8 +119,8 @@ test('completeDiscoverHabit and buildCompletionPayload resolve Health Connect & 
     targetValue: 2.5,
     unit: 'liters',
   });
-  expect(manualPayload.source).toBe('manual');
-  expect(manualPayload.observedValue).toBe(2.5);
+  expect(manualPayload.source).toBe('manual_check');
+  expect(manualPayload.observedValue).toBeUndefined();
 
   (authenticatedRequest as jest.Mock).mockResolvedValue({
     habitId: 'habit_walk',

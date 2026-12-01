@@ -19,6 +19,16 @@ const ProgramCard = ({
   const ctaText = isEnrolled
     ? `Continue · Day ${program.enrollment?.currentDay ?? 1}`
     : program.buttonText || 'Start Program';
+  const dailyMeta =
+    program.dailyLabel ||
+    (program.dailyMinutes ? `${program.dailyMinutes}m` : null);
+  const metaText = [
+    `${program.durationDays}d`,
+    dailyMeta,
+    program.level,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <Pressable
@@ -32,7 +42,8 @@ const ProgramCard = ({
     >
       <View style={styles.topRow}>
         <AppText variant="subtitle1" color="white" bold style={styles.title}>
-          {program.emoji} {program.title}
+          {program.emoji ? `${program.emoji} ` : ''}
+          {program.title}
         </AppText>
         {program.rewardCoinsTotal ? (
           <View style={styles.coinBadge}>
@@ -43,13 +54,17 @@ const ProgramCard = ({
         ) : null}
       </View>
 
-      <AppText
-        variant="caption"
-        color="white"
-        style={styles.programDescription}
-      >
-        {program.subtitle}
-      </AppText>
+      {program.subtitle ? (
+        <AppText
+          variant="caption"
+          color="white"
+          style={styles.programDescription}
+        >
+          {program.subtitle}
+        </AppText>
+      ) : (
+        <View style={{ height: spacing.md }} />
+      )}
 
       <View style={styles.bottomRow}>
         <View style={[styles.programButton, { backgroundColor: colors.surface }]}>
@@ -58,7 +73,7 @@ const ProgramCard = ({
           </AppText>
         </View>
         <AppText variant="caption" color="white">
-          {program.durationDays}d · {program.dailyLabel} · {program.level}
+          {metaText}
         </AppText>
       </View>
     </Pressable>

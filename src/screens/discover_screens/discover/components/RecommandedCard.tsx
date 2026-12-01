@@ -44,19 +44,24 @@ const RecommandedCard = ({
       <View style={styles.recommendationContent}>
         <View style={styles.recommendationHeading}>
           <AppText variant="subtitle2" bold style={styles.titleText}>
-            {item.emoji} {item.title}
+            {item.emoji ? `${item.emoji} ` : ''}
+            {item.title}
           </AppText>
 
-          <View style={[styles.tag, { backgroundColor: colors.primaryLight }]}>
-            <AppText variant="caption" style={{ color: colors.primary }} bold>
-              {item.tag}
-            </AppText>
-          </View>
+          {item.tag ? (
+            <View style={[styles.tag, { backgroundColor: colors.primaryLight }]}>
+              <AppText variant="caption" style={{ color: colors.primary }} bold>
+                {item.tag}
+              </AppText>
+            </View>
+          ) : null}
         </View>
 
-        <AppText variant="caption" secondary>
-          {item.subtitle}
-        </AppText>
+        {item.subtitle ? (
+          <AppText variant="caption" secondary>
+            {item.subtitle}
+          </AppText>
+        ) : null}
 
         <View style={styles.recommendationFooter}>
           <AppText variant="caption" secondary>

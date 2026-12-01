@@ -58,23 +58,35 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
             { backgroundColor: program.color || colors.primaryDark },
           ]}
         >
-          <AppText variant="display" color="white">
-            {program.emoji}
-          </AppText>
+          {program.emoji ? (
+            <AppText variant="display" color="white">
+              {program.emoji}
+            </AppText>
+          ) : null}
 
           <AppText variant="h2" color="white">
             {program.title}
           </AppText>
 
-          <AppText variant="body2" color="white">
-            {program.description}
-          </AppText>
+          {program.description || program.subtitle ? (
+            <AppText variant="body2" color="white">
+              {program.description || program.subtitle}
+            </AppText>
+          ) : null}
         </View>
 
         <View style={styles.statsRow}>
           {[
             { value: String(program.durationDays), label: 'Days' },
-            { value: program.dailyLabel, label: 'Per Day' },
+            ...(program.dailyLabel || program.dailyMinutes
+              ? [
+                  {
+                    value:
+                      program.dailyLabel || `${program.dailyMinutes}m`,
+                    label: 'Per Day',
+                  },
+                ]
+              : []),
             { value: program.level, label: 'Level' },
             ...(program.rewardCoinsTotal
               ? [{ value: `+${program.rewardCoinsTotal}`, label: 'Coins' }]

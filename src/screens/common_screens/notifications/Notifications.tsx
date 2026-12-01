@@ -1,5 +1,11 @@
 import React, { useCallback } from 'react';
-import { View, FlatList, TouchableOpacity, RefreshControl } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   AppButton,
@@ -26,6 +32,8 @@ const Notifications = () => {
     notifications,
     unreadCount,
     loading,
+    loadingMore,
+    loadMore,
     loadError,
     refresh,
     markAsRead,
@@ -98,6 +106,15 @@ const Notifications = () => {
             ) : null
           }
           ItemSeparatorComponent={NotificationSeparator}
+          onEndReached={loadMore}
+          onEndReachedThreshold={0.4}
+          ListFooterComponent={
+            loadingMore ? (
+              <View style={{ paddingVertical: 16, alignItems: 'center' }}>
+                <ActivityIndicator size="small" color={colors.primary} />
+              </View>
+            ) : null
+          }
           ListEmptyComponent={
             loading ? (
               <AppLoader message="Loading notifications…" />
