@@ -120,7 +120,9 @@ export const API_ENDPOINTS = {
     START_PROGRAM: (programId: string) =>
       `/discover/programs/${encodeURIComponent(programId)}/start`,
     COMPLETE_PROGRAM_DAY: (programId: string, dayNumber: number) =>
-      `/discover/programs/${encodeURIComponent(programId)}/days/${dayNumber}/complete`,
+      `/discover/programs/${encodeURIComponent(
+        programId,
+      )}/days/${dayNumber}/complete`,
     CLUBS: '/discover/clubs',
     JOIN_CLUB: (clubId: string) =>
       `/discover/clubs/${encodeURIComponent(clubId)}/join`,

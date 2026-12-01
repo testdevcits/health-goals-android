@@ -37,7 +37,11 @@ export interface DiscoverProgramDay {
   dayNumber: number;
   title: string;
   description?: string;
-  verificationType: 'health_connect' | 'health_connect_workout' | 'manual_check' | string;
+  verificationType:
+    | 'health_connect'
+    | 'health_connect_workout'
+    | 'manual_check'
+    | string;
   metricType: string;
   targetValue: number;
   unit: string;
@@ -72,7 +76,11 @@ export interface DiscoverQuickHabit {
   subtitle?: string;
   tag?: string;
   durationMinutes?: number;
-  verificationType: 'health_connect' | 'health_connect_workout' | 'manual_check' | string;
+  verificationType:
+    | 'health_connect'
+    | 'health_connect_workout'
+    | 'manual_check'
+    | string;
   metricType: string;
   targetValue: number;
   unit: string;
@@ -124,13 +132,16 @@ export async function fetchDiscoverHome(params?: {
   if (params?.city) query.set('city', params.city);
   if (params?.goal) query.set('goal', params.goal);
   const qs = query.toString();
-  const path = qs ? `${API_ENDPOINTS.DISCOVER.HOME}?${qs}` : API_ENDPOINTS.DISCOVER.HOME;
+  const path = qs
+    ? `${API_ENDPOINTS.DISCOVER.HOME}?${qs}`
+    : API_ENDPOINTS.DISCOVER.HOME;
   return authenticatedRequest<DiscoverHomeResponse>('GET', path);
 }
 
 export async function fetchDiscoverPrograms(): Promise<DiscoverProgram[]> {
   const data = await authenticatedRequest<
-    DiscoverProgram[] | { items?: DiscoverProgram[]; programs?: DiscoverProgram[] }
+    | DiscoverProgram[]
+    | { items?: DiscoverProgram[]; programs?: DiscoverProgram[] }
   >('GET', API_ENDPOINTS.DISCOVER.PROGRAMS);
   if (Array.isArray(data)) return data;
   return data.programs || data.items || [];
@@ -189,7 +200,8 @@ export async function fetchDiscoverClubs(params?: {
     ? `${API_ENDPOINTS.DISCOVER.CLUBS}?${qs}`
     : API_ENDPOINTS.DISCOVER.CLUBS;
   const data = await authenticatedRequest<
-    DiscoverClub[] | { items?: DiscoverClub[]; pagination?: { hasMore?: boolean } }
+    | DiscoverClub[]
+    | { items?: DiscoverClub[]; pagination?: { hasMore?: boolean } }
   >('GET', path);
   if (Array.isArray(data)) return { items: data, hasMore: false };
   return {
@@ -216,7 +228,8 @@ export async function leaveDiscoverClub(clubId: string) {
 
 export async function fetchDiscoverHabits(): Promise<DiscoverQuickHabit[]> {
   const data = await authenticatedRequest<
-    DiscoverQuickHabit[] | { items?: DiscoverQuickHabit[]; habits?: DiscoverQuickHabit[] }
+    | DiscoverQuickHabit[]
+    | { items?: DiscoverQuickHabit[]; habits?: DiscoverQuickHabit[] }
   >('GET', API_ENDPOINTS.DISCOVER.HABITS);
   if (Array.isArray(data)) return data;
   return data.habits || data.items || [];

@@ -131,7 +131,11 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
         onPress={() => navigation.navigate('WorkoutSession')}
         style={styles.summaryCard}
         accessibilityLabel={`${workoutStatus}: ${displayCalories} kcal, ${
-          activity ? `${distanceKm} kilometers, ${activity.name}` : healthDistanceKm ? `${healthDistanceKm} kilometers today` : 'tap to start'
+          activity
+            ? `${distanceKm} kilometers, ${activity.name}`
+            : healthDistanceKm
+            ? `${healthDistanceKm} kilometers today`
+            : 'tap to start'
         }`}
       >
         <View style={styles.runningHeader}>

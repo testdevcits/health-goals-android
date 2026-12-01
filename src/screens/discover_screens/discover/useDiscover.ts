@@ -101,11 +101,7 @@ export default function useDiscover() {
         ]);
         setSelectedProgram(detail);
       } catch (err) {
-        showAppToast(
-          'error',
-          'Could not start program',
-          apiErrorMessage(err),
-        );
+        showAppToast('error', 'Could not start program', apiErrorMessage(err));
       } finally {
         setStartingProgramId(null);
       }
@@ -164,11 +160,7 @@ export default function useDiscover() {
         ]);
         setSelectedProgram(detail);
       } catch (err) {
-        showAppToast(
-          'error',
-          'Could not complete day',
-          apiErrorMessage(err),
-        );
+        showAppToast('error', 'Could not complete day', apiErrorMessage(err));
       } finally {
         setCompletingDayKey(null);
       }
@@ -253,11 +245,7 @@ export default function useDiscover() {
           );
         }
       } catch (err) {
-        showAppToast(
-          'error',
-          'Could not complete habit',
-          apiErrorMessage(err),
-        );
+        showAppToast('error', 'Could not complete habit', apiErrorMessage(err));
       } finally {
         setCompletingHabitId(null);
       }

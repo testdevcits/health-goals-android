@@ -68,10 +68,17 @@ export const fetchNotifications = createAsyncThunk<
   { force?: boolean; page?: number; limit?: number } | void,
   { state: { notifications: NotificationState }; rejectValue: string }
 >('notifications/fetch', async (params, { getState, rejectWithValue }) => {
-  const { lastFetchedAt, items, limit: currentLimit, hasMore } =
-    getState().notifications;
+  const {
+    lastFetchedAt,
+    items,
+    limit: currentLimit,
+    hasMore,
+  } = getState().notifications;
   const page = Math.max(1, params?.page ?? 1);
-  const limit = Math.max(1, params?.limit ?? currentLimit ?? DEFAULT_NOTIFICATIONS_LIMIT);
+  const limit = Math.max(
+    1,
+    params?.limit ?? currentLimit ?? DEFAULT_NOTIFICATIONS_LIMIT,
+  );
   const now = Date.now();
   const CACHE_TTL_MS = 60 * 1000; // 1 minute cache TTL
 

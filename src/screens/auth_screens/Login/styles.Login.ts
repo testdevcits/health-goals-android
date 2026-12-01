@@ -36,7 +36,7 @@ export const createLoginStyles = (theme: AppTheme) => {
       width: 56,
       height: 56,
       resizeMode: 'contain',
-      borderRadius: 14
+      borderRadius: 14,
     },
     // ── Form ─────────────────────────────────────
     formSection: {

@@ -81,8 +81,7 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
             ...(program.dailyLabel || program.dailyMinutes
               ? [
                   {
-                    value:
-                      program.dailyLabel || `${program.dailyMinutes}m`,
+                    value: program.dailyLabel || `${program.dailyMinutes}m`,
                     label: 'Per Day',
                   },
                 ]

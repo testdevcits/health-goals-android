@@ -38,7 +38,9 @@ const DiscoverClubCard: React.FC<DiscoverClubCardProps> = ({
           </AppText>
           <View style={styles.metaRow}>
             {club.city ? (
-              <View style={[styles.pill, { backgroundColor: colors.infoLight }]}>
+              <View
+                style={[styles.pill, { backgroundColor: colors.infoLight }]}
+              >
                 <AppText variant="caption" style={{ color: colors.info }} bold>
                   {club.city}
                 </AppText>

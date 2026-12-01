@@ -49,7 +49,9 @@ const RecommandedCard = ({
           </AppText>
 
           {item.tag ? (
-            <View style={[styles.tag, { backgroundColor: colors.primaryLight }]}>
+            <View
+              style={[styles.tag, { backgroundColor: colors.primaryLight }]}
+            >
               <AppText variant="caption" style={{ color: colors.primary }} bold>
                 {item.tag}
               </AppText>

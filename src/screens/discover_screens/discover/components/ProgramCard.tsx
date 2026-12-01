@@ -22,11 +22,7 @@ const ProgramCard = ({
   const dailyMeta =
     program.dailyLabel ||
     (program.dailyMinutes ? `${program.dailyMinutes}m` : null);
-  const metaText = [
-    `${program.durationDays}d`,
-    dailyMeta,
-    program.level,
-  ]
+  const metaText = [`${program.durationDays}d`, dailyMeta, program.level]
     .filter(Boolean)
     .join(' · ');
 
@@ -67,7 +63,9 @@ const ProgramCard = ({
       )}
 
       <View style={styles.bottomRow}>
-        <View style={[styles.programButton, { backgroundColor: colors.surface }]}>
+        <View
+          style={[styles.programButton, { backgroundColor: colors.surface }]}
+        >
           <AppText variant="buttonSm" style={{ color: colors.textPrimary }}>
             {ctaText}
           </AppText>
