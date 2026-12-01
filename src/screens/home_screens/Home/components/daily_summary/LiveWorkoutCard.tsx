@@ -10,14 +10,16 @@ import {
   type WorkoutSession,
 } from '../../../workout_sessions/workoutSessionStore';
 import { getWorkoutActivity } from '../../../workout_sessions/workoutActivities';
+import type { HealthDataState } from '../../../../../hooks/useTodayHealthData';
 import { createDailySummaryStyles } from './styles.DailySummary';
 
 interface LiveWorkoutCardProps {
   navigation: any;
+  healthDataState?: HealthDataState;
 }
 
 export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
-  ({ navigation }) => {
+  ({ navigation, healthDataState }) => {
     const { theme } = useTheme();
     const { colors } = theme;
     const styles = React.useMemo(
@@ -101,6 +103,21 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
       }
       return Math.floor((elapsedSeconds / 60) * activity.caloriesPerMinute);
     })();
+    const healthCalories = healthDataState?.data?.calories;
+    const healthDistanceKm =
+      typeof healthDataState?.data?.distanceMeters === 'number' &&
+      healthDataState.data.distanceMeters > 0
+        ? (healthDataState.data.distanceMeters / 1000).toFixed(2)
+        : null;
+
+    const displayCalories = workoutSession
+      ? workoutCalories.toLocaleString('en-US')
+      : healthDataState?.loading && healthCalories === undefined
+      ? '…'
+      : typeof healthCalories === 'number'
+      ? Math.round(healthCalories).toLocaleString('en-US')
+      : '0';
+
     const workoutStatus = !workoutSession
       ? 'Start workout'
       : isRunning
@@ -113,8 +130,8 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
         accessibilityRole="button"
         onPress={() => navigation.navigate('WorkoutSession')}
         style={styles.summaryCard}
-        accessibilityLabel={`${workoutStatus}: ${workoutCalories} kcal, ${distanceKm} kilometers${
-          activity ? `, ${activity.name}` : ''
+        accessibilityLabel={`${workoutStatus}: ${displayCalories} kcal, ${
+          activity ? `${distanceKm} kilometers, ${activity.name}` : healthDistanceKm ? `${healthDistanceKm} kilometers today` : 'tap to start'
         }`}
       >
         <View style={styles.runningHeader}>
@@ -130,7 +147,7 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
 
         <View style={styles.metricRow}>
           <AppText variant="body2" bold>
-            {workoutCalories}
+            {displayCalories}
           </AppText>
           <AppText variant="caption" secondary>
             {' '}
@@ -141,6 +158,8 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
         <AppText variant="caption" secondary>
           {activity
             ? `${distanceKm} km · ${activity.name}`
+            : healthDistanceKm
+            ? `${healthDistanceKm} km today · Tap to start`
             : 'Tap to start a workout'}
         </AppText>
 

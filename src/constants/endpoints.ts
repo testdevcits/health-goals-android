@@ -110,6 +110,26 @@ export const API_ENDPOINTS = {
     MARK_READ: (id: string) => `/notifications/${encodeURIComponent(id)}/read`,
     MARK_ALL_READ: '/notifications/read-all',
   },
+
+  // ── 8. DISCOVER ─────────────────────────────────────────
+  DISCOVER: {
+    HOME: '/discover/home',
+    PROGRAMS: '/discover/programs',
+    PROGRAM_DETAIL: (programId: string) =>
+      `/discover/programs/${encodeURIComponent(programId)}`,
+    START_PROGRAM: (programId: string) =>
+      `/discover/programs/${encodeURIComponent(programId)}/start`,
+    COMPLETE_PROGRAM_DAY: (programId: string, dayNumber: number) =>
+      `/discover/programs/${encodeURIComponent(programId)}/days/${dayNumber}/complete`,
+    CLUBS: '/discover/clubs',
+    JOIN_CLUB: (clubId: string) =>
+      `/discover/clubs/${encodeURIComponent(clubId)}/join`,
+    LEAVE_CLUB: (clubId: string) =>
+      `/discover/clubs/${encodeURIComponent(clubId)}/leave`,
+    HABITS: '/discover/habits',
+    COMPLETE_HABIT: (habitId: string) =>
+      `/discover/habits/${encodeURIComponent(habitId)}/complete`,
+  },
 } as const;
 
 export default API_ENDPOINTS;

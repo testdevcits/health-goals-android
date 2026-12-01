@@ -38,7 +38,10 @@ const DailySummary: React.FC<DailySummaryProps> = ({
           healthRefreshKey={healthRefreshKey}
           healthDataState={healthDataState}
         />
-        <LiveWorkoutCard navigation={navigation} />
+        <LiveWorkoutCard
+          navigation={navigation}
+          healthDataState={healthDataState}
+        />
       </View>
     </View>
   );
