@@ -223,13 +223,13 @@ const ProfileQuestionsModal: React.FC<{ enabled?: boolean }> = ({
                 }
                 style={styles.primaryAction}
               />
-              <AppButton
+              {/* <AppButton
                 title="Skip for now"
                 onPress={dismiss}
                 disabled={saving}
                 variant="ghost"
                 style={styles.skipAction}
-              />
+              /> */}
             </ScrollView>
           </View>
         </KeyboardAvoidingView>

@@ -93,6 +93,34 @@
 		<string>Inter_18pt-ExtraLight.ttf</string>
 		<string>Inter_28pt-Regular.ttf</string>
 		<string>Inter_24pt-Light.ttf</string>
+		<string>Roboto_Condensed-Regular.ttf</string>
+		<string>Roboto_SemiCondensed-ExtraLight.ttf</string>
+		<string>Roboto_SemiCondensed-Medium.ttf</string>
+		<string>Roboto_Condensed-Light.ttf</string>
+		<string>Roboto_Condensed-ExtraLight.ttf</string>
+		<string>Roboto_Condensed-Bold.ttf</string>
+		<string>Roboto_SemiCondensed-SemiBold.ttf</string>
+		<string>Roboto_SemiCondensed-Thin.ttf</string>
+		<string>Roboto-Regular.ttf</string>
+		<string>Roboto-Bold.ttf</string>
+		<string>Roboto_Condensed-Medium.ttf</string>
+		<string>Roboto-Black.ttf</string>
+		<string>Roboto-ExtraBold.ttf</string>
+		<string>Roboto_SemiCondensed-Regular.ttf</string>
+		<string>Roboto_Condensed-Black.ttf</string>
+		<string>Roboto-Medium.ttf</string>
+		<string>Roboto_SemiCondensed-Light.ttf</string>
+		<string>Roboto-BoldItalic.ttf</string>
+		<string>Roboto-Light.ttf</string>
+		<string>Roboto_Condensed-Thin.ttf</string>
+		<string>Roboto-Thin.ttf</string>
+		<string>Roboto-ExtraLight.ttf</string>
+		<string>Roboto_SemiCondensed-Bold.ttf</string>
+		<string>Roboto_SemiCondensed-ExtraBold.ttf</string>
+		<string>Roboto_Condensed-SemiBold.ttf</string>
+		<string>Roboto_Condensed-ExtraBold.ttf</string>
+		<string>Roboto_SemiCondensed-Black.ttf</string>
+		<string>Roboto-SemiBold.ttf</string>
 	</array>
 </dict>
 </plist>

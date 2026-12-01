@@ -108,6 +108,118 @@
     {
       "path": "src/assets/fonts/Inter_28pt-Thin.ttf",
       "sha1": "dfe9285979c848f94da3d3f7c7e4d13a5680143c"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Black.ttf",
+      "sha1": "fa67cf96c5f365d9eafe03f55354f1f37853c7e8"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Bold.ttf",
+      "sha1": "5ef5a3d7386318ad1305f351f943b062601d2128"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-ExtraBold.ttf",
+      "sha1": "2f59a332d7be0ed8a3b7e02d560536ead3827136"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-ExtraLight.ttf",
+      "sha1": "9c4891a075bb01994b9692db0005552729a9b830"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Light.ttf",
+      "sha1": "49a35841a361c62921591861122c1190356b6292"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Medium.ttf",
+      "sha1": "99242b3b4f64d1963d21408013dd0863b400276c"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Regular.ttf",
+      "sha1": "a21eeb745ef6108592f292b43127fff65bce11fb"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-SemiBold.ttf",
+      "sha1": "0978e47d31e045eb0bbd1696fa1996b68ba5f413"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_Condensed-Thin.ttf",
+      "sha1": "3231f5ae488abbb5d8264b35bc85cbc44f2af90f"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Black.ttf",
+      "sha1": "16221654bb777411a7012271a0be056e9072b1f5"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Bold.ttf",
+      "sha1": "2a93d1bfe0439175bdeda89148082ba2127a76fe"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-ExtraBold.ttf",
+      "sha1": "30cb5c6e0912d5ab1648a1643eda5f8c6f807e68"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-ExtraLight.ttf",
+      "sha1": "143cb9e5bd79f4b1059925e5624f810fa2156689"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Light.ttf",
+      "sha1": "948d89e2d320715f2ffb8ab668c57f4f3da9df8d"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Medium.ttf",
+      "sha1": "b5308740689fa332d5798a194536096fb206dd8b"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Regular.ttf",
+      "sha1": "3802ccce0e361045768cfc2080ed231b498c2e19"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-SemiBold.ttf",
+      "sha1": "8621a4eeac06ae6935c827ee4a31cbe54e4b02fb"
+    },
+    {
+      "path": "src/assets/fonts/Roboto_SemiCondensed-Thin.ttf",
+      "sha1": "c724714a35cc13af1748e206f5a7cc5118f2fd42"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Black.ttf",
+      "sha1": "c520b7611f05f00c7e7f1242e79843eb9ec77064"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Bold.ttf",
+      "sha1": "3e455f517354a45807648fbd3d71adbab2f4e905"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-BoldItalic.ttf",
+      "sha1": "8ab33235088894915a1160756fc3bdb72eadc3a1"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-ExtraBold.ttf",
+      "sha1": "0bece58fb4b50d007a69fdcb5b117bda8706995e"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-ExtraLight.ttf",
+      "sha1": "1bc09b9d781ae879134d8d7a5cf8885efbe89481"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Light.ttf",
+      "sha1": "30bc50e45fd3d8099e7d46d8ded5786b71ccdd5f"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Medium.ttf",
+      "sha1": "f81633398187756a347bc6d43aad7a8fc356171b"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Regular.ttf",
+      "sha1": "cb6cc5710764b9f06b8d8c923f961e3c1ceb7a59"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-SemiBold.ttf",
+      "sha1": "0e6b2ab8d1919b278a764ae7a884796c75fa9c49"
+    },
+    {
+      "path": "src/assets/fonts/Roboto-Thin.ttf",
+      "sha1": "876e1fffd9408cd94b1978facfe0423cb9c7b201"
     }
   ]
 }
