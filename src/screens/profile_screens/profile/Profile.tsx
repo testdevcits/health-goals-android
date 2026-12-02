@@ -50,7 +50,9 @@ const ProfileScreen: React.FC = () => {
     handleSignOut,
     name,
     profileImageUrl,
-    phone,
+    weightKg,
+    heightCm,
+    age,
     initials,
   } = useProfile(navigation, colors);
 
@@ -115,7 +117,10 @@ const ProfileScreen: React.FC = () => {
       <AppHeader
         title="Profile"
         subtitle="Your account, rewards, and settings"
-        isBack={false}
+        isBack={true}
+        showNotifications={false}
+        showProfile={false}
+
       />
 
       <ScrollView
@@ -161,18 +166,55 @@ const ProfileScreen: React.FC = () => {
                 {name || 'Your profile'}
               </AppText>
 
-              <AppText
-                variant="caption"
-                secondary
-                center
-                style={styles.emailText}
-              >
-                {[user?.email, phone].filter(Boolean).join(' · ') || ' '}
-              </AppText>
+              <View style={styles.bodyMetricsRow}>
+                {[
+                  {
+                    value: weightKg !== null ? `${weightKg}` : '—',
+                    unit: weightKg !== null ? ' kg' : '',
+                    label: 'Weight',
+                  },
+                  {
+                    value: heightCm !== null ? `${heightCm}` : '—',
+                    unit: heightCm !== null ? ' cm' : '',
+                    label: 'Height',
+                  },
+                  {
+                    value: age !== null ? `${age}` : '—',
+                    unit: '',
+                    label: 'Age',
+                  },
+                ].map((metric, index) => (
+                  <React.Fragment key={metric.label}>
+                    {index > 0 && (
+                      <View
+                        style={[
+                          styles.bodyMetricDivider,
+                          { backgroundColor: colors.border },
+                        ]}
+                      />
+                    )}
+                    <View style={styles.bodyMetricItem}>
+                      <View style={styles.bodyMetricValueRow}>
+                        <AppText variant="h3" bold>
+                          {metric.value}
+                        </AppText>
+                        {metric.unit ? (
+                          <AppText variant="body2" secondary>
+                            {metric.unit}
+                          </AppText>
+                        ) : null}
+                      </View>
+                      <AppText variant="caption" secondary>
+                        {metric.label}
+                      </AppText>
+                    </View>
+                  </React.Fragment>
+                ))}
+              </View>
             </View>
 
             {/* Rewards and activity summary */}
-            <View
+            {/* <View
               style={[styles.statsCard, { backgroundColor: colors.surface }]}
             >
               {[
@@ -205,7 +247,7 @@ const ProfileScreen: React.FC = () => {
                   </View>
                 </React.Fragment>
               ))}
-            </View>
+            </View> */}
 
             {/* Account menu */}
             <AppText variant="subtitle1" bold style={styles.sectionTitle}>

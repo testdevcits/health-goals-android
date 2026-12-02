@@ -64,6 +64,7 @@ const Notifications = () => {
             navigation.goBack();
           }}
           showNotifications={false}
+          showProfile={false}
         />
 
         {/* Section Header */}

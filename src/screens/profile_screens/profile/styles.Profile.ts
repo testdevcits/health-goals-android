@@ -58,6 +58,33 @@ const createStyles = (colors: AppColors) =>
       marginTop: spacing.xxs,
     },
 
+    bodyMetricsRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+      marginTop: spacing.md,
+      paddingHorizontal: spacing.md,
+    },
+
+    bodyMetricItem: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 2,
+    },
+
+    bodyMetricValueRow: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      justifyContent: 'center',
+    },
+
+    bodyMetricDivider: {
+      width: StyleSheet.hairlineWidth,
+      height: 28,
+    },
+
     statsCard: {
       flexDirection: 'row',
       alignItems: 'center',

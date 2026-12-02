@@ -160,12 +160,45 @@ export default function useProfile(
 
   const name = user?.name ?? '';
   const profileImageUrl = user?.profileImageUrl ?? '';
-  const device = user?.deviceProfile;
-  const phone = device
-    ? [device.brand || device.manufacturer, device.model]
-        .filter(Boolean)
-        .join(' ')
-    : '';
+  const weightKg =
+    typeof user?.weightKg === 'number'
+      ? user.weightKg
+      : typeof user?.profileAnswers?.weightKg === 'number'
+      ? user.profileAnswers.weightKg
+      : null;
+  const heightCm =
+    typeof user?.heightCm === 'number'
+      ? user.heightCm
+      : typeof user?.profileAnswers?.heightCm === 'number'
+      ? user.profileAnswers.heightCm
+      : null;
+  const birthDateRaw =
+    user?.birthDate ||
+    (typeof user?.profileAnswers?.birthDate === 'string'
+      ? user.profileAnswers.birthDate
+      : '');
+  const age = (() => {
+    if (!birthDateRaw) return null;
+    let parsed: Date | null = null;
+    const dmy = birthDateRaw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+    if (dmy) {
+      parsed = new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+    } else {
+      const ts = Date.parse(birthDateRaw);
+      if (Number.isFinite(ts)) parsed = new Date(ts);
+    }
+    if (!parsed || Number.isNaN(parsed.getTime())) return null;
+    const today = new Date();
+    let years = today.getFullYear() - parsed.getFullYear();
+    const monthDiff = today.getMonth() - parsed.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < parsed.getDate())
+    ) {
+      years -= 1;
+    }
+    return years >= 0 && years <= 130 ? years : null;
+  })();
   const initials =
     name
       .split(/\s+/)
@@ -190,7 +223,9 @@ export default function useProfile(
     handleSignOut,
     name,
     profileImageUrl,
-    phone,
+    weightKg,
+    heightCm,
+    age,
     initials,
   };
 }
