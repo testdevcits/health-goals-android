@@ -4,7 +4,7 @@ import { spacing } from '../../../theme/spacing';
 
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
-    container: { flex: 1, backgroundColor: colors.backgroundSecondary },
+    container: { flex: 1, backgroundColor: 'transparent' },
     scrollContent: {
       flexGrow: 1,
       paddingBottom: spacing.huge + spacing.xxxl,

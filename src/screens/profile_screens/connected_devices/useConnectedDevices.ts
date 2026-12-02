@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Alert,
-  AppState,
-  Linking,
-  PermissionsAndroid,
-  Platform,
-} from 'react-native';
+import { AppState, Linking, PermissionsAndroid, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { showAppToast } from '../../../utils/appToast';
+import { showAppConfirm } from '../../../utils/appConfirm';
 import { useFocusEffect } from '@react-navigation/native';
 import { ScanMode, State as BluetoothState } from 'react-native-ble-plx';
 import type { Device, Subscription } from 'react-native-ble-plx';
@@ -1006,10 +1002,11 @@ export default function useConnectedDevices(options?: {
     try {
       const granted = await requestBackgroundHealthReadPermission();
       if (!granted) {
-        Alert.alert(
-          'Background health access is off',
-          'Allow background access for Vitality in Health Connect settings to sync health data while the app is closed.',
-          [
+        showAppConfirm({
+          title: 'Background health access is off',
+          message:
+            'Allow background access for Vitality in Health Connect settings to sync health data while the app is closed.',
+          buttons: [
             { text: 'Not now', style: 'cancel' },
             {
               text: 'Open Health Connect',
@@ -1021,7 +1018,8 @@ export default function useConnectedDevices(options?: {
                     'Unable to open Health Connect settings:',
                     error,
                   );
-                  Alert.alert(
+                  showAppToast(
+                    'error',
                     'Could not open Health Connect',
                     'Open Health Connect from your device settings to manage Vitality’s access.',
                   );
@@ -1029,7 +1027,7 @@ export default function useConnectedDevices(options?: {
               },
             },
           ],
-        );
+        });
         return;
       }
 
@@ -1037,7 +1035,8 @@ export default function useConnectedDevices(options?: {
       setAutoSyncEnabled(true);
     } catch (error) {
       console.error('Unable to enable auto-sync:', error);
-      Alert.alert(
+      showAppToast(
+        'error',
         'Auto-sync could not be enabled',
         error instanceof Error
           ? error.message
@@ -1070,7 +1069,8 @@ export default function useConnectedDevices(options?: {
       .then(() => setAutoSyncEnabled(false))
       .catch(error => {
         console.error('Unable to disable auto-sync:', error);
-        Alert.alert(
+        showAppToast(
+          'error',
           'Could not turn off auto-sync',
           'Vitality could not update this setting. Please try again.',
         );

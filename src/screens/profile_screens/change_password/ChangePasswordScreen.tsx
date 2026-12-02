@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppButton, AppHeader, AppInput, AppText } from '../../../components';
 import { ProfileScreenNavigation } from '../components/ProfileScreenLayout';
-import { useTheme } from '../../../theme/useTheme';
 import { spacing } from '../../../theme/spacing';
 import { apiErrorMessage } from '../../../services/api';
 import { changePassword, clearSession } from '../../../services/auth';
@@ -20,8 +19,6 @@ const ChangePasswordScreen: React.FC<{
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const dispatch = useAppDispatch();
-  const { theme } = useTheme();
-  const { colors } = theme;
   const submit = async () => {
     if (loading) return;
     setSubmitted(true);
@@ -64,12 +61,7 @@ const ChangePasswordScreen: React.FC<{
   };
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.backgroundSecondary },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: 'transparent' }]}>
       <AppHeader
         title="Change Password"
         subtitle="Keep your account secure"

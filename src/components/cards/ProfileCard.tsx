@@ -11,7 +11,10 @@ const ProfileCard: React.FC<{
     <View
       style={[
         styles.card,
-        { backgroundColor: colors.surface, shadowColor: colors.textPrimary },
+        {
+          backgroundColor: colors.glassSurface,
+          borderColor: colors.glassBorder,
+        },
         style,
       ]}
     >
@@ -25,10 +28,7 @@ export default memo(ProfileCard);
 const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
+    borderWidth: 1,
     overflow: 'hidden',
-    elevation: 2,
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
   },
 });

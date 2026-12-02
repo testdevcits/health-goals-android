@@ -29,3 +29,5 @@ export { default as LogoutModal } from './common/logout_modal/LogoutModal';
 export { default as ScrollableValuePickerModal } from './common/scrollable_valuepicker_modal/ScrollableValuePickerModal';
 export { default as AestheticRulerPickerModal } from './common/aesthetic_rulerpicker_modal/AestheticRulerPickerModal';
 export { default as FitnessAvatar } from './common/FitnessAvatar';
+export { default as GlassBackground } from './common/GlassBackground';
+export { default as GlassCard } from './common/GlassCard';

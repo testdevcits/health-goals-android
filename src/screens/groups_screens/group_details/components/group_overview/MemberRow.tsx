@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
-import { View, Pressable, Alert } from 'react-native';
+import { View, Pressable } from 'react-native';
 import { AppText } from '../../../../../components';
+import { showAppToast } from '../../../../../utils/appToast';
 import { Member, formatSteps } from '../../constants';
 import { MemberAvatar } from './MemberAvatar';
 
@@ -18,7 +19,8 @@ export const MemberRow: React.FC<MemberRowProps> = memo(
       <Pressable
         accessibilityRole="button"
         onPress={() =>
-          Alert.alert(
+          showAppToast(
+            'info',
             member.name,
             `${formatSteps(member.steps)} steps · ${
               member.streak

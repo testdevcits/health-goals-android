@@ -7,7 +7,7 @@ export const createAiChatBotStyles = (theme: AppTheme) => {
   return StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     keyboardContainer: {
       flex: 1,

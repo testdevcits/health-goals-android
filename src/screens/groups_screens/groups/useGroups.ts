@@ -1,5 +1,5 @@
-import { Alert } from 'react-native';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { DeviceEventEmitter } from 'react-native';
 import { authenticatedRequest } from '../../../services/authenticatedApi';
 import { API_ENDPOINTS } from '../../../constants';
 import { apiErrorMessage } from '../../../services/api';
@@ -62,6 +62,16 @@ const useGroups = () => {
     }, [refresh]),
   );
 
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener(
+      'COMMUNITY_FEED_POST_CREATED',
+      () => {
+        void refresh(true);
+      },
+    );
+    return () => sub.remove();
+  }, [refresh]);
+
   const [createModalVisible, setCreateModalVisible] = useState(false);
 
   const [groupName, setGroupName] = useState('');
@@ -84,7 +94,11 @@ const useGroups = () => {
     const name = groupName.trim();
 
     if (!name) {
-      Alert.alert('Group name required', 'Please enter a group name.');
+      showAppToast(
+        'warning',
+        'Group name required',
+        'Please enter a group name.',
+      );
       return;
     }
 

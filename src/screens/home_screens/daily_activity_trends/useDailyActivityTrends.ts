@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import { authenticatedRequest } from '../../../services/authenticatedApi';
@@ -345,12 +344,20 @@ export default function useDailyActivityTrends() {
   const saveGoal = () => {
     const normalizedGoal = goalDraft.trim();
     if (!normalizedGoal || !/\d/.test(normalizedGoal)) {
-      Alert.alert('Invalid goal', 'Enter a goal that includes a number.');
+      showAppToast(
+        'warning',
+        'Invalid goal',
+        'Enter a goal that includes a number.',
+      );
       return;
     }
     const numericGoal = Number(normalizedGoal.replace(/,/g, ''));
     if (!Number.isFinite(numericGoal) || numericGoal <= 0) {
-      Alert.alert('Invalid goal', 'Enter a number greater than zero.');
+      showAppToast(
+        'warning',
+        'Invalid goal',
+        'Enter a number greater than zero.',
+      );
       return;
     }
     const storedTarget =

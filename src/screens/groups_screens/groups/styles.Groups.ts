@@ -4,7 +4,7 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
 
     tabs: {

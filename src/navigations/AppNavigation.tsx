@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import {
   createNavigationContainerRef,
+  DefaultTheme,
   NavigationContainer,
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -173,6 +174,15 @@ const AppNavigation = () => {
     <>
       <NavigationContainer
         ref={navigationRef}
+        theme={{
+          ...DefaultTheme,
+          dark: theme.isDark,
+          colors: {
+            ...DefaultTheme.colors,
+            background: 'transparent',
+            card: 'transparent',
+          },
+        }}
         onReady={() => {
           if (pendingLoginReset.current) {
             pendingLoginReset.current = false;
@@ -185,7 +195,11 @@ const AppNavigation = () => {
       >
         <Stack.Navigator
           initialRouteName={initialRoute}
-          screenOptions={{ headerShown: false, animation: 'fade' }}
+          screenOptions={{
+            headerShown: false,
+            animation: 'fade',
+            contentStyle: { backgroundColor: 'transparent' },
+          }}
         >
           <Stack.Screen name="Splash" component={SplashScreen} />
           {/* <Stack.Screen name="Onboarding" component={OnboardingScreen} /> */}

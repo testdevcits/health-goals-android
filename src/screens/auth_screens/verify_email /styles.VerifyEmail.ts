@@ -7,7 +7,7 @@ const createStyles = (theme: ReturnType<typeof useTheme>['theme']) => {
   return StyleSheet.create({
     keyboardView: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       flexGrow: 1,

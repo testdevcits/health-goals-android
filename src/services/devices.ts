@@ -1,8 +1,9 @@
 import * as Keychain from 'react-native-keychain';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { authenticatedRequest } from './authenticatedApi';
 import { readSession } from './auth';
 import { API_ENDPOINTS } from '../constants/endpoints';
+import { showAppToast } from '../utils/appToast';
 
 const INSTALL_ID_SERVICE = 'com.vitality.device-id';
 let registration: Promise<string> | null = null;
@@ -83,18 +84,18 @@ export async function syncPhoneProfile(): Promise<string> {
       response.warning.trim().length > 0
     ) {
       setTimeout(() => {
-        Alert.alert('Shared Device Notice', response.warning as string, [
-          { text: 'OK', style: 'default' },
-        ]);
+        showAppToast(
+          'warning',
+          'Shared Device Notice',
+          response.warning as string,
+        );
       }, 100);
     } else if (
       typeof warningMessage === 'string' &&
       warningMessage.toLowerCase().includes('associated with another account')
     ) {
       setTimeout(() => {
-        Alert.alert('Shared Device Notice', warningMessage, [
-          { text: 'OK', style: 'default' },
-        ]);
+        showAppToast('warning', 'Shared Device Notice', warningMessage);
       }, 100);
     }
     return deviceIdentifier;
@@ -156,18 +157,18 @@ export async function ensureHealthConnectDevice(): Promise<string> {
         created.warning.trim().length > 0
       ) {
         setTimeout(() => {
-          Alert.alert('Shared Device Notice', created.warning as string, [
-            { text: 'OK', style: 'default' },
-          ]);
+          showAppToast(
+            'warning',
+            'Shared Device Notice',
+            created.warning as string,
+          );
         }, 100);
       } else if (
         typeof warningMessage === 'string' &&
         warningMessage.toLowerCase().includes('associated with another account')
       ) {
         setTimeout(() => {
-          Alert.alert('Shared Device Notice', warningMessage, [
-            { text: 'OK', style: 'default' },
-          ]);
+          showAppToast('warning', 'Shared Device Notice', warningMessage);
         }, 100);
       }
       if (!created.device?.id) {

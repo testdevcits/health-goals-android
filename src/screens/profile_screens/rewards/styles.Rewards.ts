@@ -8,7 +8,7 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       flexGrow: 1,

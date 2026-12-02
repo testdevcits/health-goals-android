@@ -15,6 +15,7 @@ import EmailSupport from '../screens/profile_screens/help_support/screens/email_
 import CommunityGuidelines from '../screens/profile_screens/help_support/screens/community_guidelines/CommunityGuidelines';
 import PrivacyPolicyScreen from '../screens/profile_screens/privacy_policy/PrivacyPolicyScreen';
 import AboutVitalityScreen from '../screens/profile_screens/about_vitality/AboutVitalityScreen';
+import DeleteAccountScreen from '../screens/profile_screens/delete_account/DeleteAccountScreen';
 
 export type RootStackParamList = {
   Profile: undefined;
@@ -31,6 +32,7 @@ export type RootStackParamList = {
   CommunityGuidelines: undefined;
   PrivacyPolicy: undefined;
   AboutVitality: undefined;
+  DeleteAccount: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -58,6 +60,7 @@ const ProfileStack = () => {
       />
       <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
       <Stack.Screen name="AboutVitality" component={AboutVitalityScreen} />
+      <Stack.Screen name="DeleteAccount" component={DeleteAccountScreen} />
     </Stack.Navigator>
   );
 };

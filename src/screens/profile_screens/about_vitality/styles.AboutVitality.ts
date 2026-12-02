@@ -8,7 +8,7 @@ export const createAboutVitalityStyles = (theme: AppTheme) => {
   return StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       paddingHorizontal: spacing.lg,

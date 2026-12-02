@@ -22,8 +22,8 @@ export const EmptyWorkoutsView: React.FC<EmptyWorkoutsViewProps> = ({
       style={[
         styles.emptyCard,
         {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
+          backgroundColor: colors.glassSurface,
+          borderColor: colors.glassBorder,
         },
       ]}
     >

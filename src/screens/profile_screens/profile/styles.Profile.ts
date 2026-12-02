@@ -9,43 +9,39 @@ const createStyles = (colors: AppColors) =>
       flex: 1,
     },
 
-    editIconContainer: {
-      position: 'absolute',
-      bottom: -2,
-      right: -2,
-      width: 30,
-      height: 30,
-      borderRadius: radius.full,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: 2,
-    },
-
     scrollContent: {
       paddingHorizontal: spacing.base,
     },
 
-    profileSection: {
+    profileHeroCard: {
+      borderRadius: radius.xxl,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurface,
+      paddingTop: spacing.lg,
+      paddingBottom: spacing.base,
+      paddingHorizontal: spacing.base,
       alignItems: 'center',
-      paddingTop: spacing.xl,
-      paddingBottom: spacing.lg,
+      marginTop: spacing.sm,
+      marginBottom: spacing.md,
+    },
+
+    avatarRing: {
+      width: 88,
+      height: 88,
+      borderRadius: radius.full,
+      padding: 3,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
 
     largeAvatar: {
-      width: 84,
-      height: 84,
+      width: '100%',
+      height: '100%',
       borderRadius: radius.full,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.info,
-      borderWidth: 4,
-      borderColor: colors.surface,
-      elevation: 4,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
+      backgroundColor: colors.surfaceElevated,
     },
 
     avatarImage: {
@@ -54,8 +50,18 @@ const createStyles = (colors: AppColors) =>
       borderRadius: radius.full,
     },
 
-    emailText: {
-      marginTop: spacing.xxs,
+    editIconContainer: {
+      position: 'absolute',
+      bottom: 0,
+      right: 0,
+      width: 28,
+      height: 28,
+      borderRadius: radius.full,
+      backgroundColor: colors.primary,
+      borderWidth: 2,
+      borderColor: colors.background,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
 
     bodyMetricsRow: {
@@ -64,7 +70,9 @@ const createStyles = (colors: AppColors) =>
       justifyContent: 'center',
       width: '100%',
       marginTop: spacing.md,
-      paddingHorizontal: spacing.md,
+      paddingTop: spacing.md,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.glassBorder,
     },
 
     bodyMetricItem: {
@@ -85,51 +93,53 @@ const createStyles = (colors: AppColors) =>
       height: 28,
     },
 
-    statsCard: {
+    quickPillsRow: {
       flexDirection: 'row',
-      alignItems: 'center',
-      borderRadius: radius.lg,
-      paddingVertical: spacing.md,
-      paddingHorizontal: spacing.xs,
+      gap: spacing.sm,
       marginBottom: spacing.lg,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
     },
 
-    statItem: {
+    quickPill: {
       flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurface,
+      paddingVertical: spacing.sm + 2,
+      paddingHorizontal: spacing.md,
+    },
+
+    quickPillIcon: {
+      width: 34,
+      height: 34,
+      borderRadius: radius.md,
       alignItems: 'center',
       justifyContent: 'center',
     },
 
-    statDivider: {
-      width: StyleSheet.hairlineWidth,
-      height: 32,
-    },
-
     sectionTitle: {
-      marginBottom: spacing.md,
+      marginBottom: spacing.sm,
+      marginLeft: spacing.xxs,
     },
 
     menuCard: {
-      borderRadius: radius.lg,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurface,
       overflow: 'hidden',
       marginBottom: spacing.lg,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
     },
 
     menuRow: {
-      minHeight: 67,
+      minHeight: 58,
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm + 2,
       gap: spacing.md,
     },
 
@@ -141,8 +151,9 @@ const createStyles = (colors: AppColors) =>
       justifyContent: 'center',
     },
 
-    menuTitle: {
+    menuTextWrap: {
       flex: 1,
+      gap: 1,
     },
   });
 

@@ -27,8 +27,10 @@ const NotificationCard = ({
       style={[
         styles.notificationCard,
         {
-          backgroundColor: item?.unread ? colors.primaryLight : colors.surface,
-          borderColor: item?.unread ? colors.primary : colors.border,
+          backgroundColor: item?.unread
+            ? colors.primaryLight
+            : colors.glassSurface,
+          borderColor: item?.unread ? colors.primary : colors.glassBorder,
           borderRadius: radius.lg,
         },
       ]}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Alert } from 'react-native';
 import { requestPasswordReset } from '../../../services/auth';
 import { apiErrorMessage } from '../../../services/api';
+import { showAppToast } from '../../../utils/appToast';
 
 const validateEmail = (v: string): string => {
   if (!v.trim()) return 'Email is required';
@@ -33,7 +33,7 @@ const useForgotPassword = ({ navigation }: UseForgotPasswordProps) => {
         email: email.trim(),
       });
     } catch (e) {
-      Alert.alert('Could not request reset', apiErrorMessage(e));
+      showAppToast('error', 'Could not request reset', apiErrorMessage(e));
     } finally {
       setLoading(false);
     }

@@ -16,6 +16,7 @@ export const API_ENDPOINTS = {
     LOGOUT: '/auth/logout',
     GOOGLE_SIGN_IN: '/auth/google',
     ME: '/auth/me',
+    DELETE_ACCOUNT: '/auth/me',
     PROFILE_IMAGE: '/auth/me/profile-image',
     PROFILE_QUESTIONS: '/auth/me/profile-questions',
     PROFILE_ANSWERS: '/auth/me/profile-answers',

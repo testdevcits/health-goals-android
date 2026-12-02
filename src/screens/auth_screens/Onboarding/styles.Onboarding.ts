@@ -6,7 +6,7 @@ const createOnboardingStyles = (theme: any) => {
   return StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: 'transparent',
     },
     content: {
       flexGrow: 1,

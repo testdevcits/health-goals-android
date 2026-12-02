@@ -58,12 +58,7 @@ const Settings = ({ navigation }: { navigation: SettingsNavigation }) => {
   } = useSettings();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.backgroundSecondary },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: 'transparent' }]}>
       <StatusBar
         barStyle={theme.isDark ? 'light-content' : 'dark-content'}
         backgroundColor={colors.backgroundSecondary}
@@ -153,8 +148,8 @@ const Settings = ({ navigation }: { navigation: SettingsNavigation }) => {
                 backgroundHealthSyncLoading
                   ? 'Checking background access…'
                   : backgroundHealthSync
-                    ? 'Periodically sync approved Health Connect data'
-                    : 'Sync approved health data while the app is closed'
+                  ? 'Periodically sync approved Health Connect data'
+                  : 'Sync approved health data while the app is closed'
               }
               switchValue={backgroundHealthSync}
               onSwitchChange={handleBackgroundHealthSyncChange}
@@ -205,7 +200,7 @@ const Settings = ({ navigation }: { navigation: SettingsNavigation }) => {
                 paddingBottom: Math.max(insets.bottom, spacing.xl),
               },
             ]}
-            onPress={() => { }}
+            onPress={() => {}}
           >
             <View style={[styles.handle, { backgroundColor: colors.border }]} />
             <View style={styles.sheetHeader}>
@@ -228,33 +223,33 @@ const Settings = ({ navigation }: { navigation: SettingsNavigation }) => {
             </View>
             {activeGroup
               ? groupOptions[activeGroup].map((option, index) => {
-                const selected = selectedValues[activeGroup] === option;
-                return (
-                  <Pressable
-                    key={option}
-                    onPress={() => selectValue(activeGroup, option)}
-                    style={[
-                      styles.option,
-                      { borderBottomColor: colors.border },
-                      index === groupOptions[activeGroup].length - 1 &&
-                      styles.lastOption,
-                    ]}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                  >
-                    <AppText variant="body2" bold={selected}>
-                      {option}
-                    </AppText>
-                    {selected ? (
-                      <AppIcon
-                        name="Check"
-                        size={18}
-                        color={colors.primary}
-                      />
-                    ) : null}
-                  </Pressable>
-                );
-              })
+                  const selected = selectedValues[activeGroup] === option;
+                  return (
+                    <Pressable
+                      key={option}
+                      onPress={() => selectValue(activeGroup, option)}
+                      style={[
+                        styles.option,
+                        { borderBottomColor: colors.border },
+                        index === groupOptions[activeGroup].length - 1 &&
+                          styles.lastOption,
+                      ]}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected }}
+                    >
+                      <AppText variant="body2" bold={selected}>
+                        {option}
+                      </AppText>
+                      {selected ? (
+                        <AppIcon
+                          name="Check"
+                          size={18}
+                          color={colors.primary}
+                        />
+                      ) : null}
+                    </Pressable>
+                  );
+                })
               : null}
           </Pressable>
         </Pressable>

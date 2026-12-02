@@ -7,7 +7,7 @@ export const createDailyActivityStyles = (theme: AppTheme) => {
   return StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
 
     scrollContent: {

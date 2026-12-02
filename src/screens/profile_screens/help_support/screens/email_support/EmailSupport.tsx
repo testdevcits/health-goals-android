@@ -1,7 +1,8 @@
 import React from 'react';
-import { Alert, Linking, ScrollView, StatusBar, View } from 'react-native';
+import { Linking, ScrollView, StatusBar, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppButton, AppHeader, AppText } from '../../../../../components';
+import { showAppToast } from '../../../../../utils/appToast';
 import AppIcon from '../../../../../assets/appicon/AppIcon';
 import type { RootStackParamList } from '../../../../../navigations/ProfileStack';
 import { useTheme } from '../../../../../theme/useTheme';
@@ -24,13 +25,15 @@ const EmailSupport: React.FC<Props> = ({ navigation }) => {
       if (canOpen) {
         await Linking.openURL(mailtoUrl);
       } else {
-        Alert.alert(
+        showAppToast(
+          'info',
           'Email Support',
           `No default email app was found. You can email us directly at ${SUPPORT_EMAIL}.`,
         );
       }
     } catch {
-      Alert.alert(
+      showAppToast(
+        'info',
         'Email Support',
         `Please send your message directly to ${SUPPORT_EMAIL}.`,
       );

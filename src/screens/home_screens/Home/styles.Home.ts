@@ -12,7 +12,7 @@ const buildHomeStyles = (theme: AppTheme) => {
     // ── Root ──────────────────────────────────────
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scroll: {
       flexGrow: 1,
@@ -27,7 +27,7 @@ const buildHomeStyles = (theme: AppTheme) => {
       paddingHorizontal: spacing.xl,
       paddingTop: spacing.lg,
       paddingBottom: spacing.md,
-      backgroundColor: colors.background,
+      backgroundColor: 'transparent',
     },
     headerLeft: {
       flex: 1,

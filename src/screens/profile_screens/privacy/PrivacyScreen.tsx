@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   ProfileScreenNavigation,
   ProfileSectionLabel,
@@ -14,6 +14,7 @@ import {
 } from '../../../components';
 import { useTheme } from '../../../theme/useTheme';
 import { spacing } from '../../../theme/spacing';
+import { showAppToast } from '../../../utils/appToast';
 
 const PrivacyScreen: React.FC<{ navigation: ProfileScreenNavigation }> = ({
   navigation,
@@ -29,19 +30,15 @@ const PrivacyScreen: React.FC<{ navigation: ProfileScreenNavigation }> = ({
 
   const handleDeleteConfirmation = () => {
     setDeleteAccount(false);
-    Alert.alert(
+    showAppToast(
+      'warning',
       'Account deletion unavailable',
       'Account deletion is not connected yet. No account data has been deleted.',
     );
   };
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.backgroundSecondary },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: 'transparent' }]}>
       <AppHeader
         title="Privacy & Permissions"
         subtitle="Control who sees your data"
@@ -94,7 +91,8 @@ const PrivacyScreen: React.FC<{ navigation: ProfileScreenNavigation }> = ({
             title="Export My Data"
             detail="Download a copy of your health records"
             onPress={() =>
-              Alert.alert(
+              showAppToast(
+                'info',
                 'Data export requested',
                 'We will notify you when your export is ready.',
               )

@@ -10,12 +10,12 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
 
     feedList: {
       paddingHorizontal: spacing.base,
-      paddingBottom: spacing.xxl + spacing.lg,
+      paddingBottom: 100,
     },
 
     floatingButton: {
       position: 'absolute',
-      bottom: spacing.lg,
+      bottom: 92,
       right: spacing.base,
       width: 56,
       height: 56,
@@ -32,34 +32,64 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
     },
 
     feedCard: {
-      backgroundColor: colors.surface,
-      borderRadius: radius.lg,
-      padding: spacing.md,
+      backgroundColor: colors.glassSurface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      padding: spacing.base,
       marginBottom: spacing.md,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 7,
-      shadowOffset: { width: 0, height: 3 },
+      gap: spacing.sm + 2,
     },
 
     postHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.sm,
+      gap: spacing.sm + 2,
     },
 
     postAvatar: {
-      width: 38,
-      height: 38,
+      width: 42,
+      height: 42,
       borderRadius: radius.full,
       alignItems: 'center',
       justifyContent: 'center',
+      overflow: 'hidden',
+    },
+
+    postAvatarImg: {
+      width: '100%',
+      height: '100%',
     },
 
     postAuthorInfo: {
       flex: 1,
       minWidth: 0,
+      gap: 2,
+    },
+
+    authorMetaRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 6,
+    },
+
+    visibilityBadge: {
+      paddingHorizontal: 7,
+      paddingVertical: 1,
+      borderRadius: radius.full,
+      backgroundColor: colors.primaryLight,
+    },
+
+    emojiBadge: {
+      width: 36,
+      height: 36,
+      borderRadius: radius.md,
+      backgroundColor: colors.glassSurfaceStrong,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
 
     postEmoji: {
@@ -67,22 +97,47 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
     },
 
     postMessage: {
-      marginTop: spacing.md,
-      marginBottom: spacing.md,
+      lineHeight: 21,
     },
 
-    postActions: {
+    activityPill: {
       flexDirection: 'row',
       alignItems: 'center',
-      flexWrap: 'wrap',
-      gap: spacing.base,
+      justifyContent: 'space-between',
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm + 2,
+      borderRadius: radius.lg,
+      backgroundColor: colors.glassSurfaceStrong,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
     },
 
-    postAction: {
+    activityLeft: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.xs,
-      minHeight: 24,
+      gap: spacing.sm,
+    },
+
+    activityIconBox: {
+      width: 32,
+      height: 32,
+      borderRadius: radius.md,
+      backgroundColor: colors.primaryLight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
+    mediaWrap: {
+      borderRadius: radius.lg,
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+    },
+
+    mediaImage: {
+      width: '100%',
+      height: 210,
+      backgroundColor: colors.surfaceElevated,
     },
   });
 

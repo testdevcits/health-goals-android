@@ -1,4 +1,5 @@
 import { authenticatedRequest } from './authenticatedApi';
+import { clearSession } from './auth';
 import { API_ENDPOINTS } from '../constants/endpoints';
 
 export type UserProfile = {
@@ -107,4 +108,13 @@ function normalizeUserProfile(user: UserProfile): UserProfile {
       ? genderAnswer
       : user.gender,
   };
+}
+
+export async function deleteMyAccount(reason?: string): Promise<void> {
+  await authenticatedRequest(
+    'DELETE',
+    API_ENDPOINTS.AUTH.DELETE_ACCOUNT,
+    reason ? { reason } : undefined,
+  );
+  await clearSession();
 }

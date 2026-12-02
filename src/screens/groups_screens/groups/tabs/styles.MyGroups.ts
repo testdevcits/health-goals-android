@@ -8,17 +8,14 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
     groupCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.surface,
+      backgroundColor: colors.glassSurface,
       borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
       padding: spacing.md,
       marginBottom: spacing.md,
       minHeight: 108,
       gap: spacing.md,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 7,
-      shadowOffset: { width: 0, height: 3 },
     },
 
     groupIcon: {

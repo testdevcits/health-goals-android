@@ -11,6 +11,7 @@ import {
   createBottomTabNavigator,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import HomeStack from './HomeStack';
@@ -79,7 +80,15 @@ const FloatingPillTabBar: React.FC<BottomTabBarProps> = ({
     };
   }, []);
 
-  if (keyboardVisible) {
+  const focusedRoute = state.routes[state.index];
+  const focusedOptions = focusedRoute
+    ? descriptors[focusedRoute.key]?.options
+    : undefined;
+  const flattenedTabBarStyle = StyleSheet.flatten(
+    focusedOptions?.tabBarStyle,
+  ) as { display?: string } | undefined;
+
+  if (keyboardVisible || flattenedTabBarStyle?.display === 'none') {
     return null;
   }
 
@@ -93,7 +102,7 @@ const FloatingPillTabBar: React.FC<BottomTabBarProps> = ({
       style={[
         styles.outerWrapper,
         {
-          backgroundColor: colors.backgroundSecondary,
+          backgroundColor: 'transparent',
           paddingBottom: Math.max(insets.bottom, spacing.sm),
         },
       ]}
@@ -190,6 +199,7 @@ const MainTabNavigation = () => {
         lazy: true,
         animation: 'none',
         tabBarHideOnKeyboard: true,
+        sceneStyle: { backgroundColor: 'transparent' },
       }}
     >
       <Tab.Screen
@@ -213,9 +223,14 @@ const MainTabNavigation = () => {
       <Tab.Screen
         name="GroupsTab"
         component={GroupsStack}
-        options={{
-          tabBarLabel: 'Groups',
-          tabBarIcon: GroupsTabIcon,
+        options={({ route }) => {
+          const routeName = getFocusedRouteNameFromRoute(route) ?? 'Groups';
+          return {
+            tabBarLabel: 'Groups',
+            tabBarIcon: GroupsTabIcon,
+            tabBarStyle:
+              routeName === 'CreateFeedPost' ? { display: 'none' } : undefined,
+          };
         }}
       />
 

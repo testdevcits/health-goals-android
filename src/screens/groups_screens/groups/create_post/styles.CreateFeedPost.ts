@@ -1,0 +1,176 @@
+import { StyleSheet } from 'react-native';
+import type { AppTheme } from '../../../../theme';
+
+export const createFeedPostScreenStyles = (theme: AppTheme) => {
+  const { colors, spacing, radius } = theme;
+
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: 'transparent',
+    },
+    keyboardView: {
+      flex: 1,
+    },
+    scrollContent: {
+      paddingHorizontal: spacing.base,
+      paddingTop: spacing.sm,
+      paddingBottom: spacing.xl,
+      gap: spacing.md,
+    },
+    card: {
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurface,
+      padding: spacing.base,
+      gap: spacing.sm,
+    },
+    cardHeaderRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    messageInput: {
+      minHeight: 110,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurfaceStrong,
+      padding: spacing.md,
+      textAlignVertical: 'top',
+      fontSize: 15,
+      lineHeight: 22,
+    },
+    charCount: {
+      alignSelf: 'flex-end',
+    },
+    emojiRow: {
+      flexDirection: 'row',
+      gap: spacing.xs,
+      paddingTop: spacing.xs,
+    },
+    emojiChip: {
+      width: 42,
+      height: 42,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    emojiText: {
+      fontSize: 20,
+    },
+    chipsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: spacing.xs,
+    },
+    horizontalChips: {
+      flexDirection: 'row',
+      gap: spacing.xs,
+    },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 8,
+      borderRadius: radius.full,
+      borderWidth: 1,
+    },
+    activityValueRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      marginTop: spacing.xs,
+    },
+    activityValueInput: {
+      flex: 1,
+      minHeight: 44,
+      borderRadius: radius.md,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurfaceStrong,
+      paddingHorizontal: spacing.md,
+      fontSize: 15,
+    },
+    unitBadge: {
+      minHeight: 44,
+      paddingHorizontal: spacing.md,
+      borderRadius: radius.md,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurfaceStrong,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    mediaActionsRow: {
+      flexDirection: 'row',
+      gap: spacing.sm,
+    },
+    mediaActionBtn: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xs,
+      minHeight: 44,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurfaceStrong,
+    },
+    urlInputRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      marginTop: spacing.xs,
+    },
+    urlInput: {
+      flex: 1,
+      minHeight: 42,
+      borderRadius: radius.md,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+      backgroundColor: colors.glassSurfaceStrong,
+      paddingHorizontal: spacing.md,
+      fontSize: 14,
+    },
+    urlAddBtn: {
+      minHeight: 42,
+      paddingHorizontal: spacing.md,
+      borderRadius: radius.md,
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    mediaPreviewWrap: {
+      position: 'relative',
+      borderRadius: radius.lg,
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
+    },
+    mediaPreview: {
+      width: '100%',
+      height: 190,
+      backgroundColor: colors.surfaceElevated,
+    },
+    removeMediaBtn: {
+      position: 'absolute',
+      top: spacing.sm,
+      right: spacing.sm,
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      backgroundColor: 'rgba(0,0,0,0.65)',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    footer: {
+      paddingHorizontal: spacing.base,
+      paddingTop: spacing.sm,
+    },
+  });
+};

@@ -8,21 +8,23 @@ import {
   StatusBar,
   Share,
 } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../../theme/useTheme';
-import { AppHeader, AppSettingsRow, AppText } from '../../../components';
+import {
+  AppEmptyState,
+  AppErrorView,
+  AppHeader,
+  AppLoader,
+  AppText,
+  LogoutModal,
+} from '../../../components';
 import { spacing } from '../../../theme/spacing';
 import createStyles from './styles.Profile';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigations/ProfileStack';
-import {
-  AppEmptyState,
-  AppErrorView,
-  AppLoader,
-  LogoutModal,
-} from '../../../components';
 import useProfile from './useProfile';
 import AppIcon from '../../../assets/appicon/AppIcon';
 
@@ -61,30 +63,35 @@ const ProfileScreen: React.FC = () => {
       {
         id: 'about',
         title: 'About Vitality',
+        subtitle: 'App version & mission',
         icon: 'Info' as const,
         onPress: () => navigation.navigate('AboutVitality'),
       },
       {
         id: 'terms',
         title: 'Terms & Conditions',
+        subtitle: 'Community & usage rules',
         icon: 'FileText' as const,
         onPress: () => navigation.navigate('CommunityGuidelines'),
       },
       {
         id: 'privacy-policy',
         title: 'Privacy Policy',
+        subtitle: 'How your health data is protected',
         icon: 'LockKeyhole' as const,
         onPress: () => navigation.navigate('PrivacyPolicy'),
       },
       {
         id: 'contact',
         title: 'Contact Us',
+        subtitle: 'Reach our support team',
         icon: 'Headphones' as const,
         onPress: () => navigation.navigate('HelpSupport'),
       },
       {
         id: 'share',
         title: 'Share the App',
+        subtitle: 'Invite friends to Vitality',
         icon: 'Share2' as const,
         onPress: async () => {
           try {
@@ -103,12 +110,7 @@ const ProfileScreen: React.FC = () => {
   );
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.backgroundSecondary },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: 'transparent' }]}>
       <StatusBar
         barStyle={theme.isDark ? 'light-content' : 'dark-content'}
         backgroundColor={colors.surface}
@@ -117,17 +119,16 @@ const ProfileScreen: React.FC = () => {
       <AppHeader
         title="Profile"
         subtitle="Your account, rewards, and settings"
-        isBack={true}
+        isBack={false}
         showNotifications={false}
         showProfile={false}
-
       />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + spacing.xl },
+          { paddingBottom: insets.bottom + 100 },
         ]}
       >
         {!user && profileLoading ? (
@@ -141,30 +142,45 @@ const ProfileScreen: React.FC = () => {
           />
         ) : (
           <>
-            {/* Profile information */}
-            <View style={styles.profileSection}>
+            {/* Profile Hero Card */}
+            <View style={styles.profileHeroCard}>
               <Pressable
-                style={styles.largeAvatar}
                 onPress={() => navigation.navigate('EditProfile')}
+                accessibilityRole="button"
+                accessibilityLabel="Edit profile"
               >
-                {profileImageUrl ? (
-                  <Image
-                    source={{ uri: profileImageUrl }}
-                    style={styles.avatarImage}
-                  />
-                ) : (
-                  <AppText variant="display" color="white">
-                    {initials}
-                  </AppText>
-                )}
+                <LinearGradient
+                  colors={[colors.gradientStart, colors.gradientMid]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.avatarRing}
+                >
+                  <View style={styles.largeAvatar}>
+                    {profileImageUrl ? (
+                      <Image
+                        source={{ uri: profileImageUrl }}
+                        style={styles.avatarImage}
+                      />
+                    ) : (
+                      <AppText variant="h1" bold color="primary">
+                        {initials}
+                      </AppText>
+                    )}
+                  </View>
+                </LinearGradient>
                 <View style={styles.editIconContainer}>
-                  <AppIcon name="Pencil" size={18} color={colors.surface} />
+                  <AppIcon name="Pencil" size={13} color={colors.white} />
                 </View>
               </Pressable>
 
-              <AppText variant="h3" center mt={spacing.md}>
+              <AppText variant="h3" bold center mt={spacing.md}>
                 {name || 'Your profile'}
               </AppText>
+              {user?.email ? (
+                <AppText variant="caption" secondary center mt={2}>
+                  {user.email}
+                </AppText>
+              ) : null}
 
               <View style={styles.bodyMetricsRow}>
                 {[
@@ -189,7 +205,7 @@ const ProfileScreen: React.FC = () => {
                       <View
                         style={[
                           styles.bodyMetricDivider,
-                          { backgroundColor: colors.border },
+                          { backgroundColor: colors.glassBorder },
                         ]}
                       />
                     )}
@@ -213,64 +229,75 @@ const ProfileScreen: React.FC = () => {
               </View>
             </View>
 
-            {/* Rewards and activity summary */}
-            {/* <View
-              style={[styles.statsCard, { backgroundColor: colors.surface }]}
-            >
-              {[
-                {
-                  value: walletLoading ? '…' : points.toLocaleString(),
-                  label: 'Points',
-                },
-                { value: streak?.toString(), label: 'Day Streak' },
-                { value: '0', label: 'Badges' },
-                { value: '0', label: 'Rank' },
-              ].map((stat, index) => (
-                <React.Fragment key={stat.label}>
-                  {index > 0 && (
-                    <View
-                      style={[
-                        styles.statDivider,
-                        { backgroundColor: colors.border },
-                      ]}
-                    />
-                  )}
+            {/* Quick Stats Strip */}
+            <View style={styles.quickPillsRow}>
+              <View style={styles.quickPill}>
+                <View
+                  style={[
+                    styles.quickPillIcon,
+                    { backgroundColor: colors.warningLight },
+                  ]}
+                >
+                  <AppIcon name="Trophy" size={17} color={colors.warning} />
+                </View>
+                <View>
+                  <AppText variant="subtitle2" bold>
+                    {streak} {streak === 1 ? 'Day' : 'Days'}
+                  </AppText>
+                  <AppText variant="caption" secondary>
+                    Active streak
+                  </AppText>
+                </View>
+              </View>
 
-                  <View style={styles.statItem}>
-                    <AppText variant="subtitle1" bold center>
-                      {stat.value}
-                    </AppText>
-
-                    <AppText variant="caption" secondary center>
-                      {stat.label}
-                    </AppText>
-                  </View>
-                </React.Fragment>
-              ))}
-            </View> */}
+              <Pressable
+                onPress={() => navigation.navigate('Rewards')}
+                style={({ pressed }) => [
+                  styles.quickPill,
+                  pressed && { backgroundColor: colors.glassSurfaceStrong },
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Open rewards"
+              >
+                <View
+                  style={[
+                    styles.quickPillIcon,
+                    { backgroundColor: colors.primaryLight },
+                  ]}
+                >
+                  <AppIcon name="HeartPulse" size={17} color={colors.primary} />
+                </View>
+                <View>
+                  <AppText variant="subtitle2" bold color="primary">
+                    {walletLoading ? '…' : points.toLocaleString()}
+                  </AppText>
+                  <AppText variant="caption" secondary>
+                    Available pts
+                  </AppText>
+                </View>
+              </Pressable>
+            </View>
 
             {/* Account menu */}
-            <AppText variant="subtitle1" bold style={styles.sectionTitle}>
+            <AppText variant="subtitle2" bold style={styles.sectionTitle}>
               Account
             </AppText>
 
-            <View
-              style={[styles.menuCard, { backgroundColor: colors.surface }]}
-            >
+            <View style={styles.menuCard}>
               {menuItems.map((item, index) => (
                 <Pressable
-                  key={item?.id}
-                  onPress={() => handleMenuPress(item?.id)}
+                  key={item.id}
+                  onPress={() => handleMenuPress(item.id)}
                   style={({ pressed }) => [
                     styles.menuRow,
-                    pressed && { backgroundColor: colors.backgroundSecondary },
+                    pressed && { backgroundColor: colors.glassSurfaceStrong },
                     index !== menuItems.length - 1 && {
-                      borderBottomColor: colors.divider,
+                      borderBottomColor: colors.glassBorder,
                       borderBottomWidth: StyleSheet.hairlineWidth,
                     },
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={item?.title}
+                  accessibilityLabel={item.title}
                 >
                   <View
                     style={[
@@ -278,16 +305,21 @@ const ProfileScreen: React.FC = () => {
                       { backgroundColor: colors.primaryLight },
                     ]}
                   >
-                    {item?.icon}
+                    {item.icon}
                   </View>
 
-                  <AppText variant="subtitle2" bold style={styles.menuTitle}>
-                    {item?.title}
-                  </AppText>
+                  <View style={styles.menuTextWrap}>
+                    <AppText variant="subtitle2" bold>
+                      {item.title}
+                    </AppText>
+                    <AppText variant="caption" secondary numberOfLines={1}>
+                      {item.subtitle}
+                    </AppText>
+                  </View>
 
                   <AppIcon
                     name="ChevronRight"
-                    size={18}
+                    size={17}
                     color={colors.textTertiary}
                   />
                 </Pressable>
@@ -295,27 +327,25 @@ const ProfileScreen: React.FC = () => {
             </View>
 
             {/* About the App */}
-            <AppText variant="subtitle1" bold style={styles.sectionTitle}>
+            <AppText variant="subtitle2" bold style={styles.sectionTitle}>
               About the App
             </AppText>
 
-            <View
-              style={[styles.menuCard, { backgroundColor: colors.surface }]}
-            >
+            <View style={styles.menuCard}>
               {aboutItems.map((item, index) => (
                 <Pressable
-                  key={item?.id}
-                  onPress={item?.onPress}
+                  key={item.id}
+                  onPress={item.onPress}
                   style={({ pressed }) => [
                     styles.menuRow,
-                    pressed && { backgroundColor: colors.backgroundSecondary },
+                    pressed && { backgroundColor: colors.glassSurfaceStrong },
                     index !== aboutItems.length - 1 && {
-                      borderBottomColor: colors.divider,
+                      borderBottomColor: colors.glassBorder,
                       borderBottomWidth: StyleSheet.hairlineWidth,
                     },
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={item?.title}
+                  accessibilityLabel={item.title}
                 >
                   <View
                     style={[
@@ -324,36 +354,111 @@ const ProfileScreen: React.FC = () => {
                     ]}
                   >
                     <AppIcon
-                      name={item?.icon}
-                      size={19}
-                      color={colors.textSecondary}
+                      name={item.icon}
+                      size={18}
+                      color={colors.primary}
                     />
                   </View>
 
-                  <AppText variant="subtitle2" bold style={styles.menuTitle}>
-                    {item?.title}
-                  </AppText>
+                  <View style={styles.menuTextWrap}>
+                    <AppText variant="subtitle2" bold>
+                      {item.title}
+                    </AppText>
+                    <AppText variant="caption" secondary numberOfLines={1}>
+                      {item.subtitle}
+                    </AppText>
+                  </View>
 
                   <AppIcon
                     name="ChevronRight"
-                    size={18}
+                    size={17}
                     color={colors.textTertiary}
                   />
                 </Pressable>
               ))}
             </View>
 
-            {/* Sign Out */}
-            <View
-              style={[styles.menuCard, { backgroundColor: colors.surface }]}
-            >
-              <AppSettingsRow
-                icon="🚪"
-                title="Sign Out"
-                value=""
+            {/* Session & Account Actions */}
+            <AppText variant="subtitle2" bold style={styles.sectionTitle}>
+              Session
+            </AppText>
+
+            <View style={styles.menuCard}>
+              <Pressable
                 onPress={() => setModalVisible(true)}
-                showDivider={false}
-              />
+                style={({ pressed }) => [
+                  styles.menuRow,
+                  pressed && { backgroundColor: colors.glassSurfaceStrong },
+                  {
+                    borderBottomColor: colors.glassBorder,
+                    borderBottomWidth: StyleSheet.hairlineWidth,
+                  },
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Sign Out"
+              >
+                <View
+                  style={[
+                    styles.menuIconContainer,
+                    { backgroundColor: colors.primaryLight },
+                  ]}
+                >
+                  <AppIcon name="LogOut" size={18} color={colors.primary} />
+                </View>
+
+                <View style={styles.menuTextWrap}>
+                  <AppText variant="subtitle2" bold>
+                    Sign Out
+                  </AppText>
+                  <AppText variant="caption" secondary>
+                    Sign out of this device
+                  </AppText>
+                </View>
+
+                <AppIcon
+                  name="ChevronRight"
+                  size={17}
+                  color={colors.textTertiary}
+                />
+              </Pressable>
+
+              <Pressable
+                onPress={() => navigation.navigate('DeleteAccount')}
+                style={({ pressed }) => [
+                  styles.menuRow,
+                  pressed && { backgroundColor: colors.glassSurfaceStrong },
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Delete Account"
+              >
+                <View
+                  style={[
+                    styles.menuIconContainer,
+                    { backgroundColor: colors.errorLight },
+                  ]}
+                >
+                  <AppIcon name="Trash2" size={18} color={colors.error} />
+                </View>
+
+                <View style={styles.menuTextWrap}>
+                  <AppText
+                    variant="subtitle2"
+                    bold
+                    style={{ color: colors.error }}
+                  >
+                    Delete Account
+                  </AppText>
+                  <AppText variant="caption" secondary>
+                    Permanently erase your account & data
+                  </AppText>
+                </View>
+
+                <AppIcon
+                  name="ChevronRight"
+                  size={17}
+                  color={colors.textTertiary}
+                />
+              </Pressable>
             </View>
           </>
         )}

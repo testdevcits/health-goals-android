@@ -29,7 +29,7 @@ if (__DEV__) {
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000,
+  timeout: 50000,
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',

@@ -146,7 +146,6 @@ const GroupsScreen: React.FC = () => {
               name: g.name,
               emoji: g.emoji,
             }))}
-            onPostCreated={refresh}
           />
         )}
       </ScrollView>

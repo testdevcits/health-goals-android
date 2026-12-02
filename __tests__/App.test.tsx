@@ -18,6 +18,15 @@ jest.mock('react-redux', () => ({
 }));
 jest.mock('../src/store/store', () => ({ store: {} }));
 jest.mock('react-native-toast-message', () => 'Toast');
+jest.mock('react-native-linear-gradient', () => 'LinearGradient');
+jest.mock('react-native-svg', () => ({
+  __esModule: true,
+  default: 'Svg',
+  Defs: 'Defs',
+  RadialGradient: 'RadialGradient',
+  Rect: 'Rect',
+  Stop: 'Stop',
+}));
 jest.mock('../src/services/backgroundHealthSync', () => ({
   initializeBackgroundHealthSync: jest.fn().mockResolvedValue(undefined),
 }));

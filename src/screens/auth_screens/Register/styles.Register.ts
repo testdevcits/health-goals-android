@@ -3,12 +3,12 @@ import { StyleSheet } from 'react-native';
 import { AppTheme } from '../../../theme';
 
 export const createRegisterStyles = (theme: AppTheme) => {
-  const { spacing, radius, colors } = theme;
+  const { spacing } = theme;
 
   return StyleSheet.create({
     keyboardView: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: 'transparent',
     },
     scroll: {
       flexGrow: 1,
@@ -24,19 +24,19 @@ export const createRegisterStyles = (theme: AppTheme) => {
       paddingBottom: spacing.xl,
     },
     iconBox: {
-      width: 72,
-      height: 72,
-      borderRadius: radius.xl,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
+      // width: 72,
+      // height: 72,
+      // borderRadius: radius.xl,
+      // backgroundColor: colors.primary,
+      // alignItems: 'center',
+      // justifyContent: 'center',
       marginBottom: spacing.md,
       // Subtle shadow
-      elevation: 4,
-      shadowColor: colors.primary,
-      shadowOpacity: 0.3,
-      shadowRadius: 12,
-      shadowOffset: { width: 0, height: 4 },
+      // elevation: 4,
+      // shadowColor: colors.primary,
+      // shadowOpacity: 0.3,
+      // shadowRadius: 12,
+      // shadowOffset: { width: 0, height: 4 },
     },
     appIconImage: {
       width: 56,

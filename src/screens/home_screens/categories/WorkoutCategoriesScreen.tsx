@@ -29,8 +29,9 @@ const WorkoutCategoriesScreen: React.FC<Props> = ({ navigation }) => {
         style={({ pressed }) => [
           styles.categoryCard,
           {
-            backgroundColor: colors.surface,
-            shadowColor: colors.textPrimary,
+            backgroundColor: colors.glassSurface,
+            borderWidth: 1,
+            borderColor: colors.glassBorder,
             opacity: pressed ? 0.8 : 1,
           },
         ]}
@@ -58,13 +59,11 @@ const WorkoutCategoriesScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       </Pressable>
     ),
-    [colors.surface, colors.textPrimary, navigation],
+    [colors.glassBorder, colors.glassSurface, navigation],
   );
 
   return (
-    <View
-      style={[styles.safeArea, { backgroundColor: colors.backgroundSecondary }]}
-    >
+    <View style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
       <StatusBar
         barStyle={theme.isDark ? 'light-content' : 'dark-content'}
         backgroundColor={colors.background}

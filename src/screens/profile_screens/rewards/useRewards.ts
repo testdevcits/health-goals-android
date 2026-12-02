@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { authenticatedRequest } from '../../../services/authenticatedApi';
@@ -9,6 +8,7 @@ import { fetchWallet } from '../../../services/wallet';
 import type { DailyActivity, Wallet } from '../../../services/wallet';
 import { apiErrorMessage } from '../../../services/api';
 import { showAppToast } from '../../../utils/appToast';
+import { showAppConfirm } from '../../../utils/appConfirm';
 import { useAppDispatch } from '../../../store/hooks';
 import { deductPoints, setWalletData } from '../../../store/walletSlice';
 
@@ -284,16 +284,16 @@ export default function useRewards() {
   };
 
   const confirmRedeem = (reward: Reward) => {
-    Alert.alert(
-      'Redeem this reward?',
-      `${
+    showAppConfirm({
+      title: 'Redeem this reward?',
+      message: `${
         reward.title
       } will use ${reward.pointsRequired.toLocaleString()} points. If successful, the code will appear in Recent Redemptions.`,
-      [
+      buttons: [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Redeem', onPress: () => redeem(reward) },
       ],
-    );
+    });
   };
 
   return {

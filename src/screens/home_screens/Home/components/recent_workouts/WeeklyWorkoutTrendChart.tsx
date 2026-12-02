@@ -209,10 +209,9 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
       style={[
         chartStyles.card,
         {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
+          backgroundColor: colors.glassSurface,
+          borderColor: colors.glassBorder,
           borderRadius: radius.xl,
-          shadowColor: colors.black,
         },
       ]}
     >

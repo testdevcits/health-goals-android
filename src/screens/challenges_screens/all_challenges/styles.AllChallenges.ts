@@ -5,7 +5,7 @@ export const createStyles = (colors: any, spacing: any, radius: any) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
 
     scrollContent: {
@@ -89,16 +89,13 @@ export const createStyles = (colors: any, spacing: any, radius: any) =>
 export const createCardStyles = (colors: any, spacing: any, radius: any) =>
   StyleSheet.create({
     card: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.glassSurface,
       borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
       borderLeftWidth: 4,
       padding: spacing.md,
       marginBottom: spacing.md,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.045,
-      shadowRadius: 7,
-      shadowOffset: { width: 0, height: 3 },
     },
 
     titleRow: {

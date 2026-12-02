@@ -15,8 +15,10 @@ import { useTheme } from './src/theme/useTheme';
 import AppNavigation from './src/navigations/AppNavigation';
 import { initializeBackgroundHealthSync } from './src/services/backgroundHealthSync';
 import { OfflineBanner } from './src/components/common/OfflineBanner';
+import GlassBackground from './src/components/common/GlassBackground';
 import Toast from 'react-native-toast-message';
 import { appToastConfig } from './src/components/common/AppToast';
+import AppConfirmHost from './src/components/common/AppConfirmHost';
 import BootSplash from 'react-native-bootsplash';
 import { Provider } from 'react-redux';
 import { store } from './src/store/store';
@@ -55,14 +57,17 @@ function ThemedRoot() {
       <SafeAreaProvider
         style={{
           flex: 1,
-          backgroundColor: theme.colors.background,
+          backgroundColor: 'transparent',
         }}
       >
-        <SafeAreaView style={{ flex: 1 }}>
-          <OfflineBanner />
-          <AppNavigation />
-        </SafeAreaView>
-        <AppToastHost />
+        <GlassBackground>
+          <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }}>
+            <OfflineBanner />
+            <AppNavigation />
+          </SafeAreaView>
+          <AppToastHost />
+          <AppConfirmHost />
+        </GlassBackground>
       </SafeAreaProvider>
     </>
   );

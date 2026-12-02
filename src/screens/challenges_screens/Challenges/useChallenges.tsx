@@ -80,7 +80,7 @@ const useChallenges = () => {
     state => state.notifications.unreadCount,
   );
   const walletPoints = useAppSelector(state => state.wallet.availablePoints);
-  const [activeTab, setActiveTab] = useState<ChallengeTab>('Challenges');
+  const [activeTab, setActiveTab] = useState<ChallengeTab>('New');
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [ruleChallenges, setRuleChallenges] = useState<Challenge[]>([]);
   const [badges, setBadges] = useState<Badge[]>([]);

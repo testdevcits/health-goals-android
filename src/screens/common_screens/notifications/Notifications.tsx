@@ -50,7 +50,7 @@ const Notifications = () => {
   const keyExtractor = useCallback((item: NotificationItem) => item?.id, []);
 
   return (
-    <View style={[styles.safeArea, { backgroundColor: colors.background }]}>
+    <View style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
       <View style={styles.container}>
         {/* Screen Header */}
         <AppHeader

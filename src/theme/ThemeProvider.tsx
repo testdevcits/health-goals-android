@@ -17,9 +17,9 @@ type ThemeContextProps = {
 };
 
 export const ThemeContext = createContext<ThemeContextProps>({
-  theme: lightTheme,
-  colorScheme: 'light',
-  themeMode: 'system',
+  theme: darkTheme,
+  colorScheme: 'dark',
+  themeMode: 'dark',
   toggleTheme: () => {},
   setThemeMode: () => {},
 });
@@ -27,9 +27,9 @@ export const ThemeContext = createContext<ThemeContextProps>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const systemScheme = Appearance.getColorScheme() ?? 'light';
+  const systemScheme = Appearance.getColorScheme() ?? 'dark';
   const savedMode =
-    (storageService.getString(THEME_STORAGE_KEY) as ThemeMode) || 'system';
+    (storageService.getString(THEME_STORAGE_KEY) as ThemeMode) || 'dark';
   const [themeMode, setThemeModeState] = useState<ThemeMode>(savedMode);
   const [colorScheme, setColorScheme] = useState<ColorSchemeName>(() => {
     if (savedMode === 'system') return systemScheme;

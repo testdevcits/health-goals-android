@@ -9,7 +9,7 @@ export const createStyles = (theme: AppTheme) => {
   return StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       paddingHorizontal: spacing.base,

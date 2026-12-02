@@ -3,12 +3,12 @@ import { StyleSheet } from 'react-native';
 import { AppTheme } from '../../../theme';
 
 export const createLoginStyles = (theme: AppTheme) => {
-  const { spacing, radius, colors } = theme;
+  const { spacing, colors } = theme;
 
   return StyleSheet.create({
     keyboardView: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: 'transparent',
     },
     scroll: {
       flexGrow: 1,
@@ -24,12 +24,12 @@ export const createLoginStyles = (theme: AppTheme) => {
       paddingBottom: spacing.xl,
     },
     iconBox: {
-      width: 72,
-      height: 72,
-      borderRadius: radius.xl,
-      backgroundColor: colors.primary,
-      alignItems: 'center',
-      justifyContent: 'center',
+      // width: 72,
+      // height: 72,
+      // borderRadius: radius.xl,
+      // backgroundColor: colors.primary,
+      // alignItems: 'center',
+      // justifyContent: 'center',
       marginBottom: spacing.md,
     },
     appIconImage: {
@@ -41,6 +41,9 @@ export const createLoginStyles = (theme: AppTheme) => {
     // ── Form ─────────────────────────────────────
     formSection: {
       paddingTop: spacing.sm,
+    },
+    formCard: {
+      padding: spacing.lg,
     },
     forgotRow: {
       alignSelf: 'flex-end',

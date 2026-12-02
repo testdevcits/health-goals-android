@@ -37,15 +37,27 @@ const AppInput = forwardRef<TextInput, AppInputProps>(
     ref,
   ) => {
     const { theme } = useTheme();
-    const { colors, radius, fonts } = theme;
+    const { colors, radius, fonts, isDark } = theme;
     const [isFocused, setIsFocused] = useState(false);
     const [secureVisible, setSecureVisible] = useState(false);
+
+    const glassBg = isDark
+      ? isFocused
+        ? 'rgba(255, 255, 255, 0.12)'
+        : 'rgba(255, 255, 255, 0.07)'
+      : isFocused
+      ? 'rgba(255, 255, 255, 0.90)'
+      : 'rgba(255, 255, 255, 0.72)';
+
+    const defaultBorderColor = isDark
+      ? 'rgba(255, 255, 255, 0.16)'
+      : 'rgba(0, 198, 162, 0.20)';
 
     const borderColor = error
       ? colors.error
       : isFocused
       ? colors.inputFocusBorder
-      : colors.inputBorder;
+      : defaultBorderColor;
 
     return (
       <View style={[styles.wrapper, containerStyle]}>
@@ -61,7 +73,7 @@ const AppInput = forwardRef<TextInput, AppInputProps>(
           style={[
             styles.inputContainer,
             {
-              backgroundColor: colors.inputBg,
+              backgroundColor: glassBg,
               borderColor,
               borderRadius: radius.md,
               paddingVertical: spacing.md,

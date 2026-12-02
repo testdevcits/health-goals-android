@@ -1,4 +1,4 @@
-import { TextInput, Alert, Keyboard } from 'react-native';
+import { TextInput, Keyboard } from 'react-native';
 import { useRef, useState } from 'react';
 import { GOOGLE_WEB_CLIENT_ID } from '../../../services/googleConfig';
 import { apiErrorMessage } from '../../../services/api';
@@ -56,7 +56,8 @@ const useLogin = ({ navigation }: any) => {
 
   const handleGoogleSignIn = async () => {
     if (!GOOGLE_WEB_CLIENT_ID) {
-      Alert.alert(
+      showAppToast(
+        'warning',
         'Google sign-in unavailable',
         'Google sign-in is not configured for this build.',
       );

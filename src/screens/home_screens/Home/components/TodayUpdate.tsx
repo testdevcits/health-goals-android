@@ -143,13 +143,14 @@ const TodayUpdate: React.FC = memo(() => {
       style={[
         styles.card,
         {
-          backgroundColor: colors.surface,
+          backgroundColor: colors.glassSurface,
           borderRadius: radius.xl,
           marginHorizontal: spacing.xl,
           marginTop: spacing.md,
           padding: spacing.base,
+          borderWidth: 1,
+          borderColor: colors.glassBorder,
           borderLeftColor: colors.primary,
-          shadowColor: colors.textPrimary,
         },
       ]}
     >

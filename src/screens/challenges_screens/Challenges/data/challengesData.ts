@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 
-export type ChallengeTab = 'Leaderboard' | 'Challenges' | 'Badges';
+export type ChallengeTab = 'New' | 'Joined' | 'Badges';
 
 export interface Challenge {
   id: string;
@@ -58,8 +58,4 @@ export interface LeaderboardPerson {
   profileImageUrl?: string;
 }
 
-export const CHALLENGE_TABS: ChallengeTab[] = [
-  'Leaderboard',
-  'Challenges',
-  'Badges',
-];
+export const CHALLENGE_TABS: ChallengeTab[] = ['New', 'Joined', 'Badges'];

@@ -57,7 +57,7 @@ const ConnectedDevicesScreen: React.FC<{
   } = useConnectedDevices();
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.backgroundSecondary }}>
+    <View style={{ flex: 1, backgroundColor: 'transparent' }}>
       <AppHeader
         title="Connected Devices"
         subtitle="Scan and connect to nearby devices"

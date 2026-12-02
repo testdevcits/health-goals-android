@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Alert } from 'react-native';
 import { resetPassword } from '../../../services/auth';
 import { apiErrorMessage } from '../../../services/api';
 import { showAppToast } from '../../../utils/appToast';
@@ -59,7 +58,7 @@ const useResetPassword = ({
       );
       navigation.navigate('Login');
     } catch (e) {
-      Alert.alert('Password reset failed', apiErrorMessage(e));
+      showAppToast('error', 'Password reset failed', apiErrorMessage(e));
     } finally {
       setLoading(false);
     }

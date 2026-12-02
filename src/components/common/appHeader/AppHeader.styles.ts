@@ -13,7 +13,7 @@ export const styles = (theme: AppTheme) => {
     header: {
       paddingHorizontal: spacing.base,
       paddingBottom: spacing.md,
-      backgroundColor: colors.surface,
+      // backgroundColor: colors.surface,
       borderBottomColor: colors.border,
       borderBottomWidth: StyleSheet.hairlineWidth,
     },

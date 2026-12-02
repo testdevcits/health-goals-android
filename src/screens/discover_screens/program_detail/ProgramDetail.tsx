@@ -1,9 +1,9 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppHeader, AppText } from '../../../components';
+import { AppButton, AppHeader, AppText } from '../../../components';
 import { spacing } from '../../../theme/spacing';
-import { radius } from '../../../theme/radius';
 import { useTheme } from '../../../theme/useTheme';
 import styles from './styles.ProgramDetails';
 import AppIcon from '../../../assets/appicon/AppIcon';
@@ -36,12 +36,18 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
   const { colors } = theme;
   const insets = useSafeAreaInsets();
   const isEnrolled = Boolean(program.enrollment?.isEnrolled);
+  const completedCount = (program.days || []).filter(
+    day => day.status === 'COMPLETED',
+  ).length;
+  const totalDays = program.days?.length || program.durationDays || 0;
+  const progressPct =
+    totalDays > 0 ? Math.round((completedCount / totalDays) * 100) : 0;
 
   return (
     <>
       <AppHeader
         title={program.title}
-        subtitle={`${program.durationDays}-day journey`}
+        subtitle={`${program.durationDays}-day guided journey`}
         onBackPress={onBack}
       />
 
@@ -49,32 +55,83 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.detailContent,
-          { paddingBottom: insets.bottom + spacing.xl },
+          { paddingBottom: insets.bottom + 100 },
         ]}
       >
+        {/* Hero Card */}
         <View
           style={[
             styles.detailHero,
             { backgroundColor: program.color || colors.primaryDark },
           ]}
         >
-          {program.emoji ? (
-            <AppText variant="display" color="white">
-              {program.emoji}
-            </AppText>
-          ) : null}
+          <LinearGradient
+            colors={['rgba(255,255,255,0.14)', 'rgba(0,0,0,0.34)']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <View style={styles.heroOrbTopRight} />
+          <View style={styles.heroOrbBottomLeft} />
 
-          <AppText variant="h2" color="white">
+          <View style={styles.heroTopRow}>
+            {program.emoji ? (
+              <View style={styles.heroEmojiBox}>
+                <AppText variant="h2">{program.emoji}</AppText>
+              </View>
+            ) : (
+              <View />
+            )}
+            {program.level ? (
+              <View style={styles.heroLevelBadge}>
+                <AppText variant="caption" color="white" bold>
+                  {program.level}
+                </AppText>
+              </View>
+            ) : null}
+          </View>
+
+          <AppText variant="h2" color="white" bold>
             {program.title}
           </AppText>
 
           {program.description || program.subtitle ? (
-            <AppText variant="body2" color="white">
+            <AppText variant="body2" style={styles.heroSubtitle}>
               {program.description || program.subtitle}
             </AppText>
           ) : null}
+
+          {isEnrolled && totalDays > 0 ? (
+            <View style={styles.heroProgressWrap}>
+              <View style={styles.heroProgressHeader}>
+                <AppText
+                  variant="caption"
+                  style={{ color: 'rgba(255,255,255,0.85)' }}
+                >
+                  Journey progress
+                </AppText>
+                <AppText variant="caption" color="white" bold>
+                  {completedCount}/{totalDays} days ({progressPct}%)
+                </AppText>
+              </View>
+              <View style={styles.heroProgressTrack}>
+                <View
+                  style={[
+                    styles.heroProgressFill,
+                    {
+                      width: `${Math.max(
+                        progressPct > 0 ? 6 : 0,
+                        progressPct,
+                      )}%`,
+                    },
+                  ]}
+                />
+              </View>
+            </View>
+          ) : null}
         </View>
 
+        {/* Stats Row */}
         <View style={styles.statsRow}>
           {[
             { value: String(program.durationDays), label: 'Days' },
@@ -93,9 +150,15 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
           ].map(stat => (
             <View
               key={stat.label}
-              style={[styles.statCard, { backgroundColor: colors.surface }]}
+              style={[
+                styles.statCard,
+                {
+                  backgroundColor: colors.glassSurface,
+                  borderColor: colors.glassBorder,
+                },
+              ]}
             >
-              <AppText variant="subtitle1" bold center>
+              <AppText variant="subtitle1" bold center numberOfLines={1}>
                 {stat.value}
               </AppText>
               <AppText variant="caption" secondary center>
@@ -105,13 +168,14 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
           ))}
         </View>
 
+        {/* What is included */}
         {program.included?.length ? (
           <View
             style={[
               styles.includedCard,
               {
-                backgroundColor: colors.surface,
-                shadowColor: colors.textPrimary,
+                backgroundColor: colors.glassSurface,
+                borderColor: colors.glassBorder,
               },
             ]}
           >
@@ -121,7 +185,14 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
 
             {program.included.map(item => (
               <View key={item} style={styles.includedRow}>
-                <AppIcon name="Check" size={17} color={colors.primary} />
+                <View
+                  style={[
+                    styles.includedCheckBadge,
+                    { backgroundColor: colors.primaryLight },
+                  ]}
+                >
+                  <AppIcon name="Check" size={14} color={colors.primary} />
+                </View>
                 <AppText variant="body2" style={styles.includedText}>
                   {item}
                 </AppText>
@@ -130,6 +201,7 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
           </View>
         ) : null}
 
+        {/* Daily Tasks */}
         {detailLoading ? (
           <View style={{ paddingVertical: spacing.lg, alignItems: 'center' }}>
             <ActivityIndicator size="small" color={colors.primary} />
@@ -139,8 +211,8 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
             style={[
               styles.includedCard,
               {
-                backgroundColor: colors.surface,
-                shadowColor: colors.textPrimary,
+                backgroundColor: colors.glassSurface,
+                borderColor: colors.glassBorder,
               },
             ]}
           >
@@ -157,43 +229,94 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
               return (
                 <View
                   key={day.dayNumber}
-                  style={{
-                    borderWidth: 1,
-                    borderColor: isAvailable ? colors.primary : colors.border,
-                    borderRadius: radius.md,
-                    padding: spacing.md,
-                    marginBottom: spacing.sm,
-                    opacity: day.status === 'LOCKED' ? 0.6 : 1,
-                    gap: spacing.xs,
-                  }}
-                >
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <AppText variant="subtitle2" bold>
-                      Day {day.dayNumber}: {day.title}
-                    </AppText>
-                    <AppText
-                      variant="caption"
-                      bold
-                      style={{
-                        color: isCompleted
-                          ? colors.success
-                          : isAvailable
-                          ? colors.primary
-                          : colors.textSecondary,
-                      }}
-                    >
-                      {isCompleted
-                        ? 'Completed ✓'
+                  style={[
+                    styles.dayCard,
+                    {
+                      backgroundColor: isAvailable
+                        ? colors.glassSurfaceStrong
+                        : colors.glassSurface,
+                      borderColor: isCompleted
+                        ? colors.success
                         : isAvailable
-                        ? `+${day.rewardCoins} coins`
-                        : 'Locked'}
-                    </AppText>
+                        ? colors.primary
+                        : colors.glassBorder,
+                      opacity: day.status === 'LOCKED' ? 0.65 : 1,
+                    },
+                  ]}
+                >
+                  <View style={styles.dayHeader}>
+                    <View style={styles.dayTitleRow}>
+                      <View
+                        style={[
+                          styles.dayStatusIcon,
+                          {
+                            backgroundColor: isCompleted
+                              ? colors.successLight
+                              : isAvailable
+                              ? colors.primaryLight
+                              : colors.surfaceElevated,
+                          },
+                        ]}
+                      >
+                        {isCompleted ? (
+                          <AppIcon
+                            name="Check"
+                            size={14}
+                            color={colors.success}
+                          />
+                        ) : isAvailable ? (
+                          <AppIcon
+                            name="Play"
+                            size={13}
+                            color={colors.primary}
+                          />
+                        ) : (
+                          <AppIcon
+                            name="LockKeyhole"
+                            size={13}
+                            color={colors.textTertiary}
+                          />
+                        )}
+                      </View>
+                      <AppText
+                        variant="subtitle2"
+                        bold
+                        style={styles.dayTitleText}
+                      >
+                        Day {day.dayNumber}: {day.title}
+                      </AppText>
+                    </View>
+
+                    <View
+                      style={[
+                        styles.dayBadge,
+                        {
+                          backgroundColor: isCompleted
+                            ? colors.successLight
+                            : isAvailable
+                            ? colors.primaryLight
+                            : colors.surfaceElevated,
+                        },
+                      ]}
+                    >
+                      <AppText
+                        variant="caption"
+                        bold
+                        style={{
+                          color: isCompleted
+                            ? colors.success
+                            : isAvailable
+                            ? colors.primary
+                            : colors.textSecondary,
+                        }}
+                      >
+                        {isCompleted
+                          ? 'Completed'
+                          : isAvailable
+                          ? `+${day.rewardCoins} coins`
+                          : 'Locked'}
+                      </AppText>
+                    </View>
                   </View>
 
                   {day.description ? (
@@ -202,33 +325,24 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
                     </AppText>
                   ) : null}
 
-                  <AppText variant="caption" secondary>
-                    Goal: {day.targetValue} {day.unit}
-                  </AppText>
+                  <View style={styles.dayMetaRow}>
+                    <AppIcon
+                      name="Footprints"
+                      size={12}
+                      color={colors.textTertiary}
+                    />
+                    <AppText variant="caption" secondary>
+                      Goal: {day.targetValue} {day.unit}
+                    </AppText>
+                  </View>
 
                   {isEnrolled && isAvailable ? (
-                    <Pressable
+                    <AppButton
+                      title={`Complete & Claim +${day.rewardCoins} Coins`}
                       onPress={() => onCompleteDay(program.id, day)}
-                      disabled={isCompleting}
-                      style={[
-                        styles.startButton,
-                        {
-                          backgroundColor: colors.primary,
-                          minHeight: 40,
-                          marginTop: spacing.xs,
-                        },
-                      ]}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Complete Day ${day.dayNumber}`}
-                    >
-                      {isCompleting ? (
-                        <ActivityIndicator size="small" color={colors.white} />
-                      ) : (
-                        <AppText variant="buttonSm" color="white" center>
-                          Complete & Claim +{day.rewardCoins} Coins
-                        </AppText>
-                      )}
-                    </Pressable>
+                      loading={isCompleting}
+                      style={styles.dayActionButton}
+                    />
                   ) : null}
                 </View>
               );
@@ -237,31 +351,20 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
         ) : null}
 
         {!isEnrolled ? (
-          <Pressable
+          <AppButton
+            title="Start Program"
             onPress={() => onStartProgram(program)}
-            disabled={starting}
-            style={[styles.startButton, { backgroundColor: colors.primary }]}
-            accessibilityRole="button"
-          >
-            {starting ? (
-              <ActivityIndicator size="small" color={colors.white} />
-            ) : (
-              <AppText variant="button" color="white" center>
-                Start Program
-              </AppText>
-            )}
-          </Pressable>
+            loading={starting}
+            style={styles.startButton}
+          />
         ) : null}
 
-        <Pressable
+        <AppButton
+          title="Back to Discover"
+          variant="ghost"
           onPress={onBack}
           style={styles.laterButton}
-          accessibilityRole="button"
-        >
-          <AppText variant="buttonSm" center>
-            {isEnrolled ? 'Back to Discover' : 'Maybe Later'}
-          </AppText>
-        </Pressable>
+        />
       </ScrollView>
     </>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, AppState, DeviceEventEmitter } from 'react-native';
+import { AppState, DeviceEventEmitter } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { LatLng } from 'react-native-maps';
@@ -23,6 +23,7 @@ import {
 } from './workoutSessionHelpers';
 import { authenticatedRequest } from '../../../services/authenticatedApi';
 import { API_ENDPOINTS } from '../../../constants';
+import { showAppToast } from '../../../utils/appToast';
 
 type NavigationProp = NativeStackNavigationProp<
   HomeStackParamList,
@@ -114,7 +115,8 @@ export default function useWorkoutSession(
           }
         })
         .catch(error => {
-          Alert.alert(
+          showAppToast(
+            'error',
             'Workout session unavailable',
             error instanceof Error ? error.message : String(error),
           );
@@ -128,7 +130,8 @@ export default function useWorkoutSession(
         }
       })
       .catch(error => {
-        Alert.alert(
+        showAppToast(
+          'error',
           'Workout session unavailable',
           error instanceof Error ? error.message : String(error),
         );
@@ -456,7 +459,8 @@ export default function useWorkoutSession(
         await startWorkoutSession(selectedActivity.id);
       }
     } catch (error) {
-      Alert.alert(
+      showAppToast(
+        'error',
         'Could not update workout',
         error instanceof Error ? error.message : String(error),
       );
@@ -477,7 +481,8 @@ export default function useWorkoutSession(
                 await clearWorkoutSession();
                 setSelectedActivity(activity);
               } catch (error) {
-                Alert.alert(
+                showAppToast(
+                  'error',
                   'Could not reset workout',
                   error instanceof Error ? error.message : String(error),
                 );
@@ -497,7 +502,8 @@ export default function useWorkoutSession(
       !workoutSession ||
       Math.floor(getElapsedMilliseconds(workoutSession) / 1000) === 0
     ) {
-      Alert.alert(
+      showAppToast(
+        'warning',
         'No workout to save',
         'Start your activity and exercise for some time before saving.',
       );
@@ -631,7 +637,8 @@ export default function useWorkoutSession(
               finishLock.current = false;
               setSavingWorkout(false);
               setConfirmation(null);
-              Alert.alert(
+              showAppToast(
+                'error',
                 'Could not finish workout',
                 error instanceof Error ? error.message : String(error),
               );
@@ -661,7 +668,8 @@ export default function useWorkoutSession(
                 await clearWorkoutSession();
                 returnToPreviousScreen();
               } catch (error) {
-                Alert.alert(
+                showAppToast(
+                  'error',
                   'Could not discard workout',
                   error instanceof Error ? error.message : String(error),
                 );

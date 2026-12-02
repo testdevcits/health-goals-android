@@ -67,9 +67,8 @@ export const GroupedActivityCard: React.FC<GroupedActivityCardProps> =
         style={[
           styles.card,
           {
-            backgroundColor: colors.surface,
-            borderColor: colors.border,
-            shadowColor: colors.textPrimary,
+            backgroundColor: colors.glassSurface,
+            borderColor: colors.glassBorder,
           },
         ]}
       >

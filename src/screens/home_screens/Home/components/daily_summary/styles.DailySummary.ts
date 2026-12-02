@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import type { AppTheme } from '../../../../../theme';
 
 export const createDailySummaryStyles = (theme: AppTheme) => {
-  const { colors, spacing, radius } = theme;
+  const { colors, spacing, radius, isDark } = theme;
 
   return StyleSheet.create({
     summaryContainer: {
@@ -17,13 +17,14 @@ export const createDailySummaryStyles = (theme: AppTheme) => {
       flex: 1,
       minHeight: 135,
       padding: spacing.base,
-      borderRadius: radius.lg,
-      backgroundColor: colors.surface,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.06,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
+      borderRadius: radius.xl,
+      backgroundColor: isDark
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(255, 255, 255, 0.80)',
+      borderWidth: 1,
+      borderColor: isDark
+        ? 'rgba(255, 255, 255, 0.16)'
+        : 'rgba(0, 198, 162, 0.16)',
     },
     runningHeader: {
       flexDirection: 'row',

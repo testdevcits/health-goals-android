@@ -106,11 +106,6 @@ const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
               accessibilityRole="button"
               accessibilityLabel="Back to Sign In"
             >
-              <AppIcon
-                name="ArrowLeft"
-                size={18}
-                color={colors.textSecondary}
-              />
               <AppText variant="body2" secondary>
                 Remember your password?{' '}
                 <AppText variant="body2" primary bold>

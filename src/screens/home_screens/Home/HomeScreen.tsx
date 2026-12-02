@@ -194,7 +194,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   );
 
   return (
-    <View style={[styles.container, {}]}>
+    <View style={styles.container}>
       <HomeHeader />
       <ScrollView
         contentContainerStyle={styles.scroll}

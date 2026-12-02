@@ -8,10 +8,10 @@ import {
 } from 'lucide-react-native';
 import type { AppColors } from '../../../theme/colors';
 
-type ProfileMenuItem = {
+export type ProfileMenuItem = {
   id: string;
   title: string;
-  emoji: string;
+  subtitle: string;
   icon: React.ReactNode;
 };
 
@@ -19,37 +19,37 @@ export const getProfileMenuItems = (colors: AppColors): ProfileMenuItem[] => [
   {
     id: 'settings',
     title: 'Settings',
-    emoji: '⚙️',
-    icon: <Settings size={19} color={colors.textSecondary} />,
+    subtitle: 'Appearance, notifications & tracking',
+    icon: <Settings size={18} color={colors.primary} />,
   },
   {
     id: 'devices',
     title: 'Connected Devices',
-    emoji: '⌚',
-    icon: <Watch size={19} color={colors.textSecondary} />,
+    subtitle: 'Smartwatch & Health Connect sync',
+    icon: <Watch size={18} color={colors.primary} />,
   },
   {
     id: 'rewards',
     title: 'Rewards & Redemption',
-    emoji: '🎁',
-    icon: <Gift size={19} color={colors.textSecondary} />,
+    subtitle: 'Claim perks with your earned points',
+    icon: <Gift size={18} color={colors.primary} />,
   },
   {
     id: 'privacy',
     title: 'Privacy & Permissions',
-    emoji: '🔒',
-    icon: <LockKeyhole size={19} color={colors.textSecondary} />,
+    subtitle: 'Manage visibility & data access',
+    icon: <LockKeyhole size={18} color={colors.primary} />,
   },
   {
     id: 'reports',
     title: 'Health Reports',
-    emoji: '📊',
-    icon: <ChartNoAxesColumn size={19} color={colors.textSecondary} />,
+    subtitle: 'Weekly summaries & activity logs',
+    icon: <ChartNoAxesColumn size={18} color={colors.primary} />,
   },
   {
     id: 'support',
     title: 'Help & Support',
-    emoji: '❓',
-    icon: <CircleHelp size={19} color={colors.textSecondary} />,
+    subtitle: 'AI assistant, FAQs & contact us',
+    icon: <CircleHelp size={18} color={colors.primary} />,
   },
 ];

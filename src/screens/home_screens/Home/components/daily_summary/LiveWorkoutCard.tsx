@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 import { AppText } from '../../../../../components';
+import { showAppToast } from '../../../../../utils/appToast';
 import AppIcon from '../../../../../assets/appicon/AppIcon';
 import { useTheme } from '../../../../../theme/useTheme';
 import {
@@ -42,7 +43,8 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
             }
           })
           .catch(error => {
-            Alert.alert(
+            showAppToast(
+              'error',
               'Workout session unavailable',
               error instanceof Error ? error.message : String(error),
             );

@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DURATION_OPTIONS,
@@ -406,12 +405,17 @@ export default function useGroupDetail({
 
   const handleCreateChallenge = useCallback(async () => {
     if (!challengeName.trim()) {
-      Alert.alert('Missing details', 'Enter a challenge title to continue.');
+      showAppToast(
+        'warning',
+        'Missing details',
+        'Enter a challenge title to continue.',
+      );
       return;
     }
     const targetValue = Number(challengeGoal.replace(/[^0-9.]/g, ''));
     if (!Number.isSafeInteger(targetValue) || targetValue < 1) {
-      Alert.alert(
+      showAppToast(
+        'warning',
         'Invalid target',
         'Enter a whole number for the target steps.',
       );

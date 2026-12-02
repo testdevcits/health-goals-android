@@ -8,7 +8,7 @@ export const createWorkoutSessionStyles = (colors: any) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       padding: spacing.base,

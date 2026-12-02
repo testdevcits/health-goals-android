@@ -5,7 +5,7 @@ const createStyles = (colors: any, spacing: any) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     screenContent: {
       paddingHorizontal: spacing.base,

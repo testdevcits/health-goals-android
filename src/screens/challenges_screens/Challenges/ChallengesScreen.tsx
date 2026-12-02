@@ -1,5 +1,6 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   AppEmptyState,
@@ -10,31 +11,36 @@ import {
 } from '../../../components';
 import type { ChallengesStackParamList } from '../../../navigations/ChallengesStack';
 import { useTheme } from '../../../theme/useTheme';
+import { useAppSelector } from '../../../store/hooks';
 import ChallengeTabs from './components/ChallengeTabs';
+import type {
+  Challenge,
+  ChallengeLeaderboardGroup,
+  LeaderboardPerson,
+} from './data/challengesData';
 import BadgesTab from './tabs/BadgesTab';
 import ChallengesTab from './tabs/ChallengesTab';
 import LeaderBoardTab from './tabs/LeaderBoardTab';
 import createStyles from './styles.Challenges';
 import useChallenges from './useChallenges';
-import { spacing } from '../../../theme/spacing';
-import type {
-  ChallengeLeaderboardGroup,
-  LeaderboardPerson,
-} from './data/challengesData';
-import { useAppSelector } from '../../../store/hooks';
 
 type Props = NativeStackScreenProps<ChallengesStackParamList, 'Challenges'>;
 
-const ChallengesScreen: React.FC<Props> = ({ navigation }) => {
+const ChallengesScreen: React.FC<Props> = () => {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => createStyles(theme), [theme]);
+  const currentUser = useAppSelector(state => state.profile.user);
+  const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(
+    null,
+  );
+
   const {
     activeTab,
     setActiveTab,
     challenges,
     ruleChallenges,
     badges,
-    competitions,
     loading,
     loadError,
     walletPoints,
@@ -43,172 +49,174 @@ const ChallengesScreen: React.FC<Props> = ({ navigation }) => {
     joinChallenge,
     joiningChallengeId,
   } = useChallenges();
-  const currentUser = useAppSelector(state => state.profile.user);
 
   const visibleChallenges = useMemo(
     () => [...challenges, ...ruleChallenges],
     [challenges, ruleChallenges],
   );
 
-  const leaderboardGroups = useMemo<ChallengeLeaderboardGroup[]>(() => {
-    const avatarColors = [
-      theme.colors.primary,
-      theme.colors.primaryDark,
-      theme.colors.warning,
-      theme.colors.info,
-      theme.colors.coral,
-      theme.colors.error,
-    ];
+  const newChallenges = useMemo(
+    () => visibleChallenges.filter(item => !item.joined),
+    [visibleChallenges],
+  );
 
-    const groups: ChallengeLeaderboardGroup[] = [];
+  const joinedChallenges = useMemo(
+    () => visibleChallenges.filter(item => Boolean(item.joined)),
+    [visibleChallenges],
+  );
 
-    // 1. Process community challenges with leaderboard data
-    challenges.forEach(challenge => {
-      if (challenge.leaderboard && challenge.leaderboard.length > 0) {
-        const metric = challenge.metricLabel || 'steps';
-        const targetText = challenge.targetLabel
-          ? `Goal: ${challenge.targetLabel} ${metric}`
-          : metric;
-        const participantCount = challenge.leaderboard.length;
-        const subtitle = `${targetText} · ${participantCount} ${
-          participantCount === 1 ? 'participant' : 'participants'
-        }`;
+  const selectedLeaderboardGroup =
+    useMemo<ChallengeLeaderboardGroup | null>(() => {
+      if (!selectedChallenge) return null;
 
-        const persons: LeaderboardPerson[] = [...challenge.leaderboard]
-          .sort((a, b) => a.rank - b.rank)
-          .map((entry, index) => {
-            const isCurrentUser = Boolean(
-              (currentUser?.id &&
-                (entry.id === currentUser.id ||
-                  entry.userId === currentUser.id)) ||
-                (currentUser?.name &&
-                  entry.name.toLowerCase() === currentUser.name.toLowerCase()),
-            );
-            return {
-              rank: entry.rank || index + 1,
-              name: entry.name,
-              steps: Number(entry.value || 0).toLocaleString(),
-              initials:
-                entry.name
-                  .split(/\s+/)
-                  .filter(Boolean)
-                  .map((part: string) => part[0])
-                  .join('')
-                  .slice(0, 2)
-                  .toUpperCase() || '?',
-              color: avatarColors[index % avatarColors.length],
-              streak: isCurrentUser ? 'Your ranking' : undefined,
-              isCurrentUser,
-              profileImageUrl: entry.profileImageUrl,
-              unit: metric,
-            };
-          });
+      const latest =
+        visibleChallenges.find(item => item.id === selectedChallenge.id) ??
+        selectedChallenge;
 
-        groups.push({
-          id: challenge.id,
-          title: challenge.title,
-          subtitle,
-          metricLabel: metric,
-          joined: challenge.joined,
-          participantCount,
-          leaderboard: persons,
-        });
-      }
-    });
+      const entries = latest.leaderboard ?? [];
+      if (entries.length === 0) return null;
 
-    // 2. Process competitions with leaderboard data
-    competitions.forEach(comp => {
-      const entries = comp.leaderboard || [];
-      const myEntry = comp.myProgress?.[0];
-      const merged = [
-        ...entries,
-        ...(myEntry &&
-        !entries.some(e => e.id === myEntry.id || e.name === myEntry.name)
-          ? [myEntry]
-          : []),
+      const avatarColors = [
+        theme.colors.primary,
+        theme.colors.primaryDark,
+        theme.colors.warning,
+        theme.colors.info,
+        theme.colors.coral,
+        theme.colors.error,
       ];
 
-      if (merged.length > 0) {
-        const metric = comp.metric.toLowerCase().replace(/_/g, ' ');
-        const subtitle = `${comp.ruleType.replace(
-          /_/g,
-          ' ',
-        )} · ${comp.audience.toLowerCase()} ${metric}`;
+      const metric = latest.metricLabel || 'steps';
+      const targetText = latest.targetLabel
+        ? `Goal: ${latest.targetLabel} ${metric}`
+        : metric;
+      const participantCount = entries.length;
+      const subtitle = `${targetText} · ${participantCount} ${
+        participantCount === 1 ? 'participant' : 'participants'
+      }`;
 
-        const persons: LeaderboardPerson[] = merged
-          .sort((a, b) => a.rank - b.rank)
-          .map((entry, index) => {
-            const isCurrentUser = Boolean(
-              myEntry &&
-                (entry.id === myEntry.id || entry.name === myEntry.name),
-            );
-            return {
-              rank: entry.rank || index + 1,
-              name: entry.name,
-              steps: Number(entry.value || 0).toLocaleString(),
-              initials:
-                entry.name
-                  .split(/\s+/)
-                  .filter(Boolean)
-                  .map((part: string) => part[0])
-                  .join('')
-                  .slice(0, 2)
-                  .toUpperCase() || '?',
-              color: avatarColors[index % avatarColors.length],
-              streak: isCurrentUser ? 'Your ranking' : undefined,
-              isCurrentUser,
-              profileImageUrl: entry.profileImageUrl,
-              unit: metric,
-            };
-          });
+      const persons: LeaderboardPerson[] = [...entries]
+        .sort((a, b) => a.rank - b.rank)
+        .map((entry, index) => {
+          const isCurrentUser = Boolean(
+            (currentUser?.id &&
+              (entry.id === currentUser.id ||
+                entry.userId === currentUser.id)) ||
+              (currentUser?.name &&
+                entry.name.toLowerCase() === currentUser.name.toLowerCase()),
+          );
 
-        groups.push({
-          id: `comp:${comp.id}`,
-          title: comp.title,
-          subtitle,
-          metricLabel: metric,
-          joined: true,
-          participantCount: merged.length,
-          leaderboard: persons,
+          return {
+            rank: entry.rank || index + 1,
+            name: entry.name,
+            steps: Number(entry.value || 0).toLocaleString(),
+            initials:
+              entry.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .map((part: string) => part[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase() || '?',
+            color: avatarColors[index % avatarColors.length],
+            streak: isCurrentUser ? 'Your ranking' : undefined,
+            isCurrentUser,
+            profileImageUrl: entry.profileImageUrl,
+            unit: metric,
+          };
         });
-      }
-    });
 
-    // Sort joined challenges first
-    return groups.sort((a, b) => (b.joined ? 1 : 0) - (a.joined ? 1 : 0));
-  }, [challenges, competitions, currentUser, theme.colors]);
-  const browseAllChallenges = useCallback(
-    () => navigation.navigate('AllChallenges'),
-    [navigation],
-  );
+      return {
+        id: latest.id,
+        title: latest.title,
+        subtitle,
+        metricLabel: metric,
+        joined: latest.joined,
+        participantCount,
+        leaderboard: persons,
+      };
+    }, [selectedChallenge, visibleChallenges, theme.colors, currentUser]);
+
+  if (selectedChallenge) {
+    return (
+      <View style={styles.container}>
+        <AppHeader
+          title={selectedChallenge.title}
+          subtitle="Challenge leaderboard"
+          onBackPress={() => setSelectedChallenge(null)}
+        />
+
+        <ScrollView
+          refreshControl={
+            <RefreshControl
+              refreshing={loading}
+              onRefresh={() => refresh(true)}
+              colors={[theme.colors.primary]}
+              tintColor={theme.colors.primary}
+            />
+          }
+          contentContainerStyle={[
+            styles.scrollContent,
+            { paddingBottom: insets.bottom + 100 },
+          ]}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.content}>
+            {selectedLeaderboardGroup ? (
+              <LeaderBoardTab
+                groups={[selectedLeaderboardGroup]}
+                styles={styles}
+              />
+            ) : (
+              <AppEmptyState
+                title="No rankings yet"
+                description="Rankings will appear here once participants start logging progress."
+              />
+            )}
+          </View>
+        </ScrollView>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
       <AppHeader
-        title="Challenges & Leaderboard"
+        title="Challenges"
         subtitle="Compete, earn badges, stay motivated"
         isBack={false}
       />
 
+      <ChallengeTabs
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        theme={theme}
+        counts={{
+          New: newChallenges.length,
+          Joined: joinedChallenges.length,
+          Badges: badges.filter(b => b.earned).length,
+        }}
+      />
+
       <ScrollView
         refreshControl={
-          <RefreshControl refreshing={loading} onRefresh={refresh} />
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={() => refresh(true)}
+            colors={[theme.colors.primary]}
+            tintColor={theme.colors.primary}
+          />
         }
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: theme.spacing.xl },
+          { paddingBottom: insets.bottom + 100 },
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <ChallengeTabs
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          styles={styles}
-          theme={theme}
-        />
-
         <View
-          style={[styles.competitionEntry, { marginHorizontal: spacing.base }]}
+          style={[
+            styles.competitionEntry,
+            { marginHorizontal: theme.spacing.base },
+          ]}
         >
           <AppText variant="caption" secondary>
             Available points:{' '}
@@ -226,39 +234,47 @@ const ChallengesScreen: React.FC<Props> = ({ navigation }) => {
             <AppErrorView
               message={loadError}
               onRefresh={() => {
-                refresh();
+                refresh(true);
               }}
             />
           ) : null}
-          {!loading && !loadError && activeTab === 'Leaderboard' ? (
-            leaderboardGroups.length > 0 ? (
-              <LeaderBoardTab groups={leaderboardGroups} styles={styles} />
-            ) : (
-              <AppEmptyState
-                title="No leaderboard yet"
-                description="Rankings will appear here when a challenge has participants."
-              />
-            )
-          ) : null}
-          {!loading && !loadError && activeTab === 'Challenges' ? (
-            challenges.length || ruleChallenges.length ? (
+
+          {!loading && !loadError && activeTab === 'New' ? (
+            newChallenges.length > 0 ? (
               <ChallengesTab
-                challenges={visibleChallenges}
+                challenges={newChallenges}
+                totalCount={visibleChallenges.length}
+                joinedCount={joinedChallenges.length}
+                mode="new"
                 onJoin={joinChallenge}
                 joiningChallengeId={joiningChallengeId}
-                onBrowseAll={browseAllChallenges}
-                styles={styles}
               />
             ) : (
               <AppEmptyState
-                title="No challenges yet"
-                description="Challenges will appear here when they are available."
+                title="All caught up!"
+                description={
+                  joinedChallenges.length > 0
+                    ? 'You have joined every available challenge. Check the Joined tab for your progress.'
+                    : 'Challenges will appear here when they are available.'
+                }
               />
             )
           ) : null}
+
+          {!loading && !loadError && activeTab === 'Joined' ? (
+            <ChallengesTab
+              challenges={joinedChallenges}
+              totalCount={visibleChallenges.length}
+              joinedCount={joinedChallenges.length}
+              mode="joined"
+              onSelectChallenge={setSelectedChallenge}
+              onSwitchToNew={() => setActiveTab('New')}
+            />
+          ) : null}
+
           {!loading && !loadError && activeTab === 'Badges' ? (
             badges.length ? (
-              <BadgesTab badges={badges} styles={styles} />
+              <BadgesTab badges={badges} />
             ) : (
               <AppEmptyState
                 title="No badges yet"

@@ -11,6 +11,9 @@ export const lightColors = {
   backgroundSecondary: '#F6F8FB',
   surface: '#FFFFFF',
   surfaceElevated: '#F0F4FA',
+  glassSurface: 'rgba(255, 255, 255, 0.78)',
+  glassSurfaceStrong: 'rgba(255, 255, 255, 0.88)',
+  glassBorder: 'rgba(0, 198, 162, 0.16)',
 
   // ── Text ──────────────────────────────────────────────────
   textPrimary: '#1A1F36',
@@ -131,6 +134,9 @@ export const darkColors = {
   backgroundSecondary: '#161B22',
   surface: '#161B22',
   surfaceElevated: '#21262D',
+  glassSurface: 'rgba(255, 255, 255, 0.08)',
+  glassSurfaceStrong: 'rgba(255, 255, 255, 0.12)',
+  glassBorder: 'rgba(255, 255, 255, 0.16)',
 
   // ── Text ──────────────────────────────────────────────────
   textPrimary: '#E6EDF3',

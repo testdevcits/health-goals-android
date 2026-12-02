@@ -50,9 +50,7 @@ const WorkoutSessionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [savingWorkout, setConfirmation]);
 
   return (
-    <View
-      style={[styles.safeArea, { backgroundColor: colors.backgroundSecondary }]}
-    >
+    <View style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
       <StatusBar
         barStyle={theme.isDark ? 'light-content' : 'dark-content'}
         backgroundColor={colors.background}

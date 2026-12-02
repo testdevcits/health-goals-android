@@ -23,8 +23,8 @@ export const WorkoutOverviewBanner: React.FC<WorkoutOverviewBannerProps> = ({
       style={[
         styles.summaryStrip,
         {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
+          backgroundColor: colors.glassSurface,
+          borderColor: colors.glassBorder,
         },
       ]}
     >

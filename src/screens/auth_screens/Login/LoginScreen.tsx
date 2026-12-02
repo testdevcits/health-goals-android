@@ -13,6 +13,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../../navigations/AppNavigation';
 import { useTheme } from '../../../theme/useTheme';
 import { AppText, AppInput, AppButton } from '../../../components';
+import GlassCard from '../../../components/common/GlassCard';
 import { GoogleIcon } from '../../../assets/images/ImageIndex';
 import { createLoginStyles } from './styles.Login';
 
@@ -58,7 +59,7 @@ const LoginScreen: React.FC<Props> = ({ navigation }) => {
             <Image source={AppIconImage} style={styles.appIconImage} />
           </View>
           <AppText variant="h2" center mb={4}>
-            Vitality
+            Welcome to Vitality
           </AppText>
           <AppText variant="body2" secondary center>
             Your health, your crew, your momentum
@@ -67,95 +68,97 @@ const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
         {/* ── Form ── */}
         <View style={styles.formSection}>
-          <AppInput
-            label="Email"
-            placeholder="alex@example.com"
-            value={email}
-            onChangeText={t => {
-              setEmail(t);
-              if (errors.email)
-                setErrors(e => ({ ...e, email: validateEmail(t) }));
-            }}
-            error={errors.email}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            returnKeyType="next"
-            onSubmitEditing={() => passwordRef.current?.focus()}
-          />
+          <GlassCard style={styles.formCard}>
+            <AppInput
+              label="Email"
+              placeholder="alex@example.com"
+              value={email}
+              onChangeText={t => {
+                setEmail(t);
+                if (errors.email)
+                  setErrors(e => ({ ...e, email: validateEmail(t) }));
+              }}
+              error={errors.email}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              returnKeyType="next"
+              onSubmitEditing={() => passwordRef.current?.focus()}
+            />
 
-          <AppInput
-            ref={passwordRef}
-            label="Password"
-            placeholder="••••••••"
-            value={password}
-            onChangeText={t => {
-              setPassword(t);
-              if (errors.password)
-                setErrors(e => ({ ...e, password: validatePassword(t) }));
-            }}
-            error={errors.password}
-            isPassword
-            returnKeyType="done"
-            onSubmitEditing={handleSignIn}
-          />
+            <AppInput
+              ref={passwordRef}
+              label="Password"
+              placeholder="••••••••"
+              value={password}
+              onChangeText={t => {
+                setPassword(t);
+                if (errors.password)
+                  setErrors(e => ({ ...e, password: validatePassword(t) }));
+              }}
+              error={errors.password}
+              isPassword
+              returnKeyType="done"
+              onSubmitEditing={handleSignIn}
+            />
 
-          {/* Forgot password */}
-          <TouchableOpacity
-            onPress={() => navigation.navigate('ForgotPassword')}
-            style={styles.forgotRow}
-          >
-            <AppText variant="label" link>
-              Forgot password?
-            </AppText>
-          </TouchableOpacity>
+            {/* Forgot password */}
+            <TouchableOpacity
+              onPress={() => navigation.navigate('ForgotPassword')}
+              style={styles.forgotRow}
+            >
+              <AppText variant="label" link>
+                Forgot password?
+              </AppText>
+            </TouchableOpacity>
 
-          {/* Sign In */}
-          <AppButton
-            title="Sign In"
-            onPress={handleSignIn}
-            loading={loading}
-            style={styles.signInButton}
-          />
-
-          {/* Divider */}
-          <View style={styles.dividerRow}>
-            <View style={styles.dividerLine} />
-            <AppText variant="caption" secondary style={styles.dividerText}>
-              OR
-            </AppText>
-            <View style={styles.dividerLine} />
-          </View>
-
-          {/* Social */}
-          {Platform.OS === 'ios' && (
+            {/* Sign In */}
             <AppButton
-              title="Continue with Apple"
-              onPress={() => {}}
+              title="Sign In"
+              onPress={handleSignIn}
+              loading={loading}
+              style={styles.signInButton}
+            />
+
+            {/* Divider */}
+            <View style={styles.dividerRow}>
+              <View style={styles.dividerLine} />
+              <AppText variant="caption" secondary style={styles.dividerText}>
+                OR
+              </AppText>
+              <View style={styles.dividerLine} />
+            </View>
+
+            {/* Social */}
+            {Platform.OS === 'ios' && (
+              <AppButton
+                title="Continue with Apple"
+                onPress={() => {}}
+                variant="outline"
+                leftIcon={
+                  <Text style={{ fontSize: theme.typography.h3.fontSize }}>
+                    🍎
+                  </Text>
+                }
+                style={styles.socialButton}
+              />
+            )}
+
+            <AppButton
+              title="Continue with Google"
+              onPress={handleGoogleSignIn}
               variant="outline"
               leftIcon={
-                <Text style={{ fontSize: theme.typography.h3.fontSize }}>
-                  🍎
-                </Text>
+                <Image
+                  source={GoogleIcon}
+                  style={styles.googleIcon}
+                  resizeMode="contain"
+                  accessible={false}
+                />
               }
               style={styles.socialButton}
             />
-          )}
-
-          <AppButton
-            title="Continue with Google"
-            onPress={handleGoogleSignIn}
-            variant="outline"
-            leftIcon={
-              <Image
-                source={GoogleIcon}
-                style={styles.googleIcon}
-                resizeMode="contain"
-                accessible={false}
-              />
-            }
-            style={styles.socialButton}
-          />
+          </GlassCard>
 
           {/* Create account */}
           <View style={styles.footer}>

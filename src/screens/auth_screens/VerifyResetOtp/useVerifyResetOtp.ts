@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
 import { requestPasswordReset } from '../../../services/auth';
 import { apiErrorMessage } from '../../../services/api';
 import { showAppToast } from '../../../utils/appToast';
@@ -59,7 +58,7 @@ const useVerifyResetOtp = ({
         'A fresh 6-digit code has been sent to your email.',
       );
     } catch (e) {
-      Alert.alert('Resend failed', apiErrorMessage(e));
+      showAppToast('error', 'Resend failed', apiErrorMessage(e));
     } finally {
       setResending(false);
     }

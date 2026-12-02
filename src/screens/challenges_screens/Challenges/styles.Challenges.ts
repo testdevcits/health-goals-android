@@ -5,7 +5,7 @@ const createStyles = ({ colors, spacing, radius }: AppTheme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: colors.backgroundSecondary,
+      backgroundColor: 'transparent',
     },
     scrollContent: {
       flexGrow: 1,
@@ -125,26 +125,20 @@ const createStyles = ({ colors, spacing, radius }: AppTheme) =>
       height: 38,
     },
     leaderboardCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.glassSurface,
       borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
       overflow: 'hidden',
       marginTop: spacing.xs,
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
     },
     competitionCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.glassSurface,
       borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.glassBorder,
       marginBottom: spacing.md,
       overflow: 'hidden',
-      elevation: 1,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.06,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
     },
     competitionList: {
       paddingBottom: spacing.sm,
