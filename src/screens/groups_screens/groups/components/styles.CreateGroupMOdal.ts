@@ -15,17 +15,19 @@ const createStyles = (colors: any, spacing: any, radius: any) =>
     },
 
     bottomSheet: {
-      maxHeight: '90%',
+      maxHeight: '88%',
       backgroundColor: colors.surface,
       borderTopLeftRadius: radius.xxl,
       borderTopRightRadius: radius.xxl,
+      borderTopWidth: 1,
+      borderColor: colors.glassBorder,
       paddingHorizontal: spacing.base,
       paddingTop: spacing.sm,
+      overflow: 'hidden',
     },
 
     sheetScrollContent: {
-      flexGrow: 1,
-      paddingBottom: spacing.sm,
+      paddingBottom: spacing.md,
     },
 
     sheetHandle: {

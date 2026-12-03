@@ -1,7 +1,7 @@
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
 import AppIcon from '../../../../assets/appicon/AppIcon';
-import { AppEmptyState, ProfileCard } from '../../../../components';
+import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { AppColors } from '../../../../theme/colors';
 import { useTheme } from '../../../../theme/useTheme';
 import { ProfileSectionLabel } from '../../components/ProfileScreenLayout';
@@ -194,14 +194,14 @@ export const LeaderboardTicketSection: React.FC<
                           },
                         ]}
                       >
-                        <Text
+                        <AppText
                           style={[
                             styles.ticketRankText,
                             { color: rankConfig.color },
                           ]}
                         >
                           {rankConfig.emoji} {rankConfig.label}
-                        </Text>
+                        </AppText>
                       </View>
                       {formattedMonth ? (
                         <View style={styles.ticketMonthBadge}>
@@ -210,9 +210,9 @@ export const LeaderboardTicketSection: React.FC<
                             size={12}
                             color={colors.textSecondary}
                           />
-                          <Text style={styles.ticketMonthText}>
+                          <AppText style={styles.ticketMonthText}>
                             {formattedMonth}
-                          </Text>
+                          </AppText>
                         </View>
                       ) : null}
                     </View>
@@ -228,24 +228,24 @@ export const LeaderboardTicketSection: React.FC<
                         size={12}
                         color={statusConfig.color}
                       />
-                      <Text
+                      <AppText
                         style={[
                           styles.ticketStatusText,
                           { color: statusConfig.color },
                         ]}
                       >
                         {statusConfig.label}
-                      </Text>
+                      </AppText>
                     </View>
                   </View>
 
                   {/* Winner Title & Audience Meta */}
                   <View style={styles.ticketWinnerSection}>
-                    <Text style={styles.ticketWinnerTitle}>
+                    <AppText style={styles.ticketWinnerTitle}>
                       {claim?.winnerName ||
                         claim?.groupName ||
                         'Leaderboard Winner'}
-                    </Text>
+                    </AppText>
 
                     <View style={styles.ticketMetaRow}>
                       <View style={styles.ticketAudienceBadge}>
@@ -254,20 +254,20 @@ export const LeaderboardTicketSection: React.FC<
                           size={12}
                           color={colors.primaryDark}
                         />
-                        <Text style={styles.ticketAudienceText}>
+                        <AppText style={styles.ticketAudienceText}>
                           {claim?.audience === 'GROUP'
                             ? 'Group Challenge'
                             : 'Challenge Winner'}
-                        </Text>
+                        </AppText>
                       </View>
 
                       {claim?.recipientName ? (
-                        <Text style={styles.ticketRecipientText}>
-                          Winner: {claim.recipientName}
-                          {claim.recipientEmail
-                            ? ` (${claim.recipientEmail})`
+                        <AppText style={styles.ticketRecipientText}>
+                          Winner: {claim?.recipientName}
+                          {claim?.recipientEmail
+                            ? ` (${claim?.recipientEmail})`
                             : ''}
-                        </Text>
+                        </AppText>
                       ) : null}
                     </View>
                   </View>
@@ -282,29 +282,29 @@ export const LeaderboardTicketSection: React.FC<
                   {/* 3-Column Highlights / Stats Grid */}
                   <View style={styles.ticketStatsGrid}>
                     <View style={styles.ticketStatItem}>
-                      <Text style={styles.ticketStatLabel}>Tickets</Text>
-                      <Text style={styles.ticketStatValue}>
+                      <AppText style={styles.ticketStatLabel}>Tickets</AppText>
+                      <AppText style={styles.ticketStatValue}>
                         🎟️ {ticketCount} Free{' '}
                         {ticketCount > 1 ? 'Passes' : 'Pass'}
-                      </Text>
+                      </AppText>
                     </View>
 
                     <View style={styles.ticketStatDivider} />
 
                     <View style={styles.ticketStatItem}>
-                      <Text style={styles.ticketStatLabel}>Total Steps</Text>
-                      <Text style={styles.ticketStatValue}>
+                      <AppText style={styles.ticketStatLabel}>Total Steps</AppText>
+                      <AppText style={styles.ticketStatValue}>
                         👟 {stepsCount.toLocaleString()}
-                      </Text>
+                      </AppText>
                     </View>
 
                     <View style={styles.ticketStatDivider} />
 
                     <View style={styles.ticketStatItem}>
-                      <Text style={styles.ticketStatLabel}>Rank</Text>
-                      <Text style={styles.ticketStatValue}>
+                      <AppText style={styles.ticketStatLabel}>Rank</AppText>
+                      <AppText style={styles.ticketStatValue}>
                         🏆 #{claim?.rank ?? 1}
-                      </Text>
+                      </AppText>
                     </View>
                   </View>
 
@@ -325,16 +325,16 @@ export const LeaderboardTicketSection: React.FC<
                           size={15}
                           color={colors.warning}
                         />
-                        <Text
+                        <AppText
                           style={[
                             styles.ticketNoticeTitle,
                             { color: colors.warning },
                           ]}
                         >
                           Consent & Confirmation Pending
-                        </Text>
+                        </AppText>
                       </View>
-                      <Text
+                      <AppText
                         style={[
                           styles.ticketNoticeDesc,
                           { color: colors.textSecondary },
@@ -342,16 +342,16 @@ export const LeaderboardTicketSection: React.FC<
                       >
                         Congratulations! Your reward pass is reserved. Please
                         check your registered email (
-                        <Text
+                        <AppText
                           style={{
                             fontFamily: theme.fonts.medium,
                             color: colors.textPrimary,
                           }}
                         >
                           {claim?.recipientEmail || 'your email'}
-                        </Text>
+                        </AppText>
                         ) to confirm and claim your tickets.
-                      </Text>
+                      </AppText>
                     </View>
                   ) : null}
 
@@ -360,51 +360,51 @@ export const LeaderboardTicketSection: React.FC<
                     <View style={styles.ticketDetailsGrid}>
                       {claim?.ticketDate ? (
                         <View style={styles.ticketDetailRow}>
-                          <Text style={styles.ticketDetailLabel}>
+                          <AppText style={styles.ticketDetailLabel}>
                             Valid Date:
-                          </Text>
-                          <Text style={styles.ticketDetailValue}>
-                            {formatDate(claim.ticketDate)}
-                          </Text>
+                          </AppText>
+                          <AppText style={styles.ticketDetailValue}>
+                            {formatDate(claim?.ticketDate)}
+                          </AppText>
                         </View>
                       ) : null}
 
                       {claim?.ticketNumber ? (
                         <View style={styles.ticketDetailRow}>
-                          <Text style={styles.ticketDetailLabel}>
+                          <AppText style={styles.ticketDetailLabel}>
                             Ticket No:
-                          </Text>
-                          <Text style={styles.ticketDetailValue}>
-                            {claim.ticketNumber}
-                          </Text>
+                          </AppText>
+                          <AppText style={styles.ticketDetailValue}>
+                            {claim?.ticketNumber}
+                          </AppText>
                         </View>
                       ) : null}
 
                       {claim?.bookingReference ? (
                         <View style={styles.ticketDetailRow}>
-                          <Text style={styles.ticketDetailLabel}>
+                          <AppText style={styles.ticketDetailLabel}>
                             Booking Reference:
-                          </Text>
-                          <Text style={styles.ticketDetailValue}>
-                            {claim.bookingReference}
-                          </Text>
+                          </AppText>
+                          <AppText style={styles.ticketDetailValue}>
+                            {claim?.bookingReference}
+                          </AppText>
                         </View>
                       ) : null}
 
                       {claim?.delivery ? (
                         <View style={styles.ticketDetailRow}>
-                          <Text style={styles.ticketDetailLabel}>
+                          <AppText style={styles.ticketDetailLabel}>
                             Delivery:
-                          </Text>
-                          <Text style={styles.ticketDetailValue}>
-                            {claim.delivery}
-                          </Text>
+                          </AppText>
+                          <AppText style={styles.ticketDetailValue}>
+                            {claim?.delivery}
+                          </AppText>
                         </View>
                       ) : null}
 
                       {claim?.ticketImage ? (
                         <Image
-                          source={{ uri: claim.ticketImage }}
+                          source={{ uri: claim?.ticketImage }}
                           style={styles.ticketImage}
                           resizeMode="contain"
                           accessibilityLabel="Leaderboard ticket"

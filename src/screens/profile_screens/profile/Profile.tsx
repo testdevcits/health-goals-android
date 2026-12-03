@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Image,
   View,
@@ -18,13 +18,14 @@ import {
   AppHeader,
   AppLoader,
   AppText,
+  ImageViewerModal,
   LogoutModal,
 } from '../../../components';
 import { spacing } from '../../../theme/spacing';
 import createStyles from './styles.Profile';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../../../navigations/ProfileStack';
+import type { RootStackParamList } from '../../../navigations/AppNavigation';
 import useProfile from './useProfile';
 import AppIcon from '../../../assets/appicon/AppIcon';
 
@@ -37,6 +38,7 @@ const ProfileScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
 
   const navigation = useNavigation<ProfileNavigationProp>();
+  const [avatarViewerVisible, setAvatarViewerVisible] = useState(false);
   const {
     menuItems,
     user,
@@ -144,34 +146,48 @@ const ProfileScreen: React.FC = () => {
           <>
             {/* Profile Hero Card */}
             <View style={styles.profileHeroCard}>
-              <Pressable
-                onPress={() => navigation.navigate('EditProfile')}
-                accessibilityRole="button"
-                accessibilityLabel="Edit profile"
-              >
-                <LinearGradient
-                  colors={[colors.gradientStart, colors.gradientMid]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.avatarRing}
+              <View>
+                <Pressable
+                  onPress={() =>
+                    profileImageUrl
+                      ? setAvatarViewerVisible(true)
+                      : navigation.navigate('EditProfile')
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    profileImageUrl ? 'View profile photo' : 'Edit profile'
+                  }
                 >
-                  <View style={styles.largeAvatar}>
-                    {profileImageUrl ? (
-                      <Image
-                        source={{ uri: profileImageUrl }}
-                        style={styles.avatarImage}
-                      />
-                    ) : (
-                      <AppText variant="h1" bold color="primary">
-                        {initials}
-                      </AppText>
-                    )}
-                  </View>
-                </LinearGradient>
-                <View style={styles.editIconContainer}>
+                  <LinearGradient
+                    colors={[colors.gradientStart, colors.gradientMid]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.avatarRing}
+                  >
+                    <View style={styles.largeAvatar}>
+                      {profileImageUrl ? (
+                        <Image
+                          source={{ uri: profileImageUrl }}
+                          style={styles.avatarImage}
+                        />
+                      ) : (
+                        <AppText variant="h1" bold color="primary">
+                          {initials}
+                        </AppText>
+                      )}
+                    </View>
+                  </LinearGradient>
+                </Pressable>
+                <Pressable
+                  onPress={() => navigation.navigate('EditProfile')}
+                  style={styles.editIconContainer}
+                  hitSlop={6}
+                  accessibilityRole="button"
+                  accessibilityLabel="Edit profile"
+                >
                   <AppIcon name="Pencil" size={13} color={colors.white} />
-                </View>
-              </Pressable>
+                </Pressable>
+              </View>
 
               <AppText variant="h3" bold center mt={spacing.md}>
                 {name || 'Your profile'}
@@ -470,6 +486,12 @@ const ProfileScreen: React.FC = () => {
           onSignOut={handleSignOut}
         />
       )}
+      <ImageViewerModal
+        visible={avatarViewerVisible}
+        imageUrl={profileImageUrl}
+        title={name || 'Profile Photo'}
+        onClose={() => setAvatarViewerVisible(false)}
+      />
     </View>
   );
 };

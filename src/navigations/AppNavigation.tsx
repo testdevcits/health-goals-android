@@ -25,6 +25,21 @@ import AppIcon from '../assets/appicon/AppIcon';
 import SessionExpiredModal from '../components/common/session_expired_modal/SessionExpiredModal';
 import PrivacyPolicyScreen from '../screens/profile_screens/privacy_policy/PrivacyPolicyScreen';
 import CommunityGuidelines from '../screens/profile_screens/help_support/screens/community_guidelines/CommunityGuidelines';
+import SettingsScreen from '../screens/profile_screens/settings/Settings';
+import EditProfileScreen from '../screens/profile_screens/edit_profile/EditProfileScreen';
+import ChangePasswordScreen from '../screens/profile_screens/change_password/ChangePasswordScreen';
+import ConnectedDevicesScreen from '../screens/profile_screens/connected_devices/ConnectedDevicesScreen';
+import RewardsScreen from '../screens/profile_screens/rewards/RewardsScreen';
+import PrivacyScreen from '../screens/profile_screens/privacy/PrivacyScreen';
+import HealthReportsScreen from '../screens/profile_screens/health_reports/HealthReportsScreen';
+import HelpSupportScreen from '../screens/profile_screens/help_support/HelpSupportScreen';
+import AiChatBot from '../screens/profile_screens/help_support/screens/ai_agent_chat/AiChatBot';
+import EmailSupport from '../screens/profile_screens/help_support/screens/email_support/EmailSupport';
+import AboutVitalityScreen from '../screens/profile_screens/about_vitality/AboutVitalityScreen';
+import DeleteAccountScreen from '../screens/profile_screens/delete_account/DeleteAccountScreen';
+import CreateGroupScreen from '../screens/groups_screens/groups/create_group/CreateGroupScreen';
+import CreateFeedPostScreen from '../screens/groups_screens/groups/create_post/CreateFeedPostScreen';
+import type { AvailableGroupItem } from '../screens/groups_screens/groups/components/CreateFeedPostModal';
 import { clearProfile } from '../store/profileSlice';
 import { clearNotifications } from '../store/notificationSlice';
 import { clearWallet } from '../store/walletSlice';
@@ -56,6 +71,24 @@ export type RootStackParamList = {
   Notifications: undefined;
   PrivacyPolicy: undefined;
   TermsOfService: undefined;
+  Settings: undefined;
+  EditProfile: undefined;
+  ChangePassword: undefined;
+  ConnectedDevices: undefined;
+  Rewards: undefined;
+  Privacy: undefined;
+  HealthReports: undefined;
+  HelpSupport: undefined;
+  AiChatBot: undefined;
+  EmailSupport: undefined;
+  CommunityGuidelines: undefined;
+  AboutVitality: undefined;
+  DeleteAccount: undefined;
+  CreateGroup: undefined;
+  CreateFeedPost: {
+    availableGroups?: AvailableGroupItem[];
+    defaultGroupId?: string;
+  };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -237,6 +270,81 @@ const AppNavigation = () => {
           />
           <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
           <Stack.Screen name="TermsOfService" component={CommunityGuidelines} />
+          <Stack.Screen
+            name="Settings"
+            component={SettingsScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="EditProfile"
+            component={EditProfileScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="ChangePassword"
+            component={ChangePasswordScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="ConnectedDevices"
+            component={ConnectedDevicesScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="Rewards"
+            component={RewardsScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="Privacy"
+            component={PrivacyScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="HealthReports"
+            component={HealthReportsScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="HelpSupport"
+            component={HelpSupportScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="AiChatBot"
+            component={AiChatBot}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="EmailSupport"
+            component={EmailSupport}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="CommunityGuidelines"
+            component={CommunityGuidelines}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="AboutVitality"
+            component={AboutVitalityScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="DeleteAccount"
+            component={DeleteAccountScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="CreateGroup"
+            component={CreateGroupScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
+          <Stack.Screen
+            name="CreateFeedPost"
+            component={CreateFeedPostScreen}
+            options={{ animation: 'slide_from_right' }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
       <SessionExpiredModal

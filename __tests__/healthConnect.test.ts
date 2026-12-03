@@ -54,6 +54,32 @@ test('a failed dashboard metric does not discard successful readings', async () 
   expect(data.distanceMeters).toBeNull();
   expect(data.failedMetrics).toEqual(['Distance']);
 });
+test('today aggregate ends at the current time', async () => {
+  const now = new Date('2026-12-02T14:04:52.592Z');
+  jest.useFakeTimers().setSystemTime(now);
+  (aggregateRecord as jest.Mock).mockResolvedValue({
+    COUNT_TOTAL: 3951,
+    DISTANCE: { inMeters: 1000 },
+    ENERGY_TOTAL: { inKilocalories: 500 },
+    EXERCISE_DURATION_TOTAL: { inSeconds: 600 },
+  });
+
+  try {
+    await readTodayHealthData();
+    expect(aggregateRecord).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordType: 'Steps',
+        timeRangeFilter: {
+          operator: 'between',
+          startTime: '2026-12-01T18:30:00.000Z',
+          endTime: now.toISOString(),
+        },
+      }),
+    );
+  } finally {
+    jest.useRealTimers();
+  }
+});
 test('workout lists read every page and hourly buckets stay in IST', async () => {
   (aggregateRecord as jest.Mock).mockResolvedValue({
     COUNT_TOTAL: 100,
@@ -167,17 +193,17 @@ test('active minutes history aggregates exercise minutes correctly', async () =>
   });
 });
 
-test('prefers com.android.healthconnect.phone origin when multiple step origins exist', async () => {
+test('uses Health Connect combined step total when multiple origins exist', async () => {
   (aggregateRecord as jest.Mock).mockImplementation(
     async ({ recordType, dataOriginFilter }) => {
       if (recordType === 'Steps' && dataOriginFilter?.length) {
         return {
-          COUNT_TOTAL: 280,
+          COUNT_TOTAL: 3837,
           dataOrigins: dataOriginFilter,
         };
       }
       return {
-        COUNT_TOTAL: 2005,
+        COUNT_TOTAL: 3951,
         dataOrigins: [
           'com.google.android.apps.fitness',
           'com.fitbit.FitbitMobile',
@@ -191,8 +217,8 @@ test('prefers com.android.healthconnect.phone origin when multiple step origins 
   );
 
   const data = await readTodayHealthData();
-  expect(data.steps).toBe(280);
-  expect(aggregateRecord).toHaveBeenCalledWith(
+  expect(data.steps).toBe(3951);
+  expect(aggregateRecord).not.toHaveBeenCalledWith(
     expect.objectContaining({
       recordType: 'Steps',
       dataOriginFilter: ['com.android.healthconnect.phone.abc123'],

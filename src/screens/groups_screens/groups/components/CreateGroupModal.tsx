@@ -152,38 +152,43 @@ const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
 
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.modalKeyboardContainer}
+          style={[
+            styles.modalKeyboardContainer,
+            Platform.OS === 'android' && keyboardHeight > 0
+              ? { paddingBottom: keyboardHeight }
+              : null,
+          ]}
         >
           <View
             style={[
               styles.bottomSheet,
               {
-                paddingBottom:
-                  keyboardHeight > 0
-                    ? keyboardHeight + spacing.sm
-                    : Math.max(insets.bottom, spacing.base),
+                paddingBottom: Math.max(insets.bottom, spacing.base),
               },
             ]}
           >
+            <View style={styles.sheetHandle} />
+
+            <View style={styles.sheetHeader}>
+              <AppText variant="h3" bold>
+                Create New Group
+              </AppText>
+
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close"
+                onPress={handleCloseModal}
+                style={styles.closeButton}
+              >
+                <AppIcon name="X" size={19} color={colors.textPrimary} />
+              </Pressable>
+            </View>
+
             <ScrollView
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.sheetScrollContent}
             >
-              <View style={styles.sheetHandle} />
-
-              <View style={styles.sheetHeader}>
-                <AppText variant="h3">Create New Group</AppText>
-
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Close"
-                  onPress={handleCloseModal}
-                  style={styles.closeButton}
-                >
-                  <AppIcon name="X" size={19} color={colors.textPrimary} />
-                </Pressable>
-              </View>
 
               <AppText variant="label" secondary style={styles.fieldLabel}>
                 Group Name

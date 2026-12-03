@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   DeviceEventEmitter,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -9,7 +8,6 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
@@ -19,7 +17,7 @@ import {
   CustomSwitch,
 } from '../../../../components';
 import AppIcon, { type IconName } from '../../../../assets/appicon/AppIcon';
-import type { RootStackParamList } from '../../../../navigations/GroupsStack';
+import type { RootStackParamList } from '../../../../navigations/AppNavigation';
 import { useTheme } from '../../../../theme/useTheme';
 import { authenticatedRequest } from '../../../../services/authenticatedApi';
 import { API_ENDPOINTS } from '../../../../constants';
@@ -102,9 +100,6 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
     useState<FeedPostActivity['type']>('steps');
   const [activityValue, setActivityValue] = useState('10000');
 
-  const [mediaUrl, setMediaUrl] = useState('');
-  const [showUrlInput, setShowUrlInput] = useState(false);
-  const [customUrlText, setCustomUrlText] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const activeActivityOption =
@@ -116,37 +111,6 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
     const found = ACTIVITY_OPTIONS.find(opt => opt.type === type);
     if (found) {
       setActivityValue(found.defaultValue);
-    }
-  };
-
-  const handlePickFromGallery = async () => {
-    try {
-      const image = await ImagePicker.openPicker({
-        mediaType: 'photo',
-        cropping: true,
-        compressImageQuality: 0.8,
-        includeBase64: true,
-        includeExif: false,
-      });
-      if (image.data) {
-        setMediaUrl(`data:${image.mime || 'image/jpeg'};base64,${image.data}`);
-        setShowUrlInput(false);
-      } else if (image.path) {
-        setMediaUrl(image.path);
-        setShowUrlInput(false);
-      }
-    } catch (error: any) {
-      if (error?.code !== 'E_PICKER_CANCELLED') {
-        showAppToast('error', 'Could not select photo', apiErrorMessage(error));
-      }
-    }
-  };
-
-  const handleAddUrl = () => {
-    if (customUrlText.trim()) {
-      setMediaUrl(customUrlText.trim());
-      setCustomUrlText('');
-      setShowUrlInput(false);
     }
   };
 
@@ -167,9 +131,7 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
       emoji: selectedEmoji,
       groupId: selectedGroupId || defaultGroupId,
       visibility,
-      ...(attachActivity &&
-      Number.isFinite(numericActivity) &&
-      numericActivity > 0
+      ...(attachActivity && Number.isFinite(numericActivity) && numericActivity > 0
         ? {
             activity: {
               type: activityType,
@@ -178,14 +140,15 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           }
         : {}),
-      ...(mediaUrl.trim()
-        ? { media: [{ type: 'image', url: mediaUrl.trim() }] }
-        : {}),
     };
 
     setSubmitting(true);
     try {
-      await authenticatedRequest('POST', API_ENDPOINTS.COMMUNITY.FEED, payload);
+      await authenticatedRequest(
+        'POST',
+        API_ENDPOINTS.COMMUNITY.FEED,
+        payload,
+      );
       DeviceEventEmitter.emit('COMMUNITY_FEED_POST_CREATED');
       showAppToast(
         'success',
@@ -437,80 +400,6 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               </>
             ) : null}
-          </View>
-
-          {/* Media Attachment */}
-          <View style={styles.card}>
-            <AppText variant="subtitle2" bold>
-              Add photo (Optional)
-            </AppText>
-
-            {mediaUrl ? (
-              <View style={styles.mediaPreviewWrap}>
-                <Image
-                  source={{ uri: mediaUrl }}
-                  style={styles.mediaPreview}
-                  resizeMode="cover"
-                />
-                <Pressable
-                  onPress={() => setMediaUrl('')}
-                  style={styles.removeMediaBtn}
-                  accessibilityRole="button"
-                  accessibilityLabel="Remove photo"
-                >
-                  <AppIcon name="X" size={16} color={colors.white} />
-                </Pressable>
-              </View>
-            ) : (
-              <>
-                <View style={styles.mediaActionsRow}>
-                  <Pressable
-                    onPress={handlePickFromGallery}
-                    style={styles.mediaActionBtn}
-                  >
-                    <AppIcon name="Image" size={18} color={colors.primary} />
-                    <AppText variant="caption" bold>
-                      Choose Photo
-                    </AppText>
-                  </Pressable>
-
-                  <Pressable
-                    onPress={() => setShowUrlInput(prev => !prev)}
-                    style={styles.mediaActionBtn}
-                  >
-                    <AppIcon name="Link2" size={18} color={colors.primary} />
-                    <AppText variant="caption" bold>
-                      Paste URL
-                    </AppText>
-                  </Pressable>
-                </View>
-
-                {showUrlInput ? (
-                  <View style={styles.urlInputRow}>
-                    <TextInput
-                      value={customUrlText}
-                      onChangeText={setCustomUrlText}
-                      placeholder="https://example.com/photo.jpg"
-                      placeholderTextColor={colors.inputPlaceholder}
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      style={[
-                        styles.urlInput,
-                        {
-                          color: colors.textPrimary,
-                          fontFamily: fonts.regular,
-                        },
-                      ]}
-                    />
-                    <Pressable onPress={handleAddUrl} style={styles.urlAddBtn}>
-                      <AppText variant="buttonSm" color="white">
-                        Add
-                      </AppText>
-                    </Pressable>
-                  </View>
-                ) : null}
-              </>
-            )}
           </View>
         </ScrollView>
 

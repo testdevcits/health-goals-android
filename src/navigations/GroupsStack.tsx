@@ -4,15 +4,9 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import GroupsScreen from '../screens/groups_screens/groups/GroupsScreen';
 import GroupDetailScreen from '../screens/groups_screens/group_details/GroupDetailScreen';
 import GroupSetting from '../screens/groups_screens/group_settings/GroupSetting';
-import CreateFeedPostScreen from '../screens/groups_screens/groups/create_post/CreateFeedPostScreen';
-import type { AvailableGroupItem } from '../screens/groups_screens/groups/components/CreateFeedPostModal';
 
 export type RootStackParamList = {
   Groups: undefined;
-  CreateFeedPost: {
-    availableGroups?: AvailableGroupItem[];
-    defaultGroupId?: string;
-  };
   GroupDetails: {
     groupId: string;
     name: string;
@@ -35,9 +29,14 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const GroupsStack = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false, animation: 'fade' }}>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        animation: 'fade',
+        contentStyle: { backgroundColor: 'transparent' },
+      }}
+    >
       <Stack.Screen name="Groups" component={GroupsScreen} />
-      <Stack.Screen name="CreateFeedPost" component={CreateFeedPostScreen} />
       <Stack.Screen name="GroupDetails" component={GroupDetailScreen} />
       <Stack.Screen name="GroupSetting" component={GroupSetting} />
     </Stack.Navigator>

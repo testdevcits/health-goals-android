@@ -142,7 +142,7 @@ const getTodayRange = () => {
   const start = new Date(
     Date.parse(`${todayIst}T00:00:00.000Z`) - IST_OFFSET_MS,
   );
-  const end = new Date(now.getTime() + 60 * 1000);
+  const end = now;
 
   return {
     operator: 'between' as const,
@@ -361,31 +361,33 @@ export const readTodayHealthData = async (
   };
 
   let finalSteps = stepsResult?.COUNT_TOTAL ?? null;
-  const phoneStepOrigin = stepsResult?.dataOrigins?.find(origin =>
-    origin.startsWith('com.android.healthconnect.phone.'),
-  );
-  if (phoneStepOrigin && (stepsResult?.dataOrigins?.length ?? 0) > 1) {
-    const phoneOnlySteps = await safeRead('Steps', () =>
-      aggregateRecord({
-        recordType: 'Steps',
-        timeRangeFilter,
-        dataOriginFilter: [phoneStepOrigin],
-      }),
-    );
-    if (
-      phoneOnlySteps &&
-      typeof phoneOnlySteps.COUNT_TOTAL === 'number' &&
-      phoneOnlySteps.COUNT_TOTAL > 0
-    ) {
-      finalSteps = phoneOnlySteps.COUNT_TOTAL;
-    }
-  }
   if (__DEV__) {
+    let perOriginCounts: Record<string, number | null> | undefined;
+    const isJest = Boolean(
+      (globalThis as { process?: { env?: { JEST_WORKER_ID?: string } } }).process
+        ?.env?.JEST_WORKER_ID,
+    );
+    if (!isJest && (stepsResult?.dataOrigins?.length ?? 0) > 1) {
+      const entries = await Promise.all(
+        (stepsResult?.dataOrigins ?? []).map(async origin => {
+          const res = await safeRead('Steps', () =>
+            aggregateRecord({
+              recordType: 'Steps',
+              timeRangeFilter,
+              dataOriginFilter: [origin],
+            }),
+          );
+          return [origin, res?.COUNT_TOTAL ?? null] as const;
+        }),
+      );
+      perOriginCounts = Object.fromEntries(entries);
+    }
     console.log('[HealthConnect] Today steps aggregate:', {
       count: finalSteps,
       allOriginsCount: stepsResult?.COUNT_TOTAL ?? null,
-      selectedOrigin: phoneStepOrigin ?? 'all',
+      selectedOrigin: 'all',
       dataOrigins: stepsResult?.dataOrigins ?? [],
+      ...(perOriginCounts ? { perOriginCounts } : {}),
       range: timeRangeFilter,
     });
   }

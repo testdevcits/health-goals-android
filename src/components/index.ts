@@ -31,3 +31,4 @@ export { default as AestheticRulerPickerModal } from './common/aesthetic_rulerpi
 export { default as FitnessAvatar } from './common/FitnessAvatar';
 export { default as GlassBackground } from './common/GlassBackground';
 export { default as GlassCard } from './common/GlassCard';
+export { default as ImageViewerModal } from './common/ImageViewerModal';

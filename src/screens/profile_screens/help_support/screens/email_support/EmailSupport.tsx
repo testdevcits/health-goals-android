@@ -4,7 +4,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppButton, AppHeader, AppText } from '../../../../../components';
 import { showAppToast } from '../../../../../utils/appToast';
 import AppIcon from '../../../../../assets/appicon/AppIcon';
-import type { RootStackParamList } from '../../../../../navigations/ProfileStack';
+import type { RootStackParamList } from '../../../../../navigations/AppNavigation';
 import { useTheme } from '../../../../../theme/useTheme';
 import { createEmailSupportStyles } from './styles.EmailSupport';
 

@@ -63,13 +63,24 @@ const useGroups = () => {
   );
 
   useEffect(() => {
-    const sub = DeviceEventEmitter.addListener(
+    const feedSub = DeviceEventEmitter.addListener(
       'COMMUNITY_FEED_POST_CREATED',
       () => {
         void refresh(true);
       },
     );
-    return () => sub.remove();
+    const groupSub = DeviceEventEmitter.addListener(
+      'COMMUNITY_GROUP_CREATED',
+      () => {
+        setActiveTab('My Groups');
+        lastFetchedRef.current['My Groups'] = 0;
+        void refresh(true);
+      },
+    );
+    return () => {
+      feedSub.remove();
+      groupSub.remove();
+    };
   }, [refresh]);
 
   const [createModalVisible, setCreateModalVisible] = useState(false);

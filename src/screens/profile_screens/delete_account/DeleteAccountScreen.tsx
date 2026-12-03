@@ -109,7 +109,10 @@ const DeleteAccountScreen: React.FC<{
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: Math.max(insets.bottom, 16) + 16 },
+        ]}
       >
         {/* Warning & Data Deletion Disclosure */}
         <View
@@ -204,15 +207,7 @@ const DeleteAccountScreen: React.FC<{
             />
           </View>
         </View>
-      </ScrollView>
-
-      {/* Bottom Sticky Delete Button */}
-      <View
-        style={[
-          styles.footer,
-          { paddingBottom: Math.max(insets.bottom, 16) + 84 },
-        ]}
-      >
+        {/* Delete Button at end of content */}
         <AppButton
           title="Delete Account"
           onPress={handleDeletePress}
@@ -226,7 +221,7 @@ const DeleteAccountScreen: React.FC<{
             },
           ]}
         />
-      </View>
+      </ScrollView>
     </View>
   );
 };

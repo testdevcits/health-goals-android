@@ -1,5 +1,8 @@
 import React from 'react';
 import { View, ScrollView, Pressable } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../../theme/useTheme';
 import {
   AppEmptyState,
@@ -8,6 +11,8 @@ import {
   AppLoader,
   AppText,
 } from '../../../components';
+import AppIcon from '../../../assets/appicon/AppIcon';
+import type { RootStackParamList } from '../../../navigations/AppNavigation';
 import createStyles from './styles.Groups';
 import FeedTab from './tabs/FeedTab';
 import MyGroups from './tabs/MyGroups';
@@ -20,6 +25,9 @@ const avatarColors = ['#FF8278', '#579CF4', '#00C6A2', '#FF9B38', '#8175F5'];
 const GroupsScreen: React.FC = () => {
   const { theme } = useTheme();
   const { colors, spacing, radius } = theme;
+  const insets = useSafeAreaInsets();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const styles = createStyles(colors, spacing, radius);
   const {
@@ -111,7 +119,7 @@ const GroupsScreen: React.FC = () => {
             <MyGroups
               groups={groups}
               avatarColors={avatarColors}
-              setCreateModalVisible={setCreateModalVisible}
+              setCreateModalVisible={() => navigation.navigate('CreateGroup')}
               onJoinGroup={joinGroup}
               discover={activeTab === 'Discover'}
               showCreate={activeTab === 'My Groups'}
@@ -134,7 +142,7 @@ const GroupsScreen: React.FC = () => {
               onAction={
                 activeTab === 'Discover'
                   ? undefined
-                  : () => setCreateModalVisible(true)
+                  : () => navigation.navigate('CreateGroup')
               }
             />
           )
@@ -149,6 +157,49 @@ const GroupsScreen: React.FC = () => {
           />
         )}
       </ScrollView>
+
+      {/* Create Milestone FAB (pinned cleanly outside ScrollView) */}
+      {activeTab === 'Feed' && !loading && !loadError ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Share a milestone"
+          onPress={() =>
+            navigation.navigate('CreateFeedPost', {
+              availableGroups: groups.map(g => ({
+                id: g.id,
+                name: g.name,
+                emoji: g.emoji,
+              })),
+              defaultGroupId: groups[0]?.id,
+            })
+          }
+          style={({ pressed }) => [
+            {
+              position: 'absolute',
+              right: spacing.base,
+              bottom: Math.max(insets.bottom, 12) + 84,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: spacing.xs,
+              paddingHorizontal: spacing.base,
+              height: 48,
+              borderRadius: radius.full,
+              backgroundColor: colors.primary,
+              elevation: 6,
+              shadowColor: colors.primary,
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
+              opacity: pressed ? 0.88 : 1,
+            },
+          ]}
+        >
+          <AppIcon name="Plus" size={20} color="#FFFFFF" strokeWidth={2.4} />
+          <AppText variant="buttonSm" color="white">
+            Share
+          </AppText>
+        </Pressable>
+      ) : null}
 
       {/* Create Group bottom sheet */}
       <CreateGroupModal

@@ -10,7 +10,7 @@ import { useTheme } from '../../../theme/useTheme';
 import { ProfileSectionLabel } from '../components/ProfileScreenLayout';
 import createStyles from './styles.HelpSupport';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../../../navigations/ProfileStack';
+import type { RootStackParamList } from '../../../navigations/AppNavigation';
 import AppIcon from '../../../assets/appicon/AppIcon';
 
 const faqs = [

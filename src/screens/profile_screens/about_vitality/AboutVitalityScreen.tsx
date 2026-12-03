@@ -1,8 +1,8 @@
 import React from 'react';
 import { ScrollView, StatusBar, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AppButton, AppHeader, AppText } from '../../../components';
-import type { RootStackParamList } from '../../../navigations/ProfileStack';
+import { AppHeader, AppText } from '../../../components';
+import type { RootStackParamList } from '../../../navigations/AppNavigation';
 import { useTheme } from '../../../theme/useTheme';
 import { createAboutVitalityStyles } from './styles.AboutVitality';
 
@@ -118,12 +118,7 @@ const AboutVitalityScreen: React.FC<Props> = ({ navigation }) => {
           Designed and built with ❤️ for active, healthy communities worldwide.
         </AppText>
 
-        <AppButton
-          title="Back to Profile"
-          variant="primary"
-          onPress={() => navigation.goBack()}
-          style={styles.actionButton}
-        />
+
       </ScrollView>
     </View>
   );

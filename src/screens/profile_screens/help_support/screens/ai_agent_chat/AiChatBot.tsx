@@ -12,7 +12,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppHeader, AppText } from '../../../../../components';
 import AppIcon from '../../../../../assets/appicon/AppIcon';
-import type { RootStackParamList } from '../../../../../navigations/ProfileStack';
+import type { RootStackParamList } from '../../../../../navigations/AppNavigation';
 import { useTheme } from '../../../../../theme/useTheme';
 import { createAiChatBotStyles } from './styles.AiChatBot';
 

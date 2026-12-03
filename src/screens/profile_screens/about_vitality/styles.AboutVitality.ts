@@ -134,11 +134,7 @@ export const createAboutVitalityStyles = (theme: AppTheme) => {
       backgroundColor: colors.divider,
       marginVertical: spacing.xs,
     },
-    actionButton: {
-      borderRadius: radius.lg,
-      marginTop: spacing.xs,
-      marginBottom: spacing.xxl,
-    },
+
     footerNote: {
       marginBottom: spacing.xl,
       textAlign: 'center',
