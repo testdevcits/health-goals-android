@@ -34,7 +34,7 @@ type ProfileNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 const ProfileScreen: React.FC = () => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const insets = useSafeAreaInsets();
 
   const navigation = useNavigation<ProfileNavigationProp>();

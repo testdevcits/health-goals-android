@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { FlatList, ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../theme/useTheme';
@@ -48,7 +48,10 @@ const AllChallengesScreen: React.FC<AllChallengesScreenProps> = ({
     filteredChallenges,
   } = useAllChallenges();
 
-  const styles = createStyles(colors, spacing, radius);
+  const styles = useMemo(
+    () => createStyles(colors, spacing, radius),
+    [colors, spacing, radius],
+  );
   const challengeGroups =
     selectedCategory === 'All'
       ? challengeGroupCategories

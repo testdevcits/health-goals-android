@@ -82,7 +82,7 @@ export const fetchTodayActivity = createAsyncThunk<
   }
 
   try {
-    const [todayResult, historyResult] = await Promise.all([
+    const [todaySettled, historySettled] = await Promise.allSettled([
       authenticatedRequest<TodayActivityResponse>(
         'GET',
         API_ENDPOINTS.ACTIVITY.TODAY,
@@ -93,9 +93,26 @@ export const fetchTodayActivity = createAsyncThunk<
       ),
     ]);
 
+    if (
+      todaySettled.status === 'rejected' &&
+      historySettled.status === 'rejected'
+    ) {
+      return rejectWithValue(apiErrorMessage(todaySettled.reason));
+    }
+
+    const state = getState().activity;
     return {
-      today: todayResult,
-      history: historyResult.items || [],
+      today:
+        todaySettled.status === 'fulfilled'
+          ? todaySettled.value
+          : {
+              totals: state.todayTotals,
+              creditedCoins: state.todayCreditedCoins,
+            },
+      history:
+        historySettled.status === 'fulfilled'
+          ? historySettled.value.items || []
+          : state.history,
     };
   } catch (error) {
     return rejectWithValue(apiErrorMessage(error));

@@ -23,6 +23,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '../../../navigations/HomeStack';
 import { useTheme } from '../../../theme/useTheme';
 import { getNotificationPermission } from '../../../utils/AppPermissions';
+import { logger } from '../../../utils/logger';
 import ActivityTrends from './components/ActivityTrends';
 import DailySummary from './components/DailySummary';
 import EnergyCard from './components/EnergyCard';
@@ -89,7 +90,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
             setNotificationsEnabled(enabled);
           }
         } catch (error) {
-          console.error('Unable to check notification permission:', error);
+          logger.error('Unable to check notification permission:', error);
           if (active) {
             setNotificationsEnabled(false);
           }
@@ -167,7 +168,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         await syncWatchHealthData().catch(() => null);
       }
     } catch (error) {
-      console.warn('Home refresh error:', error);
+      logger.warn('Home refresh error:', error);
     } finally {
       setHealthRefreshKey(previous => previous + 1);
       setRefreshing(false);

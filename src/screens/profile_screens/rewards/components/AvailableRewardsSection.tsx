@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
@@ -27,7 +27,7 @@ export const AvailableRewardsSection: React.FC<
   AvailableRewardsSectionProps
 > = ({ rewards, points, redeemingRewardId, onRedeem }) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme.colors);
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
 
   return (
     <>

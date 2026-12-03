@@ -36,7 +36,17 @@ const WorkoutCategoriesScreen: React.FC<Props> = ({ navigation }) => {
           },
         ]}
       >
-        <View style={[styles.emojiBox, { backgroundColor: item?.tint }]}>
+        <View
+          style={[
+            styles.emojiBox,
+            {
+              backgroundColor: theme.isDark
+                ? colors.glassSurface
+                : item?.tint,
+              borderColor: colors.glassBorder,
+            },
+          ]}
+        >
           <AppText style={styles.emoji}>{item?.emoji}</AppText>
         </View>
         <View style={styles.categoryText}>
@@ -59,7 +69,7 @@ const WorkoutCategoriesScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       </Pressable>
     ),
-    [colors.glassBorder, colors.glassSurface, navigation],
+    [colors.glassBorder, colors.glassSurface, navigation, theme.isDark],
   );
 
   return (

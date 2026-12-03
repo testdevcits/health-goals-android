@@ -6,7 +6,6 @@ import Svg, {
   Line,
   LinearGradient,
   Path,
-  Polyline,
   Stop,
 } from 'react-native-svg';
 import { AppText } from '../../../../../components';
@@ -179,23 +178,33 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
     });
   }, [chartWidth, currentWeek, maxValue]);
 
-  const polylinePoints = useMemo(
-    () => points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
-    [points],
-  );
+  const smoothLinePath = useMemo(() => {
+    if (points.length === 0) return '';
+    if (points.length === 1) {
+      return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    }
+    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i];
+      const p1 = points[i + 1];
+      const dx = (p1.x - p0.x) * 0.45;
+      d += ` C ${(p0.x + dx).toFixed(1)} ${p0.y.toFixed(1)}, ${(
+        p1.x - dx
+      ).toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+    }
+    return d;
+  }, [points]);
 
   const areaPath = useMemo(() => {
-    if (points.length === 0) return '';
+    if (points.length === 0 || !smoothLinePath) return '';
     const bottomY = CHART_HEIGHT - CHART_PAD_BOTTOM;
     const first = points[0];
     const last = points[points.length - 1];
-    const lineSegments = points
-      .map(p => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-      .join(' ');
-    return `M ${first.x.toFixed(
+    const curveOnly = smoothLinePath.replace(/^M\s+[^\s]+\s+[^\s]+/, '');
+    return `M ${first.x.toFixed(1)} ${bottomY} L ${first.x.toFixed(
       1,
-    )} ${bottomY} ${lineSegments} L ${last.x.toFixed(1)} ${bottomY} Z`;
-  }, [points]);
+    )} ${first.y.toFixed(1)}${curveOnly} L ${last.x.toFixed(1)} ${bottomY} Z`;
+  }, [points, smoothLinePath]);
 
   const selectedPoint = useMemo(
     () => points.find(p => p.dateKey === selectedDateKey) ?? null,
@@ -251,12 +260,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
         <Svg width={chartWidth} height={CHART_HEIGHT}>
           <Defs>
             <LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0%" stopColor={section.color} stopOpacity="0.28" />
-              <Stop
-                offset="100%"
-                stopColor={section.color}
-                stopOpacity="0.02"
-              />
+              <Stop offset="0%" stopColor={section.color} stopOpacity="0.24" />
+              <Stop offset="100%" stopColor={section.color} stopOpacity="0" />
             </LinearGradient>
           </Defs>
 
@@ -275,31 +280,27 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
             />
           ) : null}
 
-          {polylinePoints ? (
-            <Polyline
-              points={polylinePoints}
+          {smoothLinePath ? (
+            <Path
+              d={smoothLinePath}
               fill="none"
               stroke={section.color}
-              strokeWidth={2.2}
+              strokeWidth={2.4}
               strokeLinejoin="round"
               strokeLinecap="round"
             />
           ) : null}
 
-          {points.map(point => {
-            const isSelected = point.dateKey === selectedDateKey;
-            return (
-              <Circle
-                key={point.dateKey}
-                cx={point.x}
-                cy={point.y}
-                r={isSelected ? 5.5 : 3.8}
-                fill={isSelected ? colors.surface : section.color}
-                stroke={section.color}
-                strokeWidth={isSelected ? 2.5 : 0}
-              />
-            );
-          })}
+          {selectedPoint ? (
+            <Circle
+              cx={selectedPoint.x}
+              cy={selectedPoint.y}
+              r={5.5}
+              fill={colors.surface}
+              stroke={section.color}
+              strokeWidth={2.5}
+            />
+          ) : null}
         </Svg>
 
         {/* Tap targets for each day */}
@@ -443,10 +444,7 @@ const chartStyles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 12,
     paddingBottom: 10,
-    elevation: 1,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
+    overflow: 'hidden',
   },
   cardHeader: {
     flexDirection: 'row',

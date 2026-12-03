@@ -38,7 +38,18 @@ const WorkoutCategories: React.FC<{ onViewAllPress: () => void }> = ({
           })
         }
       >
-        <View style={[styles.workoutIconBox, { backgroundColor: item?.bg }]}>
+        <View
+          style={[
+            styles.workoutIconBox,
+            {
+              backgroundColor: theme.isDark
+                ? theme.colors.glassSurface
+                : item?.bg,
+              borderWidth: 1,
+              borderColor: theme.colors.glassBorder,
+            },
+          ]}
+        >
           <Text style={styles.workoutEmoji}>{item?.emoji}</Text>
         </View>
         <AppText variant="subtitle2" bold mb={2}>
@@ -52,7 +63,7 @@ const WorkoutCategories: React.FC<{ onViewAllPress: () => void }> = ({
         /> */}
       </TouchableOpacity>
     ),
-    [navigation, styles],
+    [navigation, styles, theme.colors.glassBorder, theme.colors.glassSurface, theme.isDark],
   );
 
   return (

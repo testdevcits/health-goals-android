@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Image, View } from 'react-native';
 import AppIcon from '../../../../assets/appicon/AppIcon';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
@@ -151,7 +151,7 @@ export const LeaderboardTicketSection: React.FC<
   LeaderboardTicketSectionProps
 > = ({ ticketClaims }) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme.colors);
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
   const { colors } = theme;
 
   return (

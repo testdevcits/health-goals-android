@@ -141,7 +141,7 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
         }`}
       >
         <View style={styles.runningHeader}>
-          <AppText variant="subtitle2" secondary>
+          <AppText variant="subtitle2" bold>
             {workoutStatus}
           </AppText>
           {workoutStatus === 'In progress' ? (

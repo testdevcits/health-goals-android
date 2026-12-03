@@ -28,15 +28,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    elevation: 2,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.045,
-    shadowRadius: 7,
+    overflow: 'hidden',
   },
   emojiBox: {
     width: 42,
     height: 42,
     borderRadius: radius.md,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -54,10 +52,12 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontSize: typography.body2.fontSize,
     lineHeight: 18,
+    flexShrink: 1,
   },
   categorySubtitle: {
     fontSize: typography.overline.fontSize,
     lineHeight: 14,
+    flexShrink: 1,
   },
 });
 

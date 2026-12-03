@@ -119,7 +119,7 @@ export default function useHealthReports() {
     const dateKey = localDateKey;
     const metricType =
       activeTab === 'Workouts' ? 'workout' : METRICS[activeTab];
-    Promise.all([
+    Promise.allSettled([
       activeTab === 'Steps'
         ? readStepsHistory(7, { from, to })
         : authenticatedRequest<{ history: DailyValue[] }>(
@@ -130,19 +130,28 @@ export default function useHealthReports() {
           ).then(result => result.history),
       fetchActivityHistory(from, to),
     ])
-      .then(([reportHistory, activityHistory]) => {
+      .then(([reportSettled, activitySettled]) => {
         if (!active) return;
-        setHistory(reportHistory || []);
-        setDailyCoins(activityHistory);
-        setWeekStepTotal(
-          activityHistory.reduce(
-            (sum, item) => sum + (item?.totals?.steps ?? 0),
-            0,
-          ),
-        );
-      })
-      .catch(cause => {
-        if (active) setError(apiErrorMessage(cause));
+        if (
+          reportSettled.status === 'rejected' &&
+          activitySettled.status === 'rejected'
+        ) {
+          setError(apiErrorMessage(reportSettled.reason));
+          return;
+        }
+        if (reportSettled.status === 'fulfilled') {
+          setHistory(reportSettled.value || []);
+        }
+        if (activitySettled.status === 'fulfilled') {
+          const activityHistory = activitySettled.value;
+          setDailyCoins(activityHistory);
+          setWeekStepTotal(
+            activityHistory.reduce(
+              (sum, item) => sum + (item?.totals?.steps ?? 0),
+              0,
+            ),
+          );
+        }
       })
       .finally(() => {
         if (active) setLoading(false);

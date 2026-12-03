@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import {
   AppErrorView,
@@ -32,7 +32,7 @@ const RewardsScreen: React.FC<{ navigation: ProfileScreenNavigation }> = ({
   navigation,
 }) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme.colors);
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
   const [activeTab, setActiveTab] = useState<RewardsTab>('Rewards');
 
   const {

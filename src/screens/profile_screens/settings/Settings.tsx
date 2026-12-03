@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Modal,
   Pressable,
@@ -27,7 +27,7 @@ import AppIcon from '../../../assets/appicon/AppIcon';
 const Settings = ({ navigation }: { navigation: SettingsNavigation }) => {
   const { theme } = useTheme();
   const { colors, spacing, radius } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const insets = useSafeAreaInsets();
   const {
     pushNotifications,

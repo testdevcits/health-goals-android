@@ -32,3 +32,4 @@ export { default as FitnessAvatar } from './common/FitnessAvatar';
 export { default as GlassBackground } from './common/GlassBackground';
 export { default as GlassCard } from './common/GlassCard';
 export { default as ImageViewerModal } from './common/ImageViewerModal';
+export { default as AppErrorBoundary } from './common/AppErrorBoundary';

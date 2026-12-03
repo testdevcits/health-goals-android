@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import {
   AppEmptyState,
@@ -35,7 +35,7 @@ export const SyncedRecordsCard: React.FC<SyncedRecordsCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   return (
     <ProfileCard style={styles.recordsCard}>

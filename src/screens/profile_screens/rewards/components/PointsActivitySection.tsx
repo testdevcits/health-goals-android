@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { ActivityIndicator, FlatList, Pressable, View } from 'react-native';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
@@ -106,7 +106,7 @@ export const PointsActivitySection: React.FC<PointsActivitySectionProps> = memo(
   }) => {
     const { theme } = useTheme();
     const { colors } = theme;
-    const styles = createStyles(colors);
+    const styles = useMemo(() => createStyles(colors), [colors]);
 
     return (
       <View>

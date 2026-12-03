@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { AppShimmer, AppText } from '../../../../components';
@@ -131,14 +131,39 @@ const EnergyCard: React.FC<{
         ?.hasActivity ?? false
     );
   });
+  const [retryCount, setRetryCount] = React.useState(0);
+
+  const localStepsRef = React.useRef(todayHealthData?.steps);
+  localStepsRef.current = todayHealthData?.steps;
+  const stepsTargetRef = React.useRef(stepsTarget);
+  stepsTargetRef.current = stepsTarget;
+  const streakRef = React.useRef(streakPeriod);
+  streakRef.current = streakPeriod;
+
+  // Instant local update when Health Connect steps change (no redundant API calls)
+  React.useEffect(() => {
+    const localSteps = todayHealthData?.steps;
+    if (typeof localSteps !== 'number') return;
+    const target = stepsTargetRef.current || 10000;
+    setEnergy(Math.min(100, Math.round((localSteps / target) * 100)));
+    if (localSteps > 0) {
+      setHasActivity(true);
+      setLoadError(false);
+    }
+  }, [todayHealthData?.steps, stepsTarget]);
+
   React.useEffect(() => {
     if (!isFocused) return;
     let active = true;
-    if (!storageService.getObject(CACHE_KEY_ENERGY_CARD)) {
+    const cached = storageService.getObject<CachedEnergyCardData>(
+      CACHE_KEY_ENERGY_CARD,
+    );
+    if (!cached && (localStepsRef.current ?? 0) <= 0) {
       setLoading(true);
     }
     setLoadError(false);
-    Promise.all([
+
+    Promise.allSettled([
       authenticatedRequest<{
         totals?: {
           steps?: number;
@@ -160,48 +185,67 @@ const EnergyCard: React.FC<{
         }>;
       }>('GET', `${API_ENDPOINTS.ACTIVITY.HISTORY}?limit=30`),
     ])
-      .then(([day, profile, history]) => {
+      .then(([dayResult, profileResult, historyResult]) => {
         if (!active) return;
-        const target = profile.healthGoals?.steps || 10000;
+
+        const day =
+          dayResult.status === 'fulfilled' ? dayResult.value : undefined;
+        const profile =
+          profileResult.status === 'fulfilled'
+            ? profileResult.value
+            : undefined;
+        const history =
+          historyResult.status === 'fulfilled'
+            ? historyResult.value
+            : undefined;
+
+        const allFailed = !day && !profile && !history;
+        const localSteps = localStepsRef.current;
+
+        if (allFailed) {
+          // Only show error if we have neither cached data nor local Health Connect steps
+          if (!cached && (localSteps ?? 0) <= 0) {
+            setLoadError(true);
+          }
+          return;
+        }
+
+        const target =
+          profile?.healthGoals?.steps || stepsTargetRef.current || 10000;
         // Health Connect's aggregate is the device's deduplicated daily total.
         // Prefer it over the backend settlement total, which can lag until sync
         // and points processing finish.
-        const steps = todayHealthData?.steps ?? day.totals?.steps ?? 0;
-        setHasActivity(
+        const steps = localSteps ?? day?.totals?.steps ?? 0;
+        const nextEnergy = Math.min(100, Math.round((steps / target) * 100));
+        const nextHasActivity =
           steps > 0 ||
-            Boolean(day.totals?.workoutMinutes) ||
-            Boolean(day.totals?.meditationMinutes) ||
-            (history.items || []).some(item =>
-              Boolean(
-                item?.totals?.steps ||
-                  item?.totals?.workoutMinutes ||
-                  item?.totals?.meditationMinutes,
-              ),
+          Boolean(day?.totals?.workoutMinutes) ||
+          Boolean(day?.totals?.meditationMinutes) ||
+          (history?.items || []).some(item =>
+            Boolean(
+              item?.totals?.steps ||
+                item?.totals?.workoutMinutes ||
+                item?.totals?.meditationMinutes,
             ),
-        );
+          ) ||
+          Boolean(cached?.hasActivity);
+
+        const nextStreak = history
+          ? calculateActivityStreak(history.items || [], day)
+          : streakRef.current;
+
+        setHasActivity(nextHasActivity);
         setStepsTarget(target);
-        setEnergy(Math.min(100, Math.round((steps / target) * 100)));
-        const streak = calculateActivityStreak(history.items || [], day);
-        setStreakPeriod(streak);
+        setEnergy(nextEnergy);
+        setStreakPeriod(nextStreak);
+        setLoadError(false);
+
         storageService.setObject(CACHE_KEY_ENERGY_CARD, {
-          energy: Math.min(100, Math.round((steps / target) * 100)),
-          streakPeriod: streak,
+          energy: nextEnergy,
+          streakPeriod: nextStreak,
           stepsTarget: target,
-          hasActivity:
-            steps > 0 ||
-            Boolean(day.totals?.workoutMinutes) ||
-            Boolean(day.totals?.meditationMinutes) ||
-            (history.items || []).some(item =>
-              Boolean(
-                item?.totals?.steps ||
-                  item?.totals?.workoutMinutes ||
-                  item?.totals?.meditationMinutes,
-              ),
-            ),
+          hasActivity: nextHasActivity,
         });
-      })
-      .catch(() => {
-        if (active) setLoadError(true);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -209,7 +253,7 @@ const EnergyCard: React.FC<{
     return () => {
       active = false;
     };
-  }, [isFocused, todayHealthData?.steps, syncVersion]);
+  }, [isFocused, syncVersion, healthRefreshKey, retryCount]);
   const { theme } = useTheme();
   const { colors } = theme;
   const styles = React.useMemo(() => createHomeStyles(theme), [theme]);
@@ -246,14 +290,23 @@ const EnergyCard: React.FC<{
           </View>
         </AppShimmer>
       ) : loadError ? (
-        <View style={styles.energyStatus}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Retry loading progress"
+          onPress={() => {
+            setLoading(true);
+            setLoadError(false);
+            setRetryCount(c => c + 1);
+          }}
+          style={styles.energyStatus}
+        >
           <AppText variant="subtitle1" bold color="textInverse">
             Progress unavailable
           </AppText>
           <AppText variant="caption" color="textInverse">
-            Reopen Home to try again.
+            Tap to retry.
           </AppText>
-        </View>
+        </Pressable>
       ) : !hasActivity ? (
         <View style={styles.energyStatus}>
           <AppText variant="subtitle1" bold color="textInverse">

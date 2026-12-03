@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, View } from 'react-native';
 import {
   Brain,
@@ -68,7 +68,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
 }) => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const pendingCoins = dailyCoins.reduce(
     (sum, item) => sum + (item?.pendingCoins ?? 0),

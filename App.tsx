@@ -19,9 +19,11 @@ import GlassBackground from './src/components/common/GlassBackground';
 import Toast from 'react-native-toast-message';
 import { appToastConfig } from './src/components/common/AppToast';
 import AppConfirmHost from './src/components/common/AppConfirmHost';
+import AppErrorBoundary from './src/components/common/AppErrorBoundary';
 import BootSplash from 'react-native-bootsplash';
 import { Provider } from 'react-redux';
 import { store } from './src/store/store';
+import { logger } from './src/utils/logger';
 
 function AppToastHost() {
   const insets = useSafeAreaInsets();
@@ -63,7 +65,9 @@ function ThemedRoot() {
         <GlassBackground>
           <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }}>
             <OfflineBanner />
-            <AppNavigation />
+            <AppErrorBoundary>
+              <AppNavigation />
+            </AppErrorBoundary>
           </SafeAreaView>
           <AppToastHost />
           <AppConfirmHost />
@@ -80,10 +84,10 @@ function App() {
     };
 
     init().catch(error => {
-      console.error('Could not hide the launch screen:', error);
+      logger.error('Could not hide the launch screen:', error);
     });
     initializeBackgroundHealthSync().catch(error => {
-      console.error('Could not initialize background health sync:', error);
+      logger.error('Could not initialize background health sync:', error);
     });
   }, []);
   return (

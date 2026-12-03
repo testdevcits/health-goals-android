@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 import {
   AppButton,
@@ -23,7 +23,7 @@ const ConnectedDevicesScreen: React.FC<{
 }> = ({ navigation }) => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const {
     bluetoothState,
     discoveredDevices,

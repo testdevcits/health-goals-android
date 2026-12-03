@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AppHeader } from '../../../components';
 import { useTheme } from '../../../theme/useTheme';
@@ -25,7 +25,7 @@ const HealthReportsScreen: React.FC<{
 }> = ({ navigation }) => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const {
     activeTab,
     setActiveTab,

@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Image, View, type ListRenderItem } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -68,7 +68,10 @@ const FeedTab: React.FC<FeedTabProps> = ({
 }) => {
   const { theme } = useTheme();
   const { colors, spacing, radius } = theme;
-  const styles = createStyles(colors, spacing, radius);
+  const styles = useMemo(
+    () => createStyles(colors, spacing, radius),
+    [colors, spacing, radius],
+  );
   const navigation = useNavigation<GroupsNavigationProp>();
 
   const openCreatePost = useCallback(() => {

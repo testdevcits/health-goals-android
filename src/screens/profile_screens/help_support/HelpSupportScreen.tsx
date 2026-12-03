@@ -55,7 +55,7 @@ const HelpSupportScreen: React.FC<Props> = ({ navigation }) => {
     [query],
   );
   const { colors } = theme;
-  const styles = createStyles(colors);
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.container}>
       <AppHeader
@@ -112,50 +112,50 @@ const HelpSupportScreen: React.FC<Props> = ({ navigation }) => {
         <ProfileSectionLabel>Frequently Asked Questions</ProfileSectionLabel>
         <FlatList
           data={filteredFaqs}
-            keyExtractor={item => item.question}
-            scrollEnabled={false}
-            contentContainerStyle={styles.faqList}
-            ListEmptyComponent={
-              <AppText
-                variant="body2"
-                secondary
-                center
-                style={styles.emptySearch}
+          keyExtractor={item => item.question}
+          scrollEnabled={false}
+          contentContainerStyle={styles.faqList}
+          ListEmptyComponent={
+            <AppText
+              variant="body2"
+              secondary
+              center
+              style={styles.emptySearch}
+            >
+              No articles found. Try a different search.
+            </AppText>
+          }
+          renderItem={({ item }) => {
+            const index = faqs.indexOf(item);
+            const expanded = expandedFaq === index;
+            return (
+              <Pressable
+                onPress={() => setExpandedFaq(expanded ? null : index)}
+                style={[
+                  styles.faqCard,
+                  { backgroundColor: theme.colors.surface },
+                ]}
               >
-                No articles found. Try a different search.
-              </AppText>
-            }
-            renderItem={({ item }) => {
-              const index = faqs.indexOf(item);
-              const expanded = expandedFaq === index;
-              return (
-                <Pressable
-                  onPress={() => setExpandedFaq(expanded ? null : index)}
-                  style={[
-                    styles.faqCard,
-                    { backgroundColor: theme.colors.surface },
-                  ]}
-                >
-                  <View style={styles.faqQuestion}>
-                    <AppText variant="subtitle2" bold style={styles.faqText}>
-                      {item?.question}
-                    </AppText>
-                    <AppIcon
-                      name="ChevronDown"
-                      size={16}
-                      color={theme.colors.textTertiary}
-                      style={expanded ? styles.chevronExpanded : undefined}
-                    />
-                  </View>
-                  {expanded ? (
-                    <AppText variant="caption" secondary style={styles.faqAnswer}>
-                      {item?.answer}
-                    </AppText>
-                  ) : null}
-                </Pressable>
-              );
-            }}
-          />
+                <View style={styles.faqQuestion}>
+                  <AppText variant="subtitle2" bold style={styles.faqText}>
+                    {item?.question}
+                  </AppText>
+                  <AppIcon
+                    name="ChevronDown"
+                    size={16}
+                    color={theme.colors.textTertiary}
+                    style={expanded ? styles.chevronExpanded : undefined}
+                  />
+                </View>
+                {expanded ? (
+                  <AppText variant="caption" secondary style={styles.faqAnswer}>
+                    {item?.answer}
+                  </AppText>
+                ) : null}
+              </Pressable>
+            );
+          }}
+        />
         <AppText variant="caption" secondary center style={styles.responseTime}>
           Average response time: 4 min · 24/7 coverage
         </AppText>
