@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, View } from 'react-native';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
 import { ProfileSectionLabel } from '../../components/ProfileScreenLayout';
@@ -120,26 +120,48 @@ export const PointsActivitySection: React.FC<PointsActivitySectionProps> = memo(
             />
           </ProfileCard>
         ) : (
-          <View style={styles.activityCardList}>
-            {transactions.map(item => {
-              const visuals = getTransactionVisuals(item?.type, colors);
-              const formattedDate = formatTransactionDate(item?.createdAt);
-              const isPositive = item?.amount > 0;
-              const displayAmount = isPositive
-                ? `+${item?.amount}`
-                : `${item?.amount}`;
+          <FlatList
+            data={transactions}
+            keyExtractor={(item, index) => item?.id || String(index)}
+            scrollEnabled={false}
+            contentContainerStyle={styles.activityCardList}
+            ListFooterComponent={
+              hasMoreTransactions ? (
+                <Pressable
+                  onPress={onLoadMore}
+                  disabled={loadingMoreTransactions}
+                  style={styles.loadMoreButton}
+                  accessibilityRole="button"
+                >
+                  {loadingMoreTransactions ? (
+                    <ActivityIndicator size="small" color={colors.primary} />
+                  ) : (
+                    <AppText variant="caption" primary bold>
+                      Load more points activity
+                    </AppText>
+                  )}
+                </Pressable>
+              ) : null
+            }
+            renderItem={({ item }) => {
+                const visuals = getTransactionVisuals(item?.type, colors);
+                const formattedDate = formatTransactionDate(item?.createdAt);
+                const isPositive = item?.amount > 0;
+                const displayAmount = isPositive
+                  ? `+${item?.amount}`
+                  : `${item?.amount}`;
 
-              // Clean title
-              const displayTitle =
-                item?.description || item?.type.replace(/_/g, ' ');
+                // Clean title
+                const displayTitle =
+                  item?.description || item?.type.replace(/_/g, ' ');
 
-              // Clean reference label (e.g. DAILY_SETTLEMENT -> Daily Settlement)
-              const displayRef = item?.referenceType
-                ? item?.referenceType.replace(/_/g, ' ')
-                : item?.type.replace(/_/g, ' ');
+                // Clean reference label (e.g. DAILY_SETTLEMENT -> Daily Settlement)
+                const displayRef = item?.referenceType
+                  ? item?.referenceType.replace(/_/g, ' ')
+                  : item?.type.replace(/_/g, ' ');
 
-              return (
-                <View key={item?.id} style={styles.transactionCard}>
+                return (
+                  <View style={styles.transactionCard}>
                   {/* Left: Icon Badge & Details */}
                   <View style={styles.transactionLeft}>
                     <View
@@ -184,35 +206,17 @@ export const PointsActivitySection: React.FC<PointsActivitySectionProps> = memo(
                         { color: visuals.amountColor },
                       ]}
                     >
-                      {displayAmount} Coins
+                      {displayAmount} Points
                     </AppText>
 
                     <AppText style={styles.transactionBalance}>
                       Bal: {item?.balanceAfter.toLocaleString()}
                     </AppText>
                   </View>
-                </View>
-              );
-            })}
-
-            {/* Load More Button */}
-            {hasMoreTransactions ? (
-              <Pressable
-                onPress={onLoadMore}
-                disabled={loadingMoreTransactions}
-                style={styles.loadMoreButton}
-                accessibilityRole="button"
-              >
-                {loadingMoreTransactions ? (
-                  <ActivityIndicator size="small" color={colors.primary} />
-                ) : (
-                  <AppText variant="caption" primary bold>
-                    Load more points activity
-                  </AppText>
-                )}
-              </Pressable>
-            ) : null}
-          </View>
+                  </View>
+                );
+              }}
+            />
         )}
       </View>
     );

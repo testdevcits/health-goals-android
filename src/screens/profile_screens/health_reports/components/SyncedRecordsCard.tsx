@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import {
   AppEmptyState,
   AppErrorView,
@@ -61,22 +61,28 @@ export const SyncedRecordsCard: React.FC<SyncedRecordsCardProps> = ({
         />
       ) : (
         <>
-          {activityRecords.map(record => (
-            <View key={record.id} style={styles.recordRow}>
-              <View style={styles.recordCopy}>
-                <AppText variant="subtitle2" bold>
-                  {record.activityType || record.metricType.replace(/_/g, ' ')}
-                </AppText>
-                <AppText variant="caption" secondary>
-                  {new Date(record.recordedAt).toLocaleString()} ·{' '}
-                  {record.source}
+          <FlatList
+            data={activityRecords}
+            keyExtractor={record => record.id}
+            scrollEnabled={false}
+            renderItem={({ item: record }) => (
+              <View style={styles.recordRow}>
+                <View style={styles.recordCopy}>
+                  <AppText variant="subtitle2" bold>
+                    {record.activityType ||
+                      record.metricType.replace(/_/g, ' ')}
+                  </AppText>
+                  <AppText variant="caption" secondary>
+                    {new Date(record.recordedAt).toLocaleString()} ·{' '}
+                    {record.source}
+                  </AppText>
+                </View>
+                <AppText variant="subtitle2" primary bold>
+                  {record.value.toLocaleString()} {record.unit}
                 </AppText>
               </View>
-              <AppText variant="subtitle2" primary bold>
-                {record.value.toLocaleString()} {record.unit}
-              </AppText>
-            </View>
-          ))}
+            )}
+          />
           {hasMore ? (
             <Pressable
               onPress={loadMore}

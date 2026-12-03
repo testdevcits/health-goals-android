@@ -34,7 +34,7 @@ const DATA_ITEMS = [
   'Your profile, email, and authentication credentials will be permanently deleted.',
   'All synced health metrics, daily steps, and workout history will be erased.',
   'Your community challenge progress, group memberships, and messages will be removed.',
-  'Any remaining wallet coins and unredeemed rewards will be forfeited.',
+  'Any remaining wallet points and unredeemed rewards will be forfeited.',
 ];
 
 const DeleteAccountScreen: React.FC<{

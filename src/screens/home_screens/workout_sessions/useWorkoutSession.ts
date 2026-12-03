@@ -56,6 +56,7 @@ export default function useWorkoutSession(
   const isAutoPausedRef = useRef(false);
   isAutoPausedRef.current = isAutoPaused;
   const lastPositionRef = useRef<LatLng | null>(null);
+  const lastMovementAtRef = useRef<number>(Date.now());
   const hasEverMovedRef = useRef(false);
   const initialStationaryAlertShownRef = useRef(false);
   const [completedWorkout, setCompletedWorkout] = useState<{
@@ -175,16 +176,62 @@ export default function useWorkoutSession(
     };
   }, [isRunning, workoutSession]);
 
-  // Track GPS location, movement distance, and motion for outdoor activities when workout is running
+  // Track GPS location, movement distance, and motion for outdoor activities when workout is running or auto-paused
+  const isTrackingOutdoor =
+    (isRunning || isAutoPaused) && Boolean(currentActivity.isOutdoor);
+
   useEffect(() => {
-    const isOutdoor = Boolean(currentActivity.isOutdoor);
-    if (!isRunning || !isOutdoor) {
-      setIsAutoPaused(false);
+    if (!isTrackingOutdoor) {
       stillCountRef.current = 0;
       movingCountRef.current = 0;
       lastPositionRef.current = null;
       return;
     }
+
+    lastMovementAtRef.current = Date.now();
+
+    const triggerAutoPause = () => {
+      if (isAutoPausedRef.current) return;
+      isAutoPausedRef.current = true;
+      setIsAutoPaused(true);
+      void pauseWorkoutSession();
+      if (!initialStationaryAlertShownRef.current) {
+        initialStationaryAlertShownRef.current = true;
+        setConfirmation(prev =>
+          prev ?? {
+            title: 'Workout Auto-Paused',
+            message:
+              'You are not moving. Your workout timer and metrics are paused until you start moving again.',
+            actions: [
+              { label: 'Keep Paused', variant: 'outline' },
+              {
+                label: 'Resume',
+                onPress: async () => {
+                  isAutoPausedRef.current = false;
+                  setIsAutoPaused(false);
+                  stillCountRef.current = 0;
+                  initialStationaryAlertShownRef.current = false;
+                  lastMovementAtRef.current = Date.now();
+                  await resumeWorkoutSession();
+                },
+              },
+            ],
+          },
+        );
+      }
+    };
+
+    const triggerAutoResume = () => {
+      if (!isAutoPausedRef.current) return;
+      isAutoPausedRef.current = false;
+      setIsAutoPaused(false);
+      stillCountRef.current = 0;
+      initialStationaryAlertShownRef.current = false;
+      void resumeWorkoutSession();
+      setConfirmation(prev =>
+        prev?.title === 'Workout Auto-Paused' ? null : prev,
+      );
+    };
 
     let isMounted = true;
     let locationSubscription: { remove: () => void } | null = null;
@@ -250,6 +297,7 @@ export default function useWorkoutSession(
               stillCountRef.current = 0;
               hasEverMovedRef.current = true;
               initialStationaryAlertShownRef.current = false;
+              lastMovementAtRef.current = Date.now();
 
               // Accumulate real measured GPS distance when moving
               if (
@@ -267,16 +315,16 @@ export default function useWorkoutSession(
 
               // Unpause smoothly if auto-paused
               if (isAutoPausedRef.current && movingCountRef.current >= 1) {
-                setIsAutoPaused(false);
+                triggerAutoResume();
               }
             } else {
               // Device is stationary or placed in one spot
               movingCountRef.current = 0;
               stillCountRef.current += 1;
 
-              // After 2 consecutive stationary fixes (~2-4s), smoothly freeze the timer
+              // After 2 consecutive stationary fixes (~2-4s), pause timer & show notice
               if (stillCountRef.current >= 2 && !isAutoPausedRef.current) {
-                setIsAutoPaused(true);
+                triggerAutoPause();
               }
             }
 
@@ -310,15 +358,15 @@ export default function useWorkoutSession(
         motionSubscription = BackgroundGeolocation.onMotionChange(event => {
           if (!isMounted) return;
           if (!event.isMoving) {
-            setIsAutoPaused(true);
             stillCountRef.current = 2;
             movingCountRef.current = 0;
+            triggerAutoPause();
           } else {
-            setIsAutoPaused(false);
             stillCountRef.current = 0;
             movingCountRef.current = 1;
             hasEverMovedRef.current = true;
-            initialStationaryAlertShownRef.current = false;
+            lastMovementAtRef.current = Date.now();
+            triggerAutoResume();
           }
         });
 
@@ -351,8 +399,19 @@ export default function useWorkoutSession(
 
     setupGeolocation();
 
+    const stationaryWatchdog = setInterval(() => {
+      if (
+        isMounted &&
+        !isAutoPausedRef.current &&
+        Date.now() - lastMovementAtRef.current >= 10000
+      ) {
+        triggerAutoPause();
+      }
+    }, 3000);
+
     return () => {
       isMounted = false;
+      clearInterval(stationaryWatchdog);
       if (
         locationSubscription &&
         typeof locationSubscription.remove === 'function'
@@ -366,7 +425,7 @@ export default function useWorkoutSession(
         motionSubscription.remove();
       }
     };
-  }, [isRunning, currentActivity.isOutdoor]);
+  }, [isTrackingOutdoor]);
 
   // Professional real-world metric calculation:
   // For outdoor activities:
@@ -422,6 +481,9 @@ export default function useWorkoutSession(
   const handleStartPause = async () => {
     try {
       if (isRunning) {
+        isAutoPausedRef.current = false;
+        setIsAutoPaused(false);
+        initialStationaryAlertShownRef.current = false;
         await pauseWorkoutSession();
         // If workout is paused and tracking was active, stop background tracking
         try {
@@ -430,6 +492,10 @@ export default function useWorkoutSession(
           // ignore
         }
       } else if (hasStarted) {
+        isAutoPausedRef.current = false;
+        setIsAutoPaused(false);
+        stillCountRef.current = 0;
+        initialStationaryAlertShownRef.current = false;
         await resumeWorkoutSession();
         if (selectedActivity.isOutdoor) {
           try {

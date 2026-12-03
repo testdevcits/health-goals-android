@@ -227,7 +227,7 @@ export const HealthReportPreviewModal: React.FC<
                     {totalCoins}
                   </AppText>
                   <AppText variant="caption" secondary style={{ fontSize: 11 }}>
-                    Coins Earned
+                    Points Earned
                   </AppText>
                 </View>
               </View>

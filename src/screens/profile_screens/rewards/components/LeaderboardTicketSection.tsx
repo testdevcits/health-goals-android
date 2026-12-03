@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { FlatList, Image, View } from 'react-native';
 import AppIcon from '../../../../assets/appicon/AppIcon';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { AppColors } from '../../../../theme/colors';
@@ -164,23 +164,27 @@ export const LeaderboardTicketSection: React.FC<
             description="Leaderboard ticket rewards will appear here if you qualify."
           />
         ) : (
-          ticketClaims.map((claim, index) => {
-            const rankConfig = getRankBadge(claim?.rank, colors);
-            const statusConfig = getStatusBadge(claim?.status, colors);
-            const formattedMonth = formatMonth(claim?.month);
-            const isIssued =
-              claim?.status === 'SENT' ||
-              claim?.status === 'DELIVERED' ||
-              Boolean(claim?.ticketImage) ||
-              Boolean(claim?.ticketNumber);
-            const stepsCount = claim?.steps ?? claim?.stepTotal ?? 0;
-            const ticketCount = claim?.ticketCount ?? 1;
+          <FlatList
+            data={ticketClaims}
+            keyExtractor={(claim, index) =>
+              claim?.id || `${claim?.month}:${index}`
+            }
+            scrollEnabled={false}
+            contentContainerStyle={styles.rewardList}
+            renderItem={({ item: claim }) => {
+              const rankConfig = getRankBadge(claim?.rank, colors);
+              const statusConfig = getStatusBadge(claim?.status, colors);
+              const formattedMonth = formatMonth(claim?.month);
+              const isIssued =
+                claim?.status === 'SENT' ||
+                claim?.status === 'DELIVERED' ||
+                Boolean(claim?.ticketImage) ||
+                Boolean(claim?.ticketNumber);
+              const stepsCount = claim?.steps ?? claim?.stepTotal ?? 0;
+              const ticketCount = claim?.ticketCount ?? 1;
 
-            return (
-              <ProfileCard
-                key={claim?.id || `${claim?.month}:${index}`}
-                style={styles.ticketCardWrapper}
-              >
+              return (
+                <ProfileCard style={styles.ticketCardWrapper}>
                 <View style={styles.ticketCard}>
                   {/* Top Bar: Rank & Month on left, Status chip on right */}
                   <View style={styles.ticketTopRow}>
@@ -413,9 +417,10 @@ export const LeaderboardTicketSection: React.FC<
                     </View>
                   ) : null}
                 </View>
-              </ProfileCard>
-            );
-          })
+                </ProfileCard>
+              );
+            }}
+          />
         )}
       </View>
     </>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import type { Device } from 'react-native-ble-plx';
 import { AppText, ProfileCard, ProfileListRow } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
@@ -56,26 +56,31 @@ export const DiscoveredDevicesList: React.FC<DiscoveredDevicesListProps> = ({
         </Pressable>
       </View>
 
-      {discoveredDevices.map(device => (
-        <ProfileCard key={device.id} style={styles.deviceCard}>
-          <ProfileListRow
-            icon="⌚"
-            title={device.name || device.localName || 'Bluetooth device'}
-            detail={
-              device.rssi === null
-                ? 'Nearby'
-                : `Signal strength ${device.rssi} dBm`
-            }
-            action={
-              connectingDeviceId === device.id ? 'Connecting…' : 'Connect'
-            }
-            onPress={
-              connectingDeviceId ? undefined : () => onConnectDevice(device)
-            }
-            last
-          />
-        </ProfileCard>
-      ))}
+      <FlatList
+        data={discoveredDevices}
+        keyExtractor={device => device.id}
+        scrollEnabled={false}
+        renderItem={({ item: device }) => (
+          <ProfileCard style={styles.deviceCard}>
+            <ProfileListRow
+              icon="⌚"
+              title={device.name || device.localName || 'Bluetooth device'}
+              detail={
+                device.rssi === null
+                  ? 'Nearby'
+                  : `Signal strength ${device.rssi} dBm`
+              }
+              action={
+                connectingDeviceId === device.id ? 'Connecting…' : 'Connect'
+              }
+              onPress={
+                connectingDeviceId ? undefined : () => onConnectDevice(device)
+              }
+              last
+            />
+          </ProfileCard>
+        )}
+      />
     </>
   );
 };

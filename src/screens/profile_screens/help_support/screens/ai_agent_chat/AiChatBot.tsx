@@ -76,7 +76,7 @@ function generateAssistantResponse(prompt: string): string {
     query.includes('point') ||
     query.includes('wallet')
   ) {
-    return 'Points and coins are earned by reaching daily activity goals (like 10,000 steps), maintaining active streaks, and participating in community challenges. Once verified by Health Connect, points are credited to your Vitality Wallet and can be redeemed for gift cards and partner rewards in the Rewards section.';
+    return 'Points are earned by reaching daily activity goals (like 10,000 steps), maintaining active streaks, and participating in community challenges. Once verified by Health Connect, points are credited to your Vitality Wallet and can be redeemed for gift cards and partner rewards in the Points section.';
   }
 
   if (

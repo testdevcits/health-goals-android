@@ -150,7 +150,7 @@ export default function useDiscover() {
           showAppToast(
             'success',
             `Day ${day.dayNumber} Completed!`,
-            `+${result.coinsCredited} Bonus Coins credited to your wallet.`,
+            `+${result.coinsCredited} Bonus Points credited to your wallet.`,
           );
         }
         dispatch(getWalletData({ force: true }));
@@ -241,7 +241,7 @@ export default function useDiscover() {
           showAppToast(
             'success',
             `${habit.title} completed!`,
-            `+${res.coinsCredited} Bonus Coins credited to your wallet.`,
+            `+${res.coinsCredited} Bonus Points credited to your wallet.`,
           );
         }
       } catch (err) {

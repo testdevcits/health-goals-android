@@ -30,7 +30,7 @@ export const getProfileMenuItems = (colors: AppColors): ProfileMenuItem[] => [
   },
   {
     id: 'rewards',
-    title: 'Rewards & Redemption',
+    title: 'Points & Redemption',
     subtitle: 'Claim perks with your earned points',
     icon: <Gift size={18} color={colors.primary} />,
   },

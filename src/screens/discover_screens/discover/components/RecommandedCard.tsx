@@ -85,7 +85,7 @@ const RecommandedCard = ({
               ]}
             >
               <AppText variant="caption" style={{ color: colors.warning }} bold>
-                +{item.rewardCoins} coins
+                +{item.rewardCoins} points
               </AppText>
             </View>
             <AppText variant="caption" secondary>

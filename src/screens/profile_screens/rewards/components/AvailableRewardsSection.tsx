@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import { AppEmptyState, AppText, ProfileCard } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
 import { ProfileSectionLabel } from '../../components/ProfileScreenLayout';
@@ -39,17 +39,22 @@ export const AvailableRewardsSection: React.FC<
             description="New rewards will appear here when available."
           />
         ) : (
-          rewards.map(reward => {
-            const isOutOfStock =
-              reward.stock === 0 || reward.availableVoucherCount === 0;
-            const notEnoughPoints = points < reward.pointsRequired;
-            const isDisabled =
-              notEnoughPoints ||
-              isOutOfStock ||
-              redeemingRewardId === reward.id;
+          <FlatList
+            data={rewards}
+            keyExtractor={reward => reward.id}
+            scrollEnabled={false}
+            contentContainerStyle={styles.rewardList}
+            renderItem={({ item: reward }) => {
+              const isOutOfStock =
+                reward.stock === 0 || reward.availableVoucherCount === 0;
+              const notEnoughPoints = points < reward.pointsRequired;
+              const isDisabled =
+                notEnoughPoints ||
+                isOutOfStock ||
+                redeemingRewardId === reward.id;
 
-            return (
-              <ProfileCard key={reward.id}>
+              return (
+                <ProfileCard>
                 <View style={styles.rewardRow}>
                   <View style={styles.rewardIcon}>
                     <AppText variant="h3">{rewardIcon(reward.title)}</AppText>
@@ -97,9 +102,10 @@ export const AvailableRewardsSection: React.FC<
                     </AppText>
                   </Pressable>
                 </View>
-              </ProfileCard>
-            );
-          })
+                </ProfileCard>
+              );
+            }}
+          />
         )}
       </View>
     </>

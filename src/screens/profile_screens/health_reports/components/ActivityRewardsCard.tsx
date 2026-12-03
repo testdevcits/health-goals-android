@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import {
   Brain,
   Coins,
@@ -133,7 +133,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                 {totalCoins.toLocaleString()}
               </AppText>
               <AppText variant="caption" secondary center>
-                Earned Coins
+                Earned Points
               </AppText>
             </View>
             <View
@@ -151,7 +151,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                 {pendingCoins.toLocaleString()}
               </AppText>
               <AppText variant="caption" secondary center>
-                Pending Coins
+                Pending Points
               </AppText>
             </View>
             <View style={styles.rewardMetric}>
@@ -167,7 +167,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                 {allPeriodCoins.toLocaleString()}
               </AppText>
               <AppText variant="caption" secondary center>
-                Total Coins
+                Total Points
               </AppText>
             </View>
           </View>
@@ -179,8 +179,12 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
               {activeDays} active {activeDays === 1 ? 'day' : 'days'}
             </AppText>
           </View>
-          <View style={styles.activityList}>
-            {dailyCoins.map(item => {
+          <FlatList
+            data={dailyCoins}
+            keyExtractor={(item, index) => item?.day || String(index)}
+            scrollEnabled={false}
+            contentContainerStyle={styles.activityList}
+            renderItem={({ item }) => {
               const settled = item?.state === 'SETTLED';
               const settlementDue = formatSettlementDue(item);
               const breakdown = item?.totals?.breakdown;
@@ -244,7 +248,6 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
               ];
               return (
                 <View
-                  key={item?.day}
                   style={[
                     styles.activityDay,
                     { backgroundColor: colors.surface },
@@ -309,7 +312,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                             { color: colors.textSuccess },
                           ]}
                         >
-                          +{row.coins} coins
+                          +{row.coins} points
                         </AppText>
                       </View>
                     );
@@ -325,7 +328,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                         Credited
                       </AppText>
                       <AppText variant="caption" bold>
-                        {(item?.creditedCoins ?? 0).toLocaleString()} coins
+                        {(item?.creditedCoins ?? 0).toLocaleString()} points
                       </AppText>
                     </View>
                     <View
@@ -339,7 +342,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                         Pending
                       </AppText>
                       <AppText variant="caption" bold>
-                        {(item?.pendingCoins ?? 0).toLocaleString()} coins
+                        {(item?.pendingCoins ?? 0).toLocaleString()} points
                       </AppText>
                     </View>
                     <View style={styles.rewardBreakdownItem}>
@@ -354,7 +357,7 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                         {(
                           (item?.creditedCoins ?? 0) + (item?.pendingCoins ?? 0)
                         ).toLocaleString()}{' '}
-                        coins
+                        points
                       </AppText>
                     </View>
                   </View>
@@ -365,8 +368,8 @@ export const ActivityRewardsCard: React.FC<ActivityRewardsCardProps> = ({
                   ) : null}
                 </View>
               );
-            })}
-          </View>
+            }}
+          />
         </>
       )}
       <View style={styles.reportActions}>

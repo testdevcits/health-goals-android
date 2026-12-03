@@ -1,5 +1,5 @@
-import React, { memo, useMemo } from 'react';
-import { View } from 'react-native';
+import React, { memo, useCallback, useMemo } from 'react';
+import { FlatList, View, type ListRenderItem } from 'react-native';
 import { AppEmptyState, AppText } from '../../../../../components';
 import { Member } from '../../constants';
 import { MemberRow } from '../group_overview/MemberRow';
@@ -18,10 +18,25 @@ export const GroupLeaderboard: React.FC<Props> = memo(
   ({ members, loading = false }) => {
     const { theme } = useTheme();
     const { colors, spacing, radius } = theme;
-    const overviewStyles = createGroupOverviewStyles(colors, spacing, radius);
+    const overviewStyles = useMemo(
+      () => createGroupOverviewStyles(colors, spacing, radius),
+      [colors, spacing, radius],
+    );
     const shimmerStyles = useMemo(
       () => createGroupDetailShimmerStyles(colors, spacing),
       [colors, spacing],
+    );
+
+    const renderMember = useCallback<ListRenderItem<Member>>(
+      ({ item, index }) => (
+        <MemberRow
+          member={item}
+          index={index}
+          colors={colors}
+          styles={overviewStyles}
+        />
+      ),
+      [colors, overviewStyles],
     );
 
     if (loading) {
@@ -41,22 +56,18 @@ export const GroupLeaderboard: React.FC<Props> = memo(
             <AppText variant="subtitle1">Top Contributors</AppText>
           </View>
           <View style={overviewStyles.contributorsCard}>
-            {members.length === 0 ? (
-              <AppEmptyState
-                title="No leaderboard data yet"
-                description="Member activity will appear here after it syncs."
-              />
-            ) : (
-              members.map((m, i) => (
-                <MemberRow
-                  key={m.id}
-                  member={m}
-                  index={i}
-                  colors={colors}
-                  styles={overviewStyles}
+            <FlatList
+              data={members}
+              keyExtractor={item => item.id}
+              renderItem={renderMember}
+              scrollEnabled={false}
+              ListEmptyComponent={
+                <AppEmptyState
+                  title="No leaderboard data yet"
+                  description="Member activity will appear here after it syncs."
                 />
-              ))
-            )}
+              }
+            />
           </View>
         </View>
       </>

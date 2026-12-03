@@ -1,5 +1,5 @@
-import { Pressable, View } from 'react-native';
-import React, { useMemo } from 'react';
+import { FlatList, Pressable, View, type ListRenderItem } from 'react-native';
+import React, { useCallback, useMemo } from 'react';
 import { AppEmptyState, AppText } from '../../../../../components';
 import ChallengeCard from '../../../../../components/cards/ChallengeCard';
 import { useTheme } from '../../../../../theme/useTheme';
@@ -44,43 +44,52 @@ const ChallengesTab: React.FC<ChallengesTabProps> = ({
     [colors, spacing],
   );
 
+  const renderChallenge = useCallback<ListRenderItem<ChallengeItem>>(
+    ({ item: challenge }) => (
+      <ChallengeCard
+        challenge={{
+          ...challenge,
+          category: 'All',
+          emoji: challenge?.emoji ?? '🏆',
+        }}
+        onContinue={onJoin}
+        loading={joiningChallengeId === challenge?.id}
+        colors={colors}
+        spacing={spacing}
+        radius={radius}
+      />
+    ),
+    [colors, joiningChallengeId, onJoin, radius, spacing],
+  );
+
   if (loading) {
     return <ChallengesShimmer styles={shimmerStyles} />;
   }
 
   return (
     <View style={styles.section}>
-      {challenges.length === 0 ? (
-        <AppEmptyState
-          title="No group challenges yet"
-          description="Create a challenge to help your group stay motivated."
-        />
-      ) : (
-        challenges.map((challenge: ChallengeItem) => (
-          <ChallengeCard
-            key={challenge?.id}
-            challenge={{
-              ...challenge,
-              category: 'All',
-              emoji: challenge?.emoji ?? '🏆',
-            }}
-            onContinue={onJoin}
-            loading={joiningChallengeId === challenge?.id}
-            colors={colors}
-            spacing={spacing}
-            radius={radius}
+      <FlatList
+        data={challenges}
+        keyExtractor={item => item.id}
+        renderItem={renderChallenge}
+        scrollEnabled={false}
+        ListEmptyComponent={
+          <AppEmptyState
+            title="No group challenges yet"
+            description="Create a challenge to help your group stay motivated."
           />
-        ))
-      )}
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Create New Challenge"
-        onPress={onNewChallenge}
-        style={styles.newChallengeButton}
-      >
-        <AppText style={styles.newChallengeText}>+ New Challenge</AppText>
-      </Pressable>
+        }
+        ListFooterComponent={
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Create New Challenge"
+            onPress={onNewChallenge}
+            style={styles.newChallengeButton}
+          >
+            <AppText style={styles.newChallengeText}>+ New Challenge</AppText>
+          </Pressable>
+        }
+      />
     </View>
   );
 };

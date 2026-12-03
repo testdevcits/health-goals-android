@@ -1,5 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppButton, AppHeader, AppText } from '../../../components';
@@ -145,7 +151,7 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
               : []),
             { value: program.level, label: 'Level' },
             ...(program.rewardCoinsTotal
-              ? [{ value: `+${program.rewardCoinsTotal}`, label: 'Coins' }]
+              ? [{ value: `+${program.rewardCoinsTotal}`, label: 'Points' }]
               : []),
           ].map(stat => (
             <View
@@ -220,16 +226,19 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
               Daily Tasks
             </AppText>
 
-            {program.days.map(day => {
-              const isCompleted = day.status === 'COMPLETED';
-              const isAvailable = day.status === 'AVAILABLE';
-              const isCompleting =
-                completingDayKey === `${program.id}:${day.dayNumber}`;
+            <FlatList
+              data={program.days}
+              keyExtractor={day => String(day.dayNumber)}
+              scrollEnabled={false}
+              renderItem={({ item: day }) => {
+                const isCompleted = day.status === 'COMPLETED';
+                const isAvailable = day.status === 'AVAILABLE';
+                const isCompleting =
+                  completingDayKey === `${program.id}:${day.dayNumber}`;
 
-              return (
-                <View
-                  key={day.dayNumber}
-                  style={[
+                return (
+                  <View
+                    style={[
                     styles.dayCard,
                     {
                       backgroundColor: isAvailable
@@ -313,7 +322,7 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
                         {isCompleted
                           ? 'Completed'
                           : isAvailable
-                          ? `+${day.rewardCoins} coins`
+                          ? `+${day.rewardCoins} points`
                           : 'Locked'}
                       </AppText>
                     </View>
@@ -338,15 +347,16 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
 
                   {isEnrolled && isAvailable ? (
                     <AppButton
-                      title={`Complete & Claim +${day.rewardCoins} Coins`}
+                      title={`Complete & Claim +${day.rewardCoins} Points`}
                       onPress={() => onCompleteDay(program.id, day)}
                       loading={isCompleting}
                       style={styles.dayActionButton}
                     />
                   ) : null}
                 </View>
-              );
-            })}
+                );
+              }}
+            />
           </View>
         ) : null}
 

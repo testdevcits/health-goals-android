@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, TextInput, View } from 'react-native';
 import {
   AppHeader,
   AppText,
@@ -110,49 +110,52 @@ const HelpSupportScreen: React.FC<Props> = ({ navigation }) => {
           />
         </ProfileCard>
         <ProfileSectionLabel>Frequently Asked Questions</ProfileSectionLabel>
-        <View style={styles.faqList}>
-          {filteredFaqs.map(item => {
-            const index = faqs.indexOf(item);
-            const expanded = expandedFaq === index;
-            return (
-              <Pressable
-                key={item?.question}
-                onPress={() => setExpandedFaq(expanded ? null : index)}
-                style={[
-                  styles.faqCard,
-                  { backgroundColor: theme.colors.surface },
-                ]}
+        <FlatList
+          data={filteredFaqs}
+            keyExtractor={item => item.question}
+            scrollEnabled={false}
+            contentContainerStyle={styles.faqList}
+            ListEmptyComponent={
+              <AppText
+                variant="body2"
+                secondary
+                center
+                style={styles.emptySearch}
               >
-                <View style={styles.faqQuestion}>
-                  <AppText variant="subtitle2" bold style={styles.faqText}>
-                    {item?.question}
-                  </AppText>
-                  <AppIcon
-                    name="ChevronDown"
-                    size={16}
-                    color={theme.colors.textTertiary}
-                    style={expanded ? styles.chevronExpanded : undefined}
-                  />
-                </View>
-                {expanded ? (
-                  <AppText variant="caption" secondary style={styles.faqAnswer}>
-                    {item?.answer}
-                  </AppText>
-                ) : null}
-              </Pressable>
-            );
-          })}
-          {filteredFaqs.length === 0 ? (
-            <AppText
-              variant="body2"
-              secondary
-              center
-              style={styles.emptySearch}
-            >
-              No articles found. Try a different search.
-            </AppText>
-          ) : null}
-        </View>
+                No articles found. Try a different search.
+              </AppText>
+            }
+            renderItem={({ item }) => {
+              const index = faqs.indexOf(item);
+              const expanded = expandedFaq === index;
+              return (
+                <Pressable
+                  onPress={() => setExpandedFaq(expanded ? null : index)}
+                  style={[
+                    styles.faqCard,
+                    { backgroundColor: theme.colors.surface },
+                  ]}
+                >
+                  <View style={styles.faqQuestion}>
+                    <AppText variant="subtitle2" bold style={styles.faqText}>
+                      {item?.question}
+                    </AppText>
+                    <AppIcon
+                      name="ChevronDown"
+                      size={16}
+                      color={theme.colors.textTertiary}
+                      style={expanded ? styles.chevronExpanded : undefined}
+                    />
+                  </View>
+                  {expanded ? (
+                    <AppText variant="caption" secondary style={styles.faqAnswer}>
+                      {item?.answer}
+                    </AppText>
+                  ) : null}
+                </Pressable>
+              );
+            }}
+          />
         <AppText variant="caption" secondary center style={styles.responseTime}>
           Average response time: 4 min · 24/7 coverage
         </AppText>

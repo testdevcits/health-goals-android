@@ -1,6 +1,7 @@
 import React, { memo, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   Image,
   Pressable,
   ScrollView,
@@ -179,24 +180,27 @@ const ChallengesTab: React.FC<ChallengesTabProps> = ({
           ) : null}
         </View>
       ) : (
-        filteredChallenges.map(challenge => {
-          const Icon = challenge.icon;
-          const accentColor = challenge.color || colors.primary;
-          const isJoining = joiningChallengeId === challenge.id;
-          const leaderboard = challenge.leaderboard ?? [];
-          const participantCount = leaderboard.length;
-          const topParticipants = leaderboard.slice(0, 3);
-          const participantText =
-            participantCount > 1
-              ? `${topParticipants[0]?.name} and ${participantCount - 1} others`
-              : participantCount === 1
-              ? `${topParticipants[0]?.name} joined`
-              : 'Open for all members';
+        <FlatList
+          data={filteredChallenges}
+          keyExtractor={challenge => challenge.id}
+          scrollEnabled={false}
+          renderItem={({ item: challenge }) => {
+            const Icon = challenge.icon;
+            const accentColor = challenge.color || colors.primary;
+            const isJoining = joiningChallengeId === challenge.id;
+            const leaderboard = challenge.leaderboard ?? [];
+            const participantCount = leaderboard.length;
+            const topParticipants = leaderboard.slice(0, 3);
+            const participantText =
+              participantCount > 1
+                ? `${topParticipants[0]?.name} and ${participantCount - 1} others`
+                : participantCount === 1
+                ? `${topParticipants[0]?.name} joined`
+                : 'Open for all members';
 
-          return (
-            <Pressable
-              key={challenge.id}
-              onPress={() => onSelectChallenge?.(challenge)}
+            return (
+              <Pressable
+                onPress={() => onSelectChallenge?.(challenge)}
               disabled={!onSelectChallenge}
               style={({ pressed }) => [
                 localStyles.card,
@@ -455,8 +459,9 @@ const ChallengesTab: React.FC<ChallengesTabProps> = ({
                 </View>
               </View>
             </Pressable>
-          );
-        })
+            );
+          }}
+        />
       )}
     </View>
   );

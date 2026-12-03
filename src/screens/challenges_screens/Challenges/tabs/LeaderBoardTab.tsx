@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, View } from 'react-native';
+import { FlatList, Image, Pressable, ScrollView, View } from 'react-native';
 import { AppText } from '../../../../components';
 import { useTheme } from '../../../../theme/useTheme';
 import type { ChallengeLeaderboardGroup } from '../data/challengesData';
@@ -86,18 +86,23 @@ const LeaderBoardTab: React.FC<LeaderBoardTabProps> = ({ groups, styles }) => {
       {/* 4th Place and Beyond */}
       {leaderboard.length > 3 ? (
         <View style={styles.leaderboardCard}>
-          {leaderboard.slice(3).map((person, index) => {
-            const isCurrentUser = Boolean(person?.isCurrentUser);
+          <FlatList
+            data={leaderboard.slice(3)}
+            keyExtractor={(person, index) =>
+              `${person?.rank}-${person?.name}-${index}`
+            }
+            scrollEnabled={false}
+            renderItem={({ item: person, index }) => {
+              const isCurrentUser = Boolean(person?.isCurrentUser);
 
-            return (
-              <View
-                key={`${person?.rank}-${person?.name}`}
-                style={[
-                  styles.leaderboardRow,
-                  isCurrentUser && styles.currentUserRow,
-                  index === leaderboard.length - 4 && styles.lastLeaderboardRow,
-                ]}
-              >
+              return (
+                <View
+                  style={[
+                    styles.leaderboardRow,
+                    isCurrentUser && styles.currentUserRow,
+                    index === leaderboard.length - 4 && styles.lastLeaderboardRow,
+                  ]}
+                >
                 <View style={styles.rankCircle}>
                   <AppText variant="caption" secondary bold>
                     {person?.rank}
@@ -147,8 +152,9 @@ const LeaderBoardTab: React.FC<LeaderBoardTabProps> = ({ groups, styles }) => {
                   </AppText>
                 </View>
               </View>
-            );
-          })}
+              );
+            }}
+          />
         </View>
       ) : null}
 

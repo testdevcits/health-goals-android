@@ -12,7 +12,7 @@ import ActivitySelector from './components/ActivitySelector';
 import WorkoutHero from './components/WorkoutHero';
 import WorkoutControls from './components/WorkoutControls';
 import WorkoutCelebrationModal from './components/WorkoutCelebrationModal';
-import WorkoutMap from './components/WorkoutMap';
+import OutdoorWorkoutView from './components/OutdoorWorkoutView';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'WorkoutSession'>;
 
@@ -86,87 +86,98 @@ const WorkoutSessionScreen: React.FC<Props> = ({ navigation, route }) => {
         ))}
       </ConfirmationModal>
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <ActivitySelector
+      {currentActivity.isOutdoor ? (
+        <OutdoorWorkoutView
           activities={activities}
-          currentActivityId={currentActivity.id}
-          onSelectActivity={handleSelectActivity}
-          styles={styles}
-          colors={colors}
-        />
-
-        <WorkoutHero
           currentActivity={currentActivity}
-          isRunning={isRunning}
-          isAutoPaused={isAutoPaused}
-          hasStarted={hasStarted}
           elapsedSeconds={elapsedSeconds}
-          styles={styles}
-          colors={colors}
-        />
-        {Boolean(currentActivity.isOutdoor) && (
-          <WorkoutMap
-            coordinates={routeCoordinates}
-            isTracking={isRunning && !isAutoPaused}
-            isAutoPaused={isAutoPaused}
-            activityColor={currentActivity.color}
-            colors={colors}
-          />
-        )}
-
-        <View style={styles.metricsGrid}>
-          <MetricCard
-            emoji="📏"
-            value={distanceKm.toFixed(2)}
-            unit="km"
-            label="Distance"
-            tint={colors.primaryLight}
-            backgroundColor={colors.surface}
-            styles={styles}
-          />
-          <MetricCard
-            emoji="🔥"
-            value={String(calories)}
-            unit="kcal"
-            label="Calories"
-            tint={colors.warningLight}
-            backgroundColor={colors.surface}
-            styles={styles}
-          />
-          <MetricCard
-            emoji="❤️"
-            value="--"
-            unit="bpm"
-            label="Heart rate"
-            tint={colors.errorLight}
-            backgroundColor={colors.surface}
-            styles={styles}
-          />
-          <MetricCard
-            emoji="⚡"
-            value={avgPace}
-            unit={avgPace !== '--' ? '/km' : undefined}
-            label="Avg pace"
-            tint={colors.infoLight}
-            backgroundColor={colors.surface}
-            styles={styles}
-          />
-        </View>
-
-        <WorkoutControls
           isRunning={isRunning}
           hasStarted={hasStarted}
-          activityColor={currentActivity.color}
-          textColor={colors.textPrimary}
+          isAutoPaused={isAutoPaused}
+          distanceKm={distanceKm}
+          calories={calories}
+          avgPace={avgPace}
+          routeCoordinates={routeCoordinates}
           savingWorkout={savingWorkout}
+          onSelectActivity={handleSelectActivity}
           onStartPause={handleStartPause}
           onFinish={handleFinish}
           styles={styles}
         />
-      </ScrollView>
+      ) : (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          <ActivitySelector
+            activities={activities}
+            currentActivityId={currentActivity.id}
+            onSelectActivity={handleSelectActivity}
+            styles={styles}
+            colors={colors}
+          />
+
+          <WorkoutHero
+            currentActivity={currentActivity}
+            isRunning={isRunning}
+            isAutoPaused={isAutoPaused}
+            hasStarted={hasStarted}
+            elapsedSeconds={elapsedSeconds}
+            styles={styles}
+            colors={colors}
+          />
+
+          <View style={styles.metricsGrid}>
+            <MetricCard
+              emoji="📏"
+              value={distanceKm.toFixed(2)}
+              unit="km"
+              label="Distance"
+              tint={colors.primaryLight}
+              backgroundColor={colors.surface}
+              styles={styles}
+            />
+            <MetricCard
+              emoji="🔥"
+              value={String(calories)}
+              unit="kcal"
+              label="Calories"
+              tint={colors.warningLight}
+              backgroundColor={colors.surface}
+              styles={styles}
+            />
+            <MetricCard
+              emoji="❤️"
+              value="--"
+              unit="bpm"
+              label="Heart rate"
+              tint={colors.errorLight}
+              backgroundColor={colors.surface}
+              styles={styles}
+            />
+            <MetricCard
+              emoji="⚡"
+              value={avgPace}
+              unit={avgPace !== '--' ? '/km' : undefined}
+              label="Avg pace"
+              tint={colors.infoLight}
+              backgroundColor={colors.surface}
+              styles={styles}
+            />
+          </View>
+
+          <WorkoutControls
+            isRunning={isRunning}
+            hasStarted={hasStarted}
+            activityColor={currentActivity.color}
+            textColor={colors.textPrimary}
+            savingWorkout={savingWorkout}
+            onStartPause={handleStartPause}
+            onFinish={handleFinish}
+            styles={styles}
+          />
+        </ScrollView>
+      )}
 
       {/* Workout Celebration Confetti Modal */}
       <WorkoutCelebrationModal

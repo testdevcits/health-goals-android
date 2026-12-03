@@ -245,7 +245,7 @@ export function buildHealthReportHtml(options: ExportPdfOptions): string {
         </div>
         <div class="card">
           <div class="card-val">${totalCoins}</div>
-          <div class="card-lbl">Coins Earned</div>
+          <div class="card-lbl">Points Earned</div>
         </div>
       </div>
 
@@ -401,7 +401,7 @@ export async function exportHealthReportPdf(
         try {
           await Share.share({
             title: reportTitle,
-            message: `Vitality ${activeTab} Health Report (${from.toLocaleDateString()} – ${to.toLocaleDateString()}):\nTotal: ${total.toLocaleString()} ${unit} | Daily Avg: ${avg.toLocaleString()} ${unit} | Coins: ${totalCoins}`,
+            message: `Vitality ${activeTab} Health Report (${from.toLocaleDateString()} – ${to.toLocaleDateString()}):\nTotal: ${total.toLocaleString()} ${unit} | Daily Avg: ${avg.toLocaleString()} ${unit} | Points: ${totalCoins}`,
             url:
               Platform.OS === 'ios' ? pdf.filePath : `file://${pdf.filePath}`,
           });
@@ -426,7 +426,7 @@ export async function exportHealthReportPdf(
       `Active Days: ${history.filter(h => h.value > 0).length} of ${
         history.length
       }`,
-      `Activity Coins: ${totalCoins}`,
+      `Activity Points: ${totalCoins}`,
       `Generated: ${new Date().toLocaleDateString()}`,
       '',
       'DAILY BREAKDOWN:',
@@ -453,7 +453,7 @@ export async function exportHealthReportPdf(
         `Period: ${from.toLocaleDateString()} – ${to.toLocaleDateString()}`,
         `Total: ${total.toLocaleString()} ${unit}`,
         `Daily Avg: ${avg.toLocaleString()} ${unit}`,
-        `Coins Earned: ${totalCoins}`,
+        `Points Earned: ${totalCoins}`,
         `Days Recorded: ${history.filter(h => h.value > 0).length} of ${
           history.length
         }`,

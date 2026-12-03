@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  FlatList,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -419,13 +420,17 @@ const DiscoverScreen = () => {
                     sectionTitle="Guided Fitness Programs"
                     customStyles={styles.sectionTitle}
                   />
-                  {filteredPrograms.map(program => (
-                    <ProgramCard
-                      key={program.id}
-                      program={program}
-                      openProgram={openProgram}
-                    />
-                  ))}
+                  <FlatList
+                    data={filteredPrograms}
+                    keyExtractor={program => program.id}
+                    scrollEnabled={false}
+                    renderItem={({ item: program }) => (
+                      <ProgramCard
+                        program={program}
+                        openProgram={openProgram}
+                      />
+                    )}
+                  />
                 </>
               ) : null}
 
@@ -435,14 +440,18 @@ const DiscoverScreen = () => {
                     sectionTitle="Discover Clubs"
                     customStyles={styles.sectionTitle}
                   />
-                  {filteredClubs.map(club => (
-                    <DiscoverClubCard
-                      key={club.id}
-                      club={club}
-                      loading={joiningClubId === club.id}
-                      onToggleJoin={handleToggleClub}
-                    />
-                  ))}
+                  <FlatList
+                    data={filteredClubs}
+                    keyExtractor={club => club.id}
+                    scrollEnabled={false}
+                    renderItem={({ item: club }) => (
+                      <DiscoverClubCard
+                        club={club}
+                        loading={joiningClubId === club.id}
+                        onToggleJoin={handleToggleClub}
+                      />
+                    )}
+                  />
                 </>
               ) : null}
 
@@ -452,14 +461,18 @@ const DiscoverScreen = () => {
                     sectionTitle="Daily Quick Habits"
                     customStyles={styles.sectionTitle}
                   />
-                  {filteredHabits.map(habit => (
-                    <RecommandedCard
-                      key={habit.id}
-                      item={habit}
-                      loading={completingHabitId === habit.id}
-                      onComplete={handleCompleteHabit}
-                    />
-                  ))}
+                  <FlatList
+                    data={filteredHabits}
+                    keyExtractor={habit => habit.id}
+                    scrollEnabled={false}
+                    renderItem={({ item: habit }) => (
+                      <RecommandedCard
+                        item={habit}
+                        loading={completingHabitId === habit.id}
+                        onComplete={handleCompleteHabit}
+                      />
+                    )}
+                  />
                 </>
               ) : null}
             </>

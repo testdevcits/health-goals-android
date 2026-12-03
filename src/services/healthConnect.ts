@@ -108,7 +108,7 @@ export async function ensureHealthConnectInitialized(): Promise<boolean> {
       if (
         sdkStatus === SdkAvailabilityStatus.SDK_UNAVAILABLE ||
         sdkStatus ===
-          SdkAvailabilityStatus.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED
+        SdkAvailabilityStatus.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED
       ) {
         return false;
       }
@@ -298,47 +298,47 @@ export const readTodayHealthData = async (
   ] = await Promise.all([
     hasSteps
       ? safeRead('Steps', () =>
-          aggregateRecord({ recordType: 'Steps', timeRangeFilter }),
-        )
+        aggregateRecord({ recordType: 'Steps', timeRangeFilter }),
+      )
       : null,
     hasDistance
       ? safeRead('Distance', () =>
-          aggregateRecord({ recordType: 'Distance', timeRangeFilter }),
-        )
+        aggregateRecord({ recordType: 'Distance', timeRangeFilter }),
+      )
       : null,
     hasCalories
       ? safeRead('TotalCaloriesBurned', () =>
-          aggregateRecord({
-            recordType: 'TotalCaloriesBurned',
-            timeRangeFilter,
-          }),
-        )
+        aggregateRecord({
+          recordType: 'TotalCaloriesBurned',
+          timeRangeFilter,
+        }),
+      )
       : null,
     hasExercise
       ? safeRead('ExerciseSession', () =>
-          aggregateRecord({ recordType: 'ExerciseSession', timeRangeFilter }),
-        )
+        aggregateRecord({ recordType: 'ExerciseSession', timeRangeFilter }),
+      )
       : null,
     includeHourlyData && hasSteps
       ? safeRead('Steps', () =>
-          aggregateGroupByDuration({ recordType: 'Steps', ...hourlyFilter }),
-        )
+        aggregateGroupByDuration({ recordType: 'Steps', ...hourlyFilter }),
+      )
       : null,
     includeHourlyData && hasCalories
       ? safeRead('TotalCaloriesBurned', () =>
-          aggregateGroupByDuration({
-            recordType: 'TotalCaloriesBurned',
-            ...hourlyFilter,
-          }),
-        )
+        aggregateGroupByDuration({
+          recordType: 'TotalCaloriesBurned',
+          ...hourlyFilter,
+        }),
+      )
       : null,
     includeHourlyData && hasExercise
       ? safeRead('ExerciseSession', () =>
-          aggregateGroupByDuration({
-            recordType: 'ExerciseSession',
-            ...hourlyFilter,
-          }),
-        )
+        aggregateGroupByDuration({
+          recordType: 'ExerciseSession',
+          ...hourlyFilter,
+        }),
+      )
       : null,
     hasExercise ? safeRead('ExerciseSession', readWorkouts) : null,
   ]);
@@ -491,17 +491,17 @@ export const readTodayHealthData = async (
       : null,
     workouts: workoutRecords
       ? workoutRecords.records.map(record => ({
-          activity:
-            record.title?.trim() ||
-            EXERCISE_NAMES.get(record.exerciseType) ||
-            'Workout',
-          startTime: record.startTime,
-          endTime: record.endTime,
-          durationMinutes:
-            (new Date(record.endTime).getTime() -
-              new Date(record.startTime).getTime()) /
-            60000,
-        }))
+        activity:
+          record.title?.trim() ||
+          EXERCISE_NAMES.get(record.exerciseType) ||
+          'Workout',
+        startTime: record.startTime,
+        endTime: record.endTime,
+        durationMinutes:
+          (new Date(record.endTime).getTime() -
+            new Date(record.startTime).getTime()) /
+          60000,
+      }))
       : null,
     hourlySteps: toHourlyValues(
       hourlyStepsResult,
@@ -543,7 +543,7 @@ export const readStepsHistory = async (
     Math.floor(
       (Date.parse(`${lastDay}T00:00:00.000Z`) -
         Date.parse(`${firstDay}T00:00:00.000Z`)) /
-        (24 * 60 * 60 * 1000),
+      (24 * 60 * 60 * 1000),
     ) + 1;
   if (rangeDays < 1) return [];
   const start = new Date(
@@ -605,7 +605,7 @@ export const readSleepHistory = async (
     Math.floor(
       (Date.parse(`${lastDay}T00:00:00.000Z`) -
         Date.parse(`${firstDay}T00:00:00.000Z`)) /
-        (24 * 60 * 60 * 1000),
+      (24 * 60 * 60 * 1000),
     ) + 1;
   if (rangeDays < 1) return [];
   const start = new Date(
@@ -699,7 +699,7 @@ export const readActiveMinutesHistory = async (
     Math.floor(
       (Date.parse(`${lastDay}T00:00:00.000Z`) -
         Date.parse(`${firstDay}T00:00:00.000Z`)) /
-        (24 * 60 * 60 * 1000),
+      (24 * 60 * 60 * 1000),
     ) + 1;
   if (rangeDays < 1) return [];
   const start = new Date(

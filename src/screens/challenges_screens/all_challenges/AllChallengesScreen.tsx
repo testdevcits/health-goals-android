@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../theme/useTheme';
 import {
@@ -160,20 +160,26 @@ const AllChallengesScreen: React.FC<AllChallengesScreenProps> = ({
                     No challenges
                   </AppText>
                 ) : null}
-                {group.challenges.map(challenge => (
-                  <ChallengeCard
-                    key={challenge?.id}
-                    challenge={challenge}
-                    isJoining={joiningChallengeId === challenge?.id}
-                    onContinue={id => {
-                      if (onContinue) onContinue(id);
-                      else joinChallenge(id);
-                    }}
-                    colors={colors}
-                    spacing={spacing}
-                    radius={radius}
-                  />
-                ))}
+                <FlatList
+                  data={group.challenges}
+                  keyExtractor={(challenge, index) =>
+                    challenge?.id || `${group.category}-${index}`
+                  }
+                  scrollEnabled={false}
+                  renderItem={({ item: challenge }) => (
+                    <ChallengeCard
+                      challenge={challenge}
+                      isJoining={joiningChallengeId === challenge?.id}
+                      onContinue={id => {
+                        if (onContinue) onContinue(id);
+                        else joinChallenge(id);
+                      }}
+                      colors={colors}
+                      spacing={spacing}
+                      radius={radius}
+                    />
+                  )}
+                />
               </View>
             ))
           ) : (

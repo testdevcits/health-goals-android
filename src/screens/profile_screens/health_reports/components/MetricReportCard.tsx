@@ -342,7 +342,7 @@ export const MetricReportCard: React.FC<MetricReportCardProps> = ({
                   'Avg Sleep',
                 ],
                 [history.length.toString(), 'Days Recorded'],
-                [totalCoins.toString(), 'Coins Earned'],
+                [totalCoins.toString(), 'Points Earned'],
               ]
             : [
                 [
@@ -357,7 +357,7 @@ export const MetricReportCard: React.FC<MetricReportCardProps> = ({
                     .toLocaleString(),
                   'Total Minutes',
                 ],
-                [totalCoins.toString(), 'Coins Earned'],
+                [totalCoins.toString(), 'Points Earned'],
               ]
           ).map(([value, label]) => (
             <ProfileMetric key={label} value={value} label={label} />

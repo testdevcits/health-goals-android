@@ -1,9 +1,9 @@
 import React from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   Modal,
   Pressable,
-  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
@@ -101,10 +101,12 @@ export const MemberSearchModal: React.FC<MemberSearchModalProps> = ({
             </View>
           ) : null}
 
-          <ScrollView keyboardShouldPersistTaps="handled">
-            {searchResults.map(user => (
+          <FlatList
+            data={searchResults}
+            keyExtractor={item => item.id}
+            keyboardShouldPersistTaps="handled"
+            renderItem={({ item: user }) => (
               <Pressable
-                key={user.id}
                 onPress={() => onSelectUser(user)}
                 style={[styles.userRow, { borderBottomColor: colors.border }]}
                 accessibilityRole="button"
@@ -126,15 +128,15 @@ export const MemberSearchModal: React.FC<MemberSearchModalProps> = ({
                   </AppText>
                 </View>
               </Pressable>
-            ))}
-            {searchQuery.trim().length >= 2 &&
-            !loading &&
-            searchResults.length === 0 ? (
-              <AppText variant="body2" secondary style={styles.emptyText}>
-                No matching users found.
-              </AppText>
-            ) : null}
-          </ScrollView>
+            )}
+            ListEmptyComponent={
+              searchQuery.trim().length >= 2 && !loading ? (
+                <AppText variant="body2" secondary style={styles.emptyText}>
+                  No matching users found.
+                </AppText>
+              ) : null
+            }
+          />
         </View>
       </View>
     </Modal>
