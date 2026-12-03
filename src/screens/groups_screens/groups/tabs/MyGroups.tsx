@@ -74,8 +74,8 @@ const MyGroups = ({
                   group?.emoji === '🏃'
                     ? colors.primaryLight
                     : group?.emoji === '💼'
-                    ? colors.infoLight
-                    : colors.warningLight,
+                      ? colors.infoLight
+                      : colors.warningLight,
               },
             ]}
           >
@@ -175,7 +175,7 @@ const MyGroups = ({
   return (
     <FlatList
       data={groups}
-      keyExtractor={item => item.id}
+      keyExtractor={item => item?.id}
       renderItem={renderGroup}
       scrollEnabled={false}
       showsVerticalScrollIndicator={false}

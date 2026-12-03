@@ -90,7 +90,7 @@ export const fetchNotifications = createAsyncThunk<
     now - lastFetchedAt < CACHE_TTL_MS &&
     items.length > 0
   ) {
-    const unreadCount = items.filter(item => !item.read).length;
+    const unreadCount = items.filter(item => !item?.read).length;
     return { items, unreadCount, page: 1, limit, hasMore };
   }
 
@@ -101,7 +101,7 @@ export const fetchNotifications = createAsyncThunk<
     );
     const fetchedItems = result.items || [];
     const unreadCount =
-      result.unread ?? fetchedItems.filter(item => !item.read).length;
+      result.unread ?? fetchedItems.filter(item => !item?.read).length;
     const nextHasMore =
       result.hasMore ??
       result.pagination?.hasMore ??
@@ -165,7 +165,7 @@ const notificationSlice = createSlice({
       state.items = action.payload.items;
       state.unreadCount =
         action.payload.unreadCount ??
-        action.payload.items.filter(item => !item.read).length;
+        action.payload.items.filter(item => !item?.read).length;
       state.lastFetchedAt = Date.now();
       state.error = null;
     },
@@ -201,8 +201,8 @@ const notificationSlice = createSlice({
       state.loadingMore = false;
       const { items, unreadCount, page, limit, hasMore } = action.payload;
       if (page > 1) {
-        const existingIds = new Set(state.items.map(item => item.id));
-        const nextItems = items.filter(item => !existingIds.has(item.id));
+        const existingIds = new Set(state.items.map(item => item?.id));
+        const nextItems = items.filter(item => !existingIds.has(item?.id));
         state.items = [...state.items, ...nextItems];
       } else {
         state.items = items;
@@ -224,7 +224,7 @@ const notificationSlice = createSlice({
     builder.addCase(markNotificationAsRead.fulfilled, (state, action) => {
       const targetId = action.payload;
       const item = state.items.find(i => i.id === targetId);
-      if (item && !item.read) {
+      if (item && !item?.read) {
         item.read = true;
         state.unreadCount = Math.max(0, state.unreadCount - 1);
       }

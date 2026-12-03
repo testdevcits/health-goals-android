@@ -179,7 +179,7 @@ const FeedTab: React.FC<FeedTabProps> = ({
     <View style={styles.container}>
       <FlatList
         data={posts}
-        keyExtractor={item => item.id}
+        keyExtractor={item => item?.id}
         renderItem={renderPost}
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}

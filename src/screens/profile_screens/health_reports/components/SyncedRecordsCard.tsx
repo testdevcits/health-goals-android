@@ -69,16 +69,19 @@ export const SyncedRecordsCard: React.FC<SyncedRecordsCardProps> = ({
               <View style={styles.recordRow}>
                 <View style={styles.recordCopy}>
                   <AppText variant="subtitle2" bold>
-                    {record.activityType ||
-                      record.metricType.replace(/_/g, ' ')}
+                    {record?.activityType ||
+                      record?.metricType?.replace(/_/g, ' ') ||
+                      'Activity'}
                   </AppText>
                   <AppText variant="caption" secondary>
-                    {new Date(record.recordedAt).toLocaleString()} ·{' '}
-                    {record.source}
+                    {record?.recordedAt
+                      ? new Date(record.recordedAt).toLocaleString()
+                      : ''}{' '}
+                    · {record?.source || ''}
                   </AppText>
                 </View>
                 <AppText variant="subtitle2" primary bold>
-                  {record.value.toLocaleString()} {record.unit}
+                  {(record?.value ?? 0).toLocaleString()} {record?.unit || ''}
                 </AppText>
               </View>
             )}

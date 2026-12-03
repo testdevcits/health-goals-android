@@ -66,7 +66,7 @@ const VerifyEmailScreen: React.FC<Props> = ({ route, navigation }) => {
             We sent a 6-digit verification code to
           </AppText>
           <AppText variant="body1" bold center style={styles.email}>
-            {route.params.email || 'your email'}
+            {route?.params?.email || 'your email'}
           </AppText>
 
           {/* {route.params.deliveryMode === 'development' && (

@@ -18,7 +18,7 @@ const RecommandedCard = ({
 }) => {
   const { theme } = useTheme();
   const { colors } = theme;
-  const completed = Boolean(item.completedToday);
+  const completed = Boolean(item?.completedToday);
 
   return (
     <Pressable
@@ -33,7 +33,7 @@ const RecommandedCard = ({
         },
       ]}
       accessibilityRole="button"
-      accessibilityLabel={`${item.title}${completed ? ', completed' : ''}`}
+      accessibilityLabel={`${item?.title}${completed ? ', completed' : ''}`}
     >
       <View
         style={[
@@ -45,7 +45,7 @@ const RecommandedCard = ({
           },
         ]}
       >
-        <AppText variant="h3">{item.emoji || '✨'}</AppText>
+        <AppText variant="h3">{item?.emoji || '✨'}</AppText>
       </View>
 
       <View style={styles.recommendationContent}>
@@ -56,23 +56,23 @@ const RecommandedCard = ({
             style={styles.titleText}
             numberOfLines={1}
           >
-            {item.title}
+            {item?.title}
           </AppText>
 
-          {item.tag ? (
+          {item?.tag ? (
             <View
               style={[styles.tag, { backgroundColor: colors.primaryLight }]}
             >
               <AppText variant="caption" style={{ color: colors.primary }} bold>
-                {item.tag}
+                {item?.tag}
               </AppText>
             </View>
           ) : null}
         </View>
 
-        {item.subtitle ? (
+        {item?.subtitle ? (
           <AppText variant="caption" secondary numberOfLines={2}>
-            {item.subtitle}
+            {item?.subtitle}
           </AppText>
         ) : null}
 
@@ -85,11 +85,11 @@ const RecommandedCard = ({
               ]}
             >
               <AppText variant="caption" style={{ color: colors.warning }} bold>
-                +{item.rewardCoins} points
+                +{item?.rewardCoins} points
               </AppText>
             </View>
             <AppText variant="caption" secondary>
-              {item.targetValue} {item.unit}
+              {item?.targetValue} {item?.unit}
             </AppText>
           </View>
 

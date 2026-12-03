@@ -50,35 +50,35 @@ const ACTIVITY_OPTIONS: Array<{
   defaultValue: string;
   icon: IconName;
 }> = [
-  {
-    type: 'steps',
-    label: 'Steps',
-    unit: 'steps',
-    defaultValue: '10000',
-    icon: 'Footprints',
-  },
-  {
-    type: 'workout',
-    label: 'Workout',
-    unit: 'mins',
-    defaultValue: '45',
-    icon: 'Dumbbell',
-  },
-  {
-    type: 'distance',
-    label: 'Distance',
-    unit: 'km',
-    defaultValue: '5',
-    icon: 'Trophy',
-  },
-  {
-    type: 'calories',
-    label: 'Calories',
-    unit: 'kcal',
-    defaultValue: '420',
-    icon: 'HeartPulse',
-  },
-];
+    {
+      type: 'steps',
+      label: 'Steps',
+      unit: 'steps',
+      defaultValue: '10000',
+      icon: 'Footprints',
+    },
+    {
+      type: 'workout',
+      label: 'Workout',
+      unit: 'mins',
+      defaultValue: '45',
+      icon: 'Dumbbell',
+    },
+    {
+      type: 'distance',
+      label: 'Distance',
+      unit: 'km',
+      defaultValue: '5',
+      icon: 'Trophy',
+    },
+    {
+      type: 'calories',
+      label: 'Calories',
+      unit: 'kcal',
+      defaultValue: '420',
+      icon: 'HeartPulse',
+    },
+  ];
 
 const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
   const { theme } = useTheme();
@@ -133,12 +133,12 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
       visibility,
       ...(attachActivity && Number.isFinite(numericActivity) && numericActivity > 0
         ? {
-            activity: {
-              type: activityType,
-              value: numericActivity,
-              unit: activeActivityOption.unit,
-            },
-          }
+          activity: {
+            type: activityType,
+            value: numericActivity,
+            unit: activeActivityOption.unit,
+          },
+        }
         : {}),
     };
 
@@ -291,11 +291,11 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
                   { key: 'group', label: 'Group Only', icon: 'UsersRound' },
                 ] as const
               ).map(item => {
-                const selected = visibility === item.key;
+                const selected = visibility === item?.key;
                 return (
                   <Pressable
-                    key={item.key}
-                    onPress={() => setVisibility(item.key)}
+                    key={item?.key}
+                    onPress={() => setVisibility(item?.key)}
                     style={[
                       styles.chip,
                       {
@@ -309,7 +309,7 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
                     ]}
                   >
                     <AppIcon
-                      name={item.icon}
+                      name={item?.icon}
                       size={14}
                       color={selected ? colors.white : colors.textSecondary}
                     />
@@ -320,7 +320,7 @@ const CreateFeedPostScreen: React.FC<Props> = ({ navigation, route }) => {
                         color: selected ? colors.white : colors.textPrimary,
                       }}
                     >
-                      {item.label}
+                      {item?.label}
                     </AppText>
                   </Pressable>
                 );

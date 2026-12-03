@@ -63,7 +63,7 @@ const DiscoverScreen = () => {
   const filteredPrograms = useMemo(() => {
     if (!normalizedQuery) return programs;
     return programs.filter(item =>
-      [item.title, item.subtitle, item.level]
+      [item?.title, item?.subtitle, item?.level]
         .filter(Boolean)
         .some(field => String(field).toLowerCase().includes(normalizedQuery)),
     );
@@ -72,7 +72,7 @@ const DiscoverScreen = () => {
   const filteredClubs = useMemo(() => {
     if (!normalizedQuery) return clubs;
     return clubs.filter(item =>
-      [item.name, item.city, item.goalTag, item.description]
+      [item?.name, item?.city, item?.goalTag, item?.description]
         .filter(Boolean)
         .some(field => String(field).toLowerCase().includes(normalizedQuery)),
     );
@@ -81,22 +81,22 @@ const DiscoverScreen = () => {
   const filteredHabits = useMemo(() => {
     if (!normalizedQuery) return habits;
     return habits.filter(item =>
-      [item.title, item.subtitle, item.tag]
+      [item?.title, item?.subtitle, item?.tag]
         .filter(Boolean)
         .some(field => String(field).toLowerCase().includes(normalizedQuery)),
     );
   }, [habits, normalizedQuery]);
 
   const enrolledCount = useMemo(
-    () => programs.filter(item => item.enrollment?.isEnrolled).length,
+    () => programs.filter(item => item?.enrollment?.isEnrolled).length,
     [programs],
   );
   const joinedClubsCount = useMemo(
-    () => clubs.filter(item => item.isJoined).length,
+    () => clubs.filter(item => item?.isJoined).length,
     [clubs],
   );
   const completedHabitsCount = useMemo(
-    () => habits.filter(item => item.completedToday).length,
+    () => habits.filter(item => item?.completedToday).length,
     [habits],
   );
   const habitPct =
@@ -141,16 +141,16 @@ const DiscoverScreen = () => {
     label: string;
     count: number;
   }> = [
-    {
-      key: 'all',
-      label: 'All',
-      count:
-        filteredPrograms.length + filteredClubs.length + filteredHabits.length,
-    },
-    { key: 'programs', label: 'Programs', count: filteredPrograms.length },
-    { key: 'clubs', label: 'Clubs', count: filteredClubs.length },
-    { key: 'habits', label: 'Habits', count: filteredHabits.length },
-  ];
+      {
+        key: 'all',
+        label: 'All',
+        count:
+          filteredPrograms.length + filteredClubs.length + filteredHabits.length,
+      },
+      { key: 'programs', label: 'Programs', count: filteredPrograms.length },
+      { key: 'clubs', label: 'Clubs', count: filteredClubs.length },
+      { key: 'habits', label: 'Habits', count: filteredHabits.length },
+    ];
 
   return (
     <View style={[styles.container, { backgroundColor: 'transparent' }]}>

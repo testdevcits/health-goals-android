@@ -71,6 +71,9 @@ export const createLoginStyles = (theme: AppTheme) => {
     // ── Social buttons ────────────────────────────
     socialButton: {
       marginBottom: spacing.md,
+      backgroundColor: colors.glassSurface,
+      borderWidth: 1.5,
+      borderColor: colors.inputBorder,
     },
     googleIcon: {
       width: 18,

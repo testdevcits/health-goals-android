@@ -56,12 +56,12 @@ const ChallengesScreen: React.FC<Props> = () => {
   );
 
   const newChallenges = useMemo(
-    () => visibleChallenges.filter(item => !item.joined),
+    () => visibleChallenges.filter(item => !item?.joined),
     [visibleChallenges],
   );
 
   const joinedChallenges = useMemo(
-    () => visibleChallenges.filter(item => Boolean(item.joined)),
+    () => visibleChallenges.filter(item => Boolean(item?.joined)),
     [visibleChallenges],
   );
 
@@ -70,7 +70,7 @@ const ChallengesScreen: React.FC<Props> = () => {
       if (!selectedChallenge) return null;
 
       const latest =
-        visibleChallenges.find(item => item.id === selectedChallenge.id) ??
+        visibleChallenges.find(item => item?.id === selectedChallenge.id) ??
         selectedChallenge;
 
       const entries = latest.leaderboard ?? [];
@@ -90,9 +90,8 @@ const ChallengesScreen: React.FC<Props> = () => {
         ? `Goal: ${latest.targetLabel} ${metric}`
         : metric;
       const participantCount = entries.length;
-      const subtitle = `${targetText} · ${participantCount} ${
-        participantCount === 1 ? 'participant' : 'participants'
-      }`;
+      const subtitle = `${targetText} · ${participantCount} ${participantCount === 1 ? 'participant' : 'participants'
+        }`;
 
       const persons: LeaderboardPerson[] = [...entries]
         .sort((a, b) => a.rank - b.rank)
@@ -101,8 +100,8 @@ const ChallengesScreen: React.FC<Props> = () => {
             (currentUser?.id &&
               (entry.id === currentUser.id ||
                 entry.userId === currentUser.id)) ||
-              (currentUser?.name &&
-                entry.name.toLowerCase() === currentUser.name.toLowerCase()),
+            (currentUser?.name &&
+              entry.name.toLowerCase() === currentUser.name.toLowerCase()),
           );
 
           return {

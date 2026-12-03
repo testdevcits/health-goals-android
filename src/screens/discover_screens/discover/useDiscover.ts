@@ -176,12 +176,12 @@ export default function useDiscover() {
         : await joinDiscoverClub(club.id);
       setClubs(prev =>
         prev.map(item =>
-          item.id === club.id
+          item?.id === club.id
             ? {
-                ...item,
-                isJoined: res.isJoined,
-                memberCount: res.memberCount,
-              }
+              ...item,
+              isJoined: res.isJoined,
+              memberCount: res.memberCount,
+            }
             : item,
         ),
       );
@@ -225,7 +225,7 @@ export default function useDiscover() {
         const res = await completeDiscoverHabit(habit.id, payload);
         setHabits(prev =>
           prev.map(item =>
-            item.id === habit.id
+            item?.id === habit.id
               ? { ...item, completedToday: res.completedToday }
               : item,
           ),

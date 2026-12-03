@@ -86,7 +86,7 @@ export const GroupChat: React.FC<Props> = memo(
       <View style={styles.chatContainer}>
         <FlatList
           data={messages}
-          keyExtractor={item => item.id}
+          keyExtractor={item => item?.id}
           renderItem={renderMessage}
           scrollEnabled={false}
           style={styles.chatMessages}

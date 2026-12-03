@@ -302,8 +302,8 @@ const ProfileScreen: React.FC = () => {
             <View style={styles.menuCard}>
               {menuItems.map((item, index) => (
                 <Pressable
-                  key={item.id}
-                  onPress={() => handleMenuPress(item.id)}
+                  key={item?.id}
+                  onPress={() => handleMenuPress(item?.id)}
                   style={({ pressed }) => [
                     styles.menuRow,
                     pressed && { backgroundColor: colors.glassSurfaceStrong },
@@ -313,7 +313,7 @@ const ProfileScreen: React.FC = () => {
                     },
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={item.title}
+                  accessibilityLabel={item?.title}
                 >
                   <View
                     style={[
@@ -321,15 +321,15 @@ const ProfileScreen: React.FC = () => {
                       { backgroundColor: colors.primaryLight },
                     ]}
                   >
-                    {item.icon}
+                    {item?.icon}
                   </View>
 
                   <View style={styles.menuTextWrap}>
                     <AppText variant="subtitle2" bold>
-                      {item.title}
+                      {item?.title}
                     </AppText>
                     <AppText variant="caption" secondary numberOfLines={1}>
-                      {item.subtitle}
+                      {item?.subtitle}
                     </AppText>
                   </View>
 
@@ -350,8 +350,8 @@ const ProfileScreen: React.FC = () => {
             <View style={styles.menuCard}>
               {aboutItems.map((item, index) => (
                 <Pressable
-                  key={item.id}
-                  onPress={item.onPress}
+                  key={item?.id}
+                  onPress={item?.onPress}
                   style={({ pressed }) => [
                     styles.menuRow,
                     pressed && { backgroundColor: colors.glassSurfaceStrong },
@@ -361,7 +361,7 @@ const ProfileScreen: React.FC = () => {
                     },
                   ]}
                   accessibilityRole="button"
-                  accessibilityLabel={item.title}
+                  accessibilityLabel={item?.title}
                 >
                   <View
                     style={[
@@ -370,7 +370,7 @@ const ProfileScreen: React.FC = () => {
                     ]}
                   >
                     <AppIcon
-                      name={item.icon}
+                      name={item?.icon}
                       size={18}
                       color={colors.primary}
                     />
@@ -378,10 +378,10 @@ const ProfileScreen: React.FC = () => {
 
                   <View style={styles.menuTextWrap}>
                     <AppText variant="subtitle2" bold>
-                      {item.title}
+                      {item?.title}
                     </AppText>
                     <AppText variant="caption" secondary numberOfLines={1}>
-                      {item.subtitle}
+                      {item?.subtitle}
                     </AppText>
                   </View>
 

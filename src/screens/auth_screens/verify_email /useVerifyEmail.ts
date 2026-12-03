@@ -14,10 +14,15 @@ const useVerifyEmail = ({ navigation, route }: any) => {
       setError('Enter the 6-digit code');
       return;
     }
+    const challengeId = route?.params?.challengeId;
+    if (!challengeId) {
+      setError('Verification session expired. Please request a new code.');
+      return;
+    }
     Keyboard.dismiss();
     setLoading(true);
     try {
-      await verifyEmailCode(route.params.challengeId, otp);
+      await verifyEmailCode(challengeId, otp);
       navigation.dispatch(
         CommonActions.reset({
           index: 0,

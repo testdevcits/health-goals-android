@@ -19,9 +19,9 @@ import {
   METRIC_TYPE_OPTIONS,
   MetricTypeOption,
   MetricTypeSelector,
-  RewardPointsSelector,
 } from './components';
 import createChallengeModalStyles from './styles.CreateChallengeModal';
+import Toast from 'react-native-toast-message';
 
 export type { MetricTypeOption };
 export { METRIC_TYPE_OPTIONS };
@@ -55,7 +55,6 @@ export const CreateChallengeModal: React.FC<Props> = memo(
     challengeGoal,
     metricType = 'steps',
     duration,
-    rewardPoints = '0',
     bottomInset,
     loading = false,
     onClose,
@@ -63,7 +62,6 @@ export const CreateChallengeModal: React.FC<Props> = memo(
     onChangeDescription,
     onChangeGoal,
     onChangeMetricType,
-    onChangeRewardPoints,
     onCycleDuration,
     onSelectDuration,
     onSubmit,
@@ -292,18 +290,25 @@ export const CreateChallengeModal: React.FC<Props> = memo(
                   onCycleDuration={onCycleDuration}
                 />
 
-                {/* Reward Points */}
-                <RewardPointsSelector
-                  rewardPoints={rewardPoints}
-                  onChangeRewardPoints={onChangeRewardPoints}
-                />
+                {/* Winner Recognition (Option 1: Badges & Trophies, no manual points) */}
+                <View style={styles.summaryCard}>
+                  <View style={styles.summaryHeader}>
+                    <AppIcon name="Trophy" size={17} color={colors.primary} />
+                    <AppText variant="subtitle2" bold>
+                      Winner Recognition
+                    </AppText>
+                  </View>
+                  <AppText variant="caption" secondary>
+                    Winners earn the 🏆 Group Winner Trophy, 🥇 Rank #1 Badge,
+                    and leaderboard recognition.
+                  </AppText>
+                </View>
 
                 {/* Challenge Summary Preview Card */}
                 <ChallengeOverviewCard
                   currentMetric={currentMetric}
                   challengeGoal={challengeGoal}
                   duration={duration}
-                  rewardPoints={rewardPoints}
                 />
 
                 {/* Submit Button */}
@@ -318,6 +323,7 @@ export const CreateChallengeModal: React.FC<Props> = memo(
             </View>
           </KeyboardAvoidingView>
         </View>
+        <Toast />
       </Modal>
     );
   },

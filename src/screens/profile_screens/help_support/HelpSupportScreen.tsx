@@ -112,7 +112,7 @@ const HelpSupportScreen: React.FC<Props> = ({ navigation }) => {
         <ProfileSectionLabel>Frequently Asked Questions</ProfileSectionLabel>
         <FlatList
           data={filteredFaqs}
-          keyExtractor={item => item.question}
+          keyExtractor={item => item?.question}
           scrollEnabled={false}
           contentContainerStyle={styles.faqList}
           ListEmptyComponent={

@@ -70,7 +70,7 @@ const ChallengesTab: React.FC<ChallengesTabProps> = ({
     <View style={styles.section}>
       <FlatList
         data={challenges}
-        keyExtractor={item => item.id}
+        keyExtractor={item => item?.id}
         renderItem={renderChallenge}
         scrollEnabled={false}
         ListEmptyComponent={

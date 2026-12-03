@@ -153,12 +153,12 @@ export const PointsActivitySection: React.FC<PointsActivitySectionProps> = memo(
 
                 // Clean title
                 const displayTitle =
-                  item?.description || item?.type.replace(/_/g, ' ');
+                  item?.description || item?.type?.replace(/_/g, ' ') || '';
 
                 // Clean reference label (e.g. DAILY_SETTLEMENT -> Daily Settlement)
                 const displayRef = item?.referenceType
-                  ? item?.referenceType.replace(/_/g, ' ')
-                  : item?.type.replace(/_/g, ' ');
+                  ? item.referenceType.replace(/_/g, ' ')
+                  : item?.type?.replace(/_/g, ' ') || '';
 
                 return (
                   <View style={styles.transactionCard}>
@@ -210,7 +210,7 @@ export const PointsActivitySection: React.FC<PointsActivitySectionProps> = memo(
                     </AppText>
 
                     <AppText style={styles.transactionBalance}>
-                      Bal: {item?.balanceAfter.toLocaleString()}
+                      Bal: {(item?.balanceAfter ?? 0).toLocaleString()}
                     </AppText>
                   </View>
                   </View>

@@ -136,12 +136,12 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
   const [chartWidth, setChartWidth] = useState(280);
 
   const currentTotal = useMemo(
-    () => currentWeek.reduce((sum, item) => sum + item.value, 0),
+    () => currentWeek.reduce((sum, item) => sum + item?.value, 0),
     [currentWeek],
   );
 
   const maxValue = useMemo(
-    () => Math.max(...currentWeek.map(item => item.value), 1),
+    () => Math.max(...currentWeek.map(item => item?.value), 1),
     [currentWeek],
   );
 
@@ -172,7 +172,7 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
 
     return currentWeek.map((item, idx) => {
       const x = CHART_PAD_X + idx * stepX;
-      const ratio = item.value > 0 ? item.value / maxValue : 0;
+      const ratio = item?.value > 0 ? item?.value / maxValue : 0;
       const y = CHART_PAD_TOP + usableHeight * (1 - ratio);
       return { x, y, ...item };
     });
@@ -233,8 +233,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
           <AppText variant="subtitle2" bold color="textPrimary">
             {selectedPoint
               ? `${selectedPoint.dayLabel}: ${section.formatValue(
-                  selectedPoint.value,
-                )}`
+                selectedPoint.value,
+              )}`
               : section.formatValue(currentTotal)}
           </AppText>
         </View>
@@ -315,9 +315,8 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
                 )
               }
               accessibilityRole="button"
-              accessibilityLabel={`${section.title} ${
-                point.dayLabel
-              }: ${section.formatValue(point.value)}`}
+              accessibilityLabel={`${section.title} ${point.dayLabel
+                }: ${section.formatValue(point.value)}`}
             />
           ))}
         </View>
@@ -326,13 +325,13 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
       {/* Day Labels Row */}
       <View style={chartStyles.labelsRow}>
         {currentWeek.map((item, idx) => {
-          const isSelected = item.dateKey === selectedDateKey;
+          const isSelected = item?.dateKey === selectedDateKey;
           const isToday = idx === currentWeek.length - 1;
           return (
             <Pressable
-              key={item.dateKey}
+              key={item?.dateKey}
               style={chartStyles.labelCell}
-              onPress={() => onSelectDate(isSelected ? null : item.dateKey)}
+              onPress={() => onSelectDate(isSelected ? null : item?.dateKey)}
             >
               <AppText
                 variant="caption"
@@ -342,11 +341,11 @@ const SectionAreaCard: React.FC<SectionAreaCardProps> = ({
                   color: isSelected
                     ? section.color
                     : isToday
-                    ? colors.textPrimary
-                    : colors.textSecondary,
+                      ? colors.textPrimary
+                      : colors.textSecondary,
                 }}
               >
-                {item.dayLabel}
+                {item?.dayLabel}
               </AppText>
             </Pressable>
           );

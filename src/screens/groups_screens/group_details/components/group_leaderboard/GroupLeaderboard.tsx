@@ -58,7 +58,7 @@ export const GroupLeaderboard: React.FC<Props> = memo(
           <View style={overviewStyles.contributorsCard}>
             <FlatList
               data={members}
-              keyExtractor={item => item.id}
+              keyExtractor={item => item?.id}
               renderItem={renderMember}
               scrollEnabled={false}
               ListEmptyComponent={

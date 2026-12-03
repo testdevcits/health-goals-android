@@ -170,6 +170,8 @@ const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
         title={groupName}
         subtitle={groupDescription}
         onBackPress={handleBackPress}
+        showNotifications={false}
+        showProfile={false}
       />
       <ScrollView
         contentContainerStyle={styles.screenContent}

@@ -10,21 +10,19 @@ interface ChallengeOverviewCardProps {
   currentMetric: MetricTypeOption;
   challengeGoal: string;
   duration: string;
-  rewardPoints: string;
+  rewardPoints?: string;
 }
 
 export const ChallengeOverviewCard: React.FC<ChallengeOverviewCardProps> = ({
   currentMetric,
   challengeGoal,
   duration,
-  rewardPoints,
 }) => {
   const { theme } = useTheme();
   const { colors, spacing, radius } = theme;
   const styles = createChallengeModalStyles(colors, spacing, radius);
 
   const parsedTarget = Number(challengeGoal.replace(/[^0-9.]/g, '')) || 0;
-  const parsedReward = Number(rewardPoints) || 0;
 
   return (
     <View style={styles.summaryCard}>
@@ -54,10 +52,8 @@ export const ChallengeOverviewCard: React.FC<ChallengeOverviewCardProps> = ({
           <AppText style={styles.summaryItemValue}>{duration}</AppText>
         </View>
         <View style={styles.summaryItem}>
-          <AppText style={styles.summaryItemLabel}>Bonus Reward</AppText>
-          <AppText style={styles.summaryItemValue}>
-            {parsedReward > 0 ? `${parsedReward} pts` : 'None'}
-          </AppText>
+          <AppText style={styles.summaryItemLabel}>Recognition</AppText>
+          <AppText style={styles.summaryItemValue}>🏆 Trophy & Badge</AppText>
         </View>
       </View>
     </View>

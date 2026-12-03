@@ -103,7 +103,7 @@ export const MemberSearchModal: React.FC<MemberSearchModalProps> = ({
 
           <FlatList
             data={searchResults}
-            keyExtractor={item => item.id}
+            keyExtractor={item => item?.id}
             keyboardShouldPersistTaps="handled"
             renderItem={({ item: user }) => (
               <Pressable
