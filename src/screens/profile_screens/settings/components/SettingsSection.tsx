@@ -20,7 +20,15 @@ const SettingsSection = ({
       <AppText variant="label" color="textTertiary" style={styles.sectionTitle}>
         {title?.toUpperCase()}
       </AppText>
-      <View style={[styles.card, { backgroundColor: colors.surface }]}>
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.glassSurface,
+            borderColor: colors.glassBorder,
+          },
+        ]}
+      >
         {children}
       </View>
     </View>

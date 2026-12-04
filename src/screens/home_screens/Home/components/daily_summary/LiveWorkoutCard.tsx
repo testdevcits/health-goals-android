@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from 'react';
-import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { AppText } from '../../../../../components';
 import { showAppToast } from '../../../../../utils/appToast';
 import AppIcon from '../../../../../assets/appicon/AppIcon';
@@ -19,8 +19,14 @@ interface LiveWorkoutCardProps {
   healthDataState?: HealthDataState;
 }
 
+const formatDuration = (totalSeconds: number) => {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+};
+
 export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
-  ({ navigation, healthDataState }) => {
+  ({ navigation }) => {
     const { theme } = useTheme();
     const { colors } = theme;
     const styles = React.useMemo(
@@ -78,9 +84,6 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
       ? Math.floor(getElapsedMilliseconds(workoutSession, now) / 1000)
       : 0;
 
-    // Outdoor distance & calories:
-    // If it's an outdoor activity and stored GPS distance is available, use it.
-    // If phone is stationary (distance = 0), calories and distance must strictly be 0.
     const distanceKm = (() => {
       if (!activity) return '0.00';
       if (activity.isOutdoor) {
@@ -98,93 +101,104 @@ export const LiveWorkoutCard: React.FC<LiveWorkoutCardProps> = memo(
         }
         const distNum = parseFloat(distanceKm);
         if (distNum <= 0 || activity.speedKmh <= 0) {
-          return 0; // Device not moving -> 0 kcal!
+          return 0;
         }
         const movingMinutes = (distNum / activity.speedKmh) * 60;
         return Math.floor(movingMinutes * activity.caloriesPerMinute);
       }
       return Math.floor((elapsedSeconds / 60) * activity.caloriesPerMinute);
     })();
-    const healthCalories = healthDataState?.data?.calories;
-    const healthDistanceKm =
-      typeof healthDataState?.data?.distanceMeters === 'number' &&
-      healthDataState.data.distanceMeters > 0
-        ? (healthDataState.data.distanceMeters / 1000).toFixed(2)
-        : null;
 
-    const displayCalories = workoutSession
-      ? workoutCalories.toLocaleString('en-US')
-      : healthDataState?.loading && healthCalories === undefined
-      ? '…'
-      : typeof healthCalories === 'number'
-      ? Math.round(healthCalories).toLocaleString('en-US')
-      : '0';
-
-    const workoutStatus = !workoutSession
-      ? 'Start workout'
+    const hasSession = Boolean(workoutSession && activity);
+    const accentColor = !hasSession
+      ? colors.primary
       : isRunning
-      ? 'In progress'
-      : 'Paused';
+      ? colors.primary
+      : colors.warning;
 
     return (
       <TouchableOpacity
         activeOpacity={0.85}
         accessibilityRole="button"
         onPress={() => navigation.navigate('WorkoutSession')}
-        style={styles.summaryCard}
-        accessibilityLabel={`${workoutStatus}: ${displayCalories} kcal, ${
-          activity
-            ? `${distanceKm} kilometers, ${activity.name}`
-            : healthDistanceKm
-            ? `${healthDistanceKm} kilometers today`
-            : 'tap to start'
-        }`}
+        style={[
+          styles.liveWorkoutBanner,
+          hasSession && {
+            borderColor: accentColor,
+          },
+        ]}
+        accessibilityLabel={
+          hasSession && activity
+            ? `${activity.name} ${
+                isRunning ? 'in progress' : 'paused'
+              }: ${formatDuration(
+                elapsedSeconds,
+              )}, ${distanceKm} kilometers, ${workoutCalories} kcal`
+            : 'Start workout, tap to choose and track an activity'
+        }
       >
-        <View style={styles.runningHeader}>
-          <AppText variant="subtitle2" bold>
-            {workoutStatus}
-          </AppText>
-          {workoutStatus === 'In progress' ? (
-            <ActivityIndicator size="small" />
-          ) : (
-            <AppIcon name="Footprints" size={16} color={colors.warning} />
-          )}
+        <View style={styles.liveWorkoutLeft}>
+          <View
+            style={[
+              styles.liveWorkoutIconBox,
+              {
+                backgroundColor: hasSession
+                  ? `${accentColor}22`
+                  : colors.primaryLight,
+                borderColor: `${accentColor}44`,
+              },
+            ]}
+          >
+            {hasSession && activity ? (
+              <Text style={{ fontSize: 20 }}>{activity.emoji}</Text>
+            ) : (
+              <AppIcon name="Dumbbell" size={19} color={colors.primary} />
+            )}
+          </View>
+
+          <View style={styles.liveWorkoutCopy}>
+            <View style={styles.liveWorkoutTitleRow}>
+              <AppText variant="subtitle2" bold numberOfLines={1}>
+                {hasSession && activity ? activity.name : 'Start Workout'}
+              </AppText>
+              {hasSession ? (
+                <View
+                  style={[
+                    styles.liveWorkoutStatusPill,
+                    { backgroundColor: `${accentColor}24` },
+                  ]}
+                >
+                  <AppText
+                    variant="caption"
+                    bold
+                    style={{ color: accentColor, fontSize: 10 }}
+                  >
+                    {isRunning ? 'LIVE' : 'PAUSED'}
+                  </AppText>
+                </View>
+              ) : null}
+            </View>
+
+            <AppText variant="caption" secondary numberOfLines={1}>
+              {hasSession
+                ? `${formatDuration(
+                    elapsedSeconds,
+                  )} · ${distanceKm} km · ${workoutCalories} kcal`
+                : 'Track your run, walk, cycle & more'}
+            </AppText>
+          </View>
         </View>
 
-        <View style={styles.metricRow}>
-          <AppText variant="body2" bold>
-            {displayCalories}
-          </AppText>
-          <AppText variant="caption" secondary>
-            {' '}
-            kcal
-          </AppText>
-        </View>
-
-        <AppText variant="caption" secondary>
-          {activity
-            ? `${distanceKm} km · ${activity.name}`
-            : healthDistanceKm
-            ? `${healthDistanceKm} km today · Tap to start`
-            : 'Tap to start a workout'}
-        </AppText>
-
-        <View style={styles.playButton} accessible={false}>
-          {workoutStatus === 'In progress' ? (
-            <AppIcon
-              name="Pause"
-              size={14}
-              color={colors.white}
-              fill={colors.white}
-            />
-          ) : (
-            <AppIcon
-              name="Play"
-              size={14}
-              color={colors.white}
-              fill={colors.white}
-            />
-          )}
+        <View
+          style={[styles.liveWorkoutCta, { backgroundColor: accentColor }]}
+          accessible={false}
+        >
+          <AppIcon
+            name={hasSession && isRunning ? 'Pause' : 'Play'}
+            size={15}
+            color={colors.white}
+            fill={colors.white}
+          />
         </View>
       </TouchableOpacity>
     );

@@ -29,7 +29,13 @@ const QuickActions: React.FC<{
             <View
               style={[
                 styles.quickActionIconBox,
-                { backgroundColor: action.bg },
+                {
+                  backgroundColor: theme.isDark
+                    ? theme.colors.glassSurface
+                    : action.bg,
+                  borderWidth: 1,
+                  borderColor: theme.colors.glassBorder,
+                },
               ]}
             >
               <Text style={styles.quickActionEmoji}>{action.emoji}</Text>

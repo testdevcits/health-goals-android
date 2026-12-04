@@ -142,6 +142,8 @@ const ChallengesScreen: React.FC<Props> = () => {
           title={selectedChallenge.title}
           subtitle="Challenge leaderboard"
           onBackPress={() => setSelectedChallenge(null)}
+          showNotifications={false}
+          showProfile={false}
         />
 
         <ScrollView
@@ -181,8 +183,10 @@ const ChallengesScreen: React.FC<Props> = () => {
     <View style={styles.container}>
       <AppHeader
         title="Challenges"
-        subtitle="Compete, earn badges, stay motivated"
+        subtitle="Complete, earn badges, stay motivated"
         isBack={false}
+        showNotifications={false}
+        showProfile={false}
       />
 
       <ChallengeTabs

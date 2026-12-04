@@ -143,11 +143,11 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
             { value: String(program.durationDays), label: 'Days' },
             ...(program.dailyLabel || program.dailyMinutes
               ? [
-                  {
-                    value: program.dailyLabel || `${program.dailyMinutes}m`,
-                    label: 'Per Day',
-                  },
-                ]
+                {
+                  value: program.dailyLabel || `${program.dailyMinutes}m`,
+                  label: 'Per Day',
+                },
+              ]
               : []),
             { value: program.level, label: 'Level' },
             ...(program.rewardCoinsTotal
@@ -239,121 +239,121 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
                 return (
                   <View
                     style={[
-                    styles.dayCard,
-                    {
-                      backgroundColor: isAvailable
-                        ? colors.glassSurfaceStrong
-                        : colors.glassSurface,
-                      borderColor: isCompleted
-                        ? colors.success
-                        : isAvailable
-                        ? colors.primary
-                        : colors.glassBorder,
-                      opacity: day.status === 'LOCKED' ? 0.65 : 1,
-                    },
-                  ]}
-                >
-                  <View style={styles.dayHeader}>
-                    <View style={styles.dayTitleRow}>
+                      styles.dayCard,
+                      {
+                        backgroundColor: isAvailable
+                          ? colors.glassSurfaceStrong
+                          : colors.glassSurface,
+                        borderColor: isCompleted
+                          ? colors.success
+                          : isAvailable
+                            ? colors.primary
+                            : colors.glassBorder,
+                        opacity: day.status === 'LOCKED' ? 0.65 : 1,
+                      },
+                    ]}
+                  >
+                    <View style={styles.dayHeader}>
+                      <View style={styles.dayTitleRow}>
+                        <View
+                          style={[
+                            styles.dayStatusIcon,
+                            {
+                              backgroundColor: isCompleted
+                                ? colors.successLight
+                                : isAvailable
+                                  ? colors.primaryLight
+                                  : colors.surfaceElevated,
+                            },
+                          ]}
+                        >
+                          {isCompleted ? (
+                            <AppIcon
+                              name="Check"
+                              size={14}
+                              color={colors.success}
+                            />
+                          ) : isAvailable ? (
+                            <AppIcon
+                              name="Play"
+                              size={13}
+                              color={colors.primary}
+                            />
+                          ) : (
+                            <AppIcon
+                              name="LockKeyhole"
+                              size={13}
+                              color={colors.textTertiary}
+                            />
+                          )}
+                        </View>
+                        <AppText
+                          variant="subtitle2"
+                          bold
+                          style={styles.dayTitleText}
+                        >
+                          Day {day.dayNumber}: {day.title}
+                        </AppText>
+                      </View>
+
                       <View
                         style={[
-                          styles.dayStatusIcon,
+                          styles.dayBadge,
                           {
                             backgroundColor: isCompleted
                               ? colors.successLight
                               : isAvailable
-                              ? colors.primaryLight
-                              : colors.surfaceElevated,
+                                ? colors.primaryLight
+                                : colors.surfaceElevated,
                           },
                         ]}
                       >
-                        {isCompleted ? (
-                          <AppIcon
-                            name="Check"
-                            size={14}
-                            color={colors.success}
-                          />
-                        ) : isAvailable ? (
-                          <AppIcon
-                            name="Play"
-                            size={13}
-                            color={colors.primary}
-                          />
-                        ) : (
-                          <AppIcon
-                            name="LockKeyhole"
-                            size={13}
-                            color={colors.textTertiary}
-                          />
-                        )}
+                        <AppText
+                          variant="caption"
+                          bold
+                          style={{
+                            color: isCompleted
+                              ? colors.success
+                              : isAvailable
+                                ? colors.primary
+                                : colors.textSecondary,
+                          }}
+                        >
+                          {isCompleted
+                            ? 'Completed'
+                            : isAvailable
+                              ? `+${day.rewardCoins} points`
+                              : 'Locked'}
+                        </AppText>
                       </View>
-                      <AppText
-                        variant="subtitle2"
-                        bold
-                        style={styles.dayTitleText}
-                      >
-                        Day {day.dayNumber}: {day.title}
+                    </View>
+
+                    {day.description ? (
+                      <AppText variant="caption" secondary>
+                        {day.description}
+                      </AppText>
+                    ) : null}
+
+                    <View style={styles.dayMetaRow}>
+                      <AppIcon
+                        name="Footprints"
+                        size={12}
+                        color={colors.textTertiary}
+                      />
+                      <AppText variant="caption" secondary>
+                        Goal: {day.targetValue} {day.unit}
                       </AppText>
                     </View>
 
-                    <View
-                      style={[
-                        styles.dayBadge,
-                        {
-                          backgroundColor: isCompleted
-                            ? colors.successLight
-                            : isAvailable
-                            ? colors.primaryLight
-                            : colors.surfaceElevated,
-                        },
-                      ]}
-                    >
-                      <AppText
-                        variant="caption"
-                        bold
-                        style={{
-                          color: isCompleted
-                            ? colors.success
-                            : isAvailable
-                            ? colors.primary
-                            : colors.textSecondary,
-                        }}
-                      >
-                        {isCompleted
-                          ? 'Completed'
-                          : isAvailable
-                          ? `+${day.rewardCoins} points`
-                          : 'Locked'}
-                      </AppText>
-                    </View>
+                    {isEnrolled && isAvailable ? (
+                      <AppButton
+                        title={`Complete & Claim +${day.rewardCoins} Points`}
+                        onPress={() => onCompleteDay(program.id, day)}
+                        loading={isCompleting}
+                        style={styles.dayActionButton}
+                      />
+                    ) : null}
                   </View>
-
-                  {day.description ? (
-                    <AppText variant="caption" secondary>
-                      {day.description}
-                    </AppText>
-                  ) : null}
-
-                  <View style={styles.dayMetaRow}>
-                    <AppIcon
-                      name="Footprints"
-                      size={12}
-                      color={colors.textTertiary}
-                    />
-                    <AppText variant="caption" secondary>
-                      Goal: {day.targetValue} {day.unit}
-                    </AppText>
-                  </View>
-
-                  {isEnrolled && isAvailable ? (
-                    <AppButton
-                      title={`Complete & Claim +${day.rewardCoins} Points`}
-                      onPress={() => onCompleteDay(program.id, day)}
-                      loading={isCompleting}
-                      style={styles.dayActionButton}
-                    />
-                  ) : null}
-                </View>
                 );
               }}
             />
@@ -369,12 +369,12 @@ const ProgramDetail: React.FC<ProgramDetailProps> = ({
           />
         ) : null}
 
-        <AppButton
+        {/* <AppButton
           title="Back to Discover"
           variant="ghost"
           onPress={onBack}
           style={styles.laterButton}
-        />
+        /> */}
       </ScrollView>
     </>
   );

@@ -5,6 +5,7 @@ import { useTheme } from '../../../../theme/useTheme';
 import type { HealthDataState } from '../../../../hooks/useTodayHealthData';
 import { createDailySummaryStyles } from './daily_summary/styles.DailySummary';
 import TodayDailyActivityCard from './daily_summary/TodayDailyActivityCard';
+import CaloriesDistanceCard from './daily_summary/CaloriesDistanceCard';
 import LiveWorkoutCard from './daily_summary/LiveWorkoutCard';
 
 interface DailySummaryProps {
@@ -38,11 +39,14 @@ const DailySummary: React.FC<DailySummaryProps> = ({
           healthRefreshKey={healthRefreshKey}
           healthDataState={healthDataState}
         />
-        <LiveWorkoutCard
-          navigation={navigation}
+        <CaloriesDistanceCard
+          onViewDetails={onViewDetails}
+          healthRefreshKey={healthRefreshKey}
           healthDataState={healthDataState}
         />
       </View>
+
+      <LiveWorkoutCard navigation={navigation} />
     </View>
   );
 };

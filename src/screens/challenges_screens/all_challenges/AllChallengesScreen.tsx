@@ -55,21 +55,21 @@ const AllChallengesScreen: React.FC<AllChallengesScreenProps> = ({
   const challengeGroups =
     selectedCategory === 'All'
       ? challengeGroupCategories
-          .map(category => ({
-            category,
-            challenges: filteredChallenges.filter(
-              challenge => challenge?.category === category,
-            ),
-          }))
-          .filter(
-            group => group.category !== 'Other' || group.challenges.length > 0,
-          )
+        .map(category => ({
+          category,
+          challenges: filteredChallenges.filter(
+            challenge => challenge?.category === category,
+          ),
+        }))
+        .filter(
+          group => group.category !== 'Other' || group.challenges.length > 0,
+        )
       : [
-          {
-            category: selectedCategory,
-            challenges: filteredChallenges,
-          },
-        ];
+        {
+          category: selectedCategory,
+          challenges: filteredChallenges,
+        },
+      ];
 
   const createChallenge = async () => {
     const targetValue = Number(createTarget);
@@ -117,6 +117,8 @@ const AllChallengesScreen: React.FC<AllChallengesScreenProps> = ({
         title="All Challenges"
         subtitle="Browse and join new challenges"
         onBackPress={() => navigation.goBack()}
+        showNotifications={false}
+        showProfile={false}
       />
 
       <ScrollView

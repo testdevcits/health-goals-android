@@ -23,12 +23,8 @@ const createStyles = (colors: AppColors) =>
     },
     card: {
       borderRadius: spacing.base,
+      borderWidth: 1,
       overflow: 'hidden',
-      elevation: 2,
-      shadowColor: colors.textPrimary,
-      shadowOpacity: 0.04,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 3 },
     },
     backdrop: {
       flex: 1,
